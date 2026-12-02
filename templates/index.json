@@ -756,9 +756,14 @@
             },
             "product_review": {
               "type": "review",
+              "settings": {},
+              "blocks": {}
+            },
+            "card_spec": {
+              "type": "metafield-text",
               "settings": {
-                "stars_style": "shaded",
-                "show_number": true
+                "key": "custom.card_spec",
+                "style": "caption"
               },
               "blocks": {}
             }
@@ -766,6 +771,7 @@
           "block_order": [
             "product_card_gallery_677WP3",
             "product_title_YXxMTj",
+            "card_spec",
             "product_review",
             "price_JQzVV4"
           ]
@@ -1102,9 +1108,14 @@
             },
             "product_review": {
               "type": "review",
+              "settings": {},
+              "blocks": {}
+            },
+            "card_spec": {
+              "type": "metafield-text",
               "settings": {
-                "stars_style": "shaded",
-                "show_number": true
+                "key": "custom.card_spec",
+                "style": "caption"
               },
               "blocks": {}
             }
@@ -1112,6 +1123,7 @@
           "block_order": [
             "product_card_gallery_677WP3",
             "product_title_YXxMTj",
+            "card_spec",
             "product_review",
             "price_JQzVV4"
           ]

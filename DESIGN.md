@@ -66,3 +66,30 @@ Lime on white is 1.24:1 — never use it on a light background.
 
 WCAG AA contrast (4.5:1 text), lime focus ring on every focusable element, `aria-label` on
 icon-only buttons, 44px minimum tap targets, reduced-motion respected.
+
+## Decisions made while building
+
+- **Highlighted word:** make one word **bold** (or *italic*) inside a heading and it renders
+  in lime (`brand-styles.liquid`). Use at most one per heading.
+- **WhatsApp buttons:** `#25D366` with **dark text** (`#0A0A0A`, 9.98:1). White on WhatsApp green
+  is only 1.98:1 and fails WCAG AA; the text colour is still a setting if you prefer white.
+- **Deal of the week** uses a `#141414` band, not a lime band, so lime sale prices stay readable.
+- **Sticky add-to-cart** is mobile-only (Brand → setting); the floating WhatsApp button lifts above it.
+- **Mobile headings** are compacted by a Brand setting because Horizon's fluid scale can't reach
+  36px H1 on phones with a 40px H2.
+
+## Custom building blocks (all editor-configurable)
+
+| File | Purpose |
+|---|---|
+| `blocks/whatsapp-order.liquid` | WhatsApp button; prefilled product/variant/price/URL on products |
+| `blocks/trust-badges.liquid` | COD / Original / Warranty (`custom.warranty`) / Replacement / Delivery |
+| `blocks/savings.liquid` | "Save Rs. X" pill, only when compare-at > price |
+| `blocks/countdown.liquid` | Optional real deal timer, off by default, self-removing |
+| `blocks/key-features.liquid` | Bullets from `custom.key_features` |
+| `blocks/spec-table.liquid` | Spec table from `custom.specs` (JSON or `Label: Value` lines) |
+| `blocks/metafield-text.liquid` | Any product metafield by key; used for in-the-box, compatibility, card spec |
+| `blocks/breadcrumb.liquid` | Home / Collection / Product |
+| `snippets/brand-styles.liquid` | Brand CSS variables and global accent rules |
+| `snippets/whatsapp-url.liquid`, `whatsapp-float.liquid`, `header-contact.liquid`, `cart-extras.liquid` | WhatsApp links, floating button, header/drawer contact, cart extras |
+| `assets/variant-refresh.js`, `assets/countdown.js` | Variant-aware re-render; countdown ticker |

@@ -15,7 +15,7 @@
 -%}
 
 {%- if field != blank -%}
-  <div class="metafield-text rte" {{ block.shopify_attributes }}>
+  <div class="metafield-text metafield-text--{{ block.settings.style }} rte" {{ block.shopify_attributes }}>
     {%- case field.type -%}
       {%- when 'rich_text_field' -%}
         {{ field | metafield_tag }}
@@ -33,6 +33,18 @@
   </div>
 {%- endif -%}
 
+{% stylesheet %}
+  .metafield-text--caption {
+    font-size: 0.75rem;
+    color: var(--brand-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .metafield-text--caption > :is(p, ul) {
+    margin: 0;
+  }
+{% endstylesheet %}
+
 {% schema %}
 {
   "name": "t:bhotaala.blocks.metafield_text.name",
@@ -44,8 +56,29 @@
       "label": "t:bhotaala.blocks.metafield_text.key",
       "info": "t:bhotaala.blocks.metafield_text.key_info",
       "placeholder": "custom.in_the_box"
+    },
+    {
+      "type": "select",
+      "id": "style",
+      "label": "t:bhotaala.blocks.metafield_text.style",
+      "default": "default",
+      "options": [
+        {
+          "value": "default",
+          "label": "t:bhotaala.blocks.metafield_text.style_default"
+        },
+        {
+          "value": "caption",
+          "label": "t:bhotaala.blocks.metafield_text.style_caption"
+        }
+      ]
     }
   ],
-  "presets": [{ "name": "t:bhotaala.blocks.metafield_text.name", "category": "t:categories.product" }]
+  "presets": [
+    {
+      "name": "t:bhotaala.blocks.metafield_text.name",
+      "category": "t:categories.product"
+    }
+  ]
 }
 {% endschema %}

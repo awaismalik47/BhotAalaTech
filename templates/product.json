@@ -768,11 +768,20 @@
                 "padding-inline-end": 0
               },
               "blocks": {}
+            },
+            "card_spec": {
+              "type": "metafield-text",
+              "settings": {
+                "key": "custom.card_spec",
+                "style": "caption"
+              },
+              "blocks": {}
             }
           },
           "block_order": [
             "product_card_gallery_DNizbJ",
             "product_title_M7MJkb",
+            "card_spec",
             "price_gLWgA6"
           ]
         }
@@ -910,11 +919,20 @@
                 "padding-inline-end": 0
               },
               "blocks": {}
+            },
+            "card_spec": {
+              "type": "metafield-text",
+              "settings": {
+                "key": "custom.card_spec",
+                "style": "caption"
+              },
+              "blocks": {}
             }
           },
           "block_order": [
             "product_card_gallery_DNizbJ",
             "product_title_M7MJkb",
+            "card_spec",
             "price_gLWgA6"
           ]
         }

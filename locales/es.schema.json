@@ -141,7 +141,10 @@
       "metafield_text": {
         "name": "Product metafield text",
         "key": "Metafield",
-        "key_info": "namespace.key, e.g. custom.in_the_box. Renders nothing when the product has no value."
+        "key_info": "namespace.key, e.g. custom.in_the_box. Renders nothing when the product has no value.",
+        "style": "Style",
+        "style_default": "Default",
+        "style_caption": "Small caption"
       }
     },
     "sections": {

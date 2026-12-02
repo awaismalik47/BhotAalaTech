@@ -157,9 +157,10 @@
               "blocks": {}
             },
             "card_spec": {
-              "type": "custom-liquid",
+              "type": "metafield-text",
               "settings": {
-                "custom_liquid": "{%- assign card_spec = closest.product.metafields.custom.card_spec -%}{%- if card_spec != blank -%}<p class=\"card-spec\">{{ card_spec.value | escape }}</p>{%- endif -%}"
+                "key": "custom.card_spec",
+                "style": "caption"
               },
               "blocks": {}
             }
