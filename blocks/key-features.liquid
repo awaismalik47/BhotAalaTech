@@ -1,0 +1,68 @@
+{%- doc -%}
+  Short feature bullets from the product metafield custom.key_features (list of single-line text).
+  Renders nothing when the metafield is empty.
+{%- enddoc -%}
+
+{%- liquid
+  assign features = closest.product.metafields.custom.key_features.value
+  assign heading = block.settings.heading
+  if heading == blank
+    assign heading = 'bhotaala.features.heading' | t
+  endif
+-%}
+
+{%- if features != blank -%}
+  <div class="key-features" {{ block.shopify_attributes }}>
+    {%- if block.settings.show_heading -%}
+      <p class="key-features__heading h6">{{ heading | escape }}</p>
+    {%- endif -%}
+    <ul class="key-features__list" role="list">
+      {%- for feature in features limit: 8 -%}
+        <li>{{ feature | escape }}</li>
+      {%- endfor -%}
+    </ul>
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .key-features__heading {
+    margin-block: 0 8px;
+  }
+
+  .key-features__list {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .key-features__list li {
+    position: relative;
+    padding-inline-start: 20px;
+  }
+
+  .key-features__list li::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-start: 0.6em;
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background-color: var(--brand-accent);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:bhotaala.blocks.key_features.name",
+  "tag": null,
+  "settings": [
+    { "type": "paragraph", "content": "t:bhotaala.blocks.key_features.info" },
+    { "type": "checkbox", "id": "show_heading", "label": "t:bhotaala.blocks.key_features.show_heading", "default": true },
+    { "type": "text", "id": "heading", "label": "t:bhotaala.blocks.key_features.heading", "visible_if": "{{ block.settings.show_heading }}" }
+  ],
+  "presets": [{ "name": "t:bhotaala.blocks.key_features.name", "category": "t:categories.product" }]
+}
+{% endschema %}

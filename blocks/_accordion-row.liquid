@@ -1,6 +1,19 @@
 
 {% assign block_settings = block.settings %}
 
+{%- capture row_content -%}{% content_for 'blocks' %}{%- endcapture -%}
+{%- liquid
+  # Opt-in: skip rows whose blocks produced no text (e.g. empty product metafields)
+  assign row_is_empty = false
+  if block_settings.hide_when_empty and request.design_mode == false
+    assign row_text = row_content | strip_html | strip
+    if row_text == blank
+      assign row_is_empty = true
+    endif
+  endif
+-%}
+
+{% unless row_is_empty %}
 {% capture accordion_row_children %}
   <details
     class="details"
@@ -27,7 +40,7 @@
     </summary>
 
     <div class="details-content">
-      {% content_for 'blocks' %}
+      {{ row_content }}
     </div>
   </details>
 {% endcapture %}
@@ -36,6 +49,7 @@
   open_by_default_on_desktop: block_settings.open_by_default,
   open_by_default_on_mobile: block_settings.open_by_default
 %}
+{% endunless %}
 
 {% schema %}
 {
@@ -60,6 +74,13 @@
       "type": "checkbox",
       "id": "open_by_default",
       "label": "t:settings.open_row_by_default",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_when_empty",
+      "label": "t:bhotaala.settings.accordion_row.hide_when_empty",
+      "info": "t:bhotaala.settings.accordion_row.hide_when_empty_info",
       "default": false
     },
     {
@@ -338,7 +359,9 @@
           }
         }
       },
-      "block_order": ["text-1"],
+      "block_order": [
+        "text-1"
+      ],
       "settings": {
         "heading": "t:text_defaults.when_will_order_arrive"
       }

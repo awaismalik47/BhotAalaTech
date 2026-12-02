@@ -1,0 +1,78 @@
+{%- doc -%}
+  Two-column specification table from the product metafield custom.specs. Accepts a JSON object
+  ({"DPI": "25,600"}) or multi-line text with one "Label: Value" per line. Renders nothing when empty.
+{%- enddoc -%}
+
+{%- liquid
+  assign specs = closest.product.metafields.custom.specs
+-%}
+
+{%- if specs != blank -%}
+  <table class="brand-spec-table" {{ block.shopify_attributes }}>
+    <thead class="visually-hidden">
+      <tr>
+        <th scope="col">{{ 'bhotaala.specs.label' | t }}</th>
+        <th scope="col">{{ 'bhotaala.specs.value' | t }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {%- if specs.type == 'json' -%}
+        {%- for pair in specs.value -%}
+          <tr>
+            <th scope="row">{{ pair[0] | escape }}</th>
+            <td>{{ pair[1] | escape }}</td>
+          </tr>
+        {%- endfor -%}
+      {%- else -%}
+        {%- assign lines = specs.value | newline_to_br | split: '<br />' -%}
+        {%- for line in lines -%}
+          {%- assign parts = line | strip | split: ':' -%}
+          {%- if parts.size > 1 -%}
+            {%- assign label = parts | first | strip -%}
+            {%- assign value = line | strip | remove_first: parts.first | remove_first: ':' | strip -%}
+            <tr>
+              <th scope="row">{{ label | escape }}</th>
+              <td>{{ value | escape }}</td>
+            </tr>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endif -%}
+    </tbody>
+  </table>
+{%- endif -%}
+
+{% stylesheet %}
+  .brand-spec-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+  }
+
+  .brand-spec-table th,
+  .brand-spec-table td {
+    padding: 10px 0;
+    border-block-end: 1px solid var(--brand-border);
+    text-align: start;
+    vertical-align: top;
+  }
+
+  .brand-spec-table th {
+    width: 45%;
+    padding-inline-end: 16px;
+    color: var(--brand-muted);
+    font-weight: 500;
+  }
+
+  .brand-spec-table td {
+    font-variant-numeric: tabular-nums;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:bhotaala.blocks.spec_table.name",
+  "tag": null,
+  "settings": [{ "type": "paragraph", "content": "t:bhotaala.blocks.spec_table.info" }],
+  "presets": [{ "name": "t:bhotaala.blocks.spec_table.name", "category": "t:categories.product" }]
+}
+{% endschema %}

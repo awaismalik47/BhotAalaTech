@@ -31,13 +31,30 @@
       "cart_trust": "Cash on Delivery · {{ days }}-Day Replacement",
       "free_delivery_remaining_html": "You're <strong>{{ amount }}</strong> away from free delivery",
       "free_delivery_unlocked": "You've unlocked free delivery!",
-      "free_delivery_progress": "Free delivery progress"
+      "free_delivery_progress": "Free delivery progress",
+      "percent_off": "-{{ percent }}%"
     },
     "header": {
       "whatsapp_label": "Order on WhatsApp",
       "whatsapp_short": "WhatsApp",
       "call": "Call us",
       "call_aria": "Call {{ phone }}"
+    },
+    "countdown": {
+      "label": "Deal ends in",
+      "days": "d",
+      "hours": "h",
+      "minutes": "m",
+      "seconds": "s",
+      "aria": "Time left in this deal"
+    },
+    "features": {
+      "heading": "Key features"
+    },
+    "specs": {
+      "heading": "Specifications",
+      "label": "Specification",
+      "value": "Value"
     }
   },
   "blocks": {

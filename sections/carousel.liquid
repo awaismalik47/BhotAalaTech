@@ -1,5 +1,18 @@
 
 
+{%- capture carousel_content -%}
+  {% content_for 'block', type: '_carousel-content', id: 'static-carousel-content', closest.product: null %}
+{%- endcapture -%}
+{%- liquid
+  # Opt-in: render nothing until at least one card has an uploaded image (no empty review walls)
+  assign carousel_hidden = false
+  if section.settings.hide_without_images and request.design_mode == false
+    unless carousel_content contains '<img'
+      assign carousel_hidden = true
+    endunless
+  endif
+-%}
+{% unless carousel_hidden %}
 {% liquid
   if section.settings.background_color != blank
     render 'contrast-override', background_color: section.settings.background_color, section_id: section.id
@@ -26,14 +39,18 @@
 >
   {% content_for 'block', type: 'group', id: 'static-header' %}
 
-  {% content_for 'block', type: '_carousel-content', id: 'static-carousel-content', closest.product: null %}
+  {{ carousel_content }}
 </div>
+{% endunless %}
 
 {% schema %}
 {
   "name": "t:names.carousel",
   "disabled_on": {
-    "groups": ["header", "footer"]
+    "groups": [
+      "header",
+      "footer"
+    ]
   },
   "settings": [
     {
@@ -169,6 +186,12 @@
       "step": 1,
       "unit": "px",
       "default": 0
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_without_images",
+      "label": "t:bhotaala.sections.carousel.hide_without_images",
+      "default": false
     }
   ],
   "presets": [
@@ -228,7 +251,9 @@
               }
             }
           },
-          "block_order": ["heading"]
+          "block_order": [
+            "heading"
+          ]
         },
         "static-carousel-content": {
           "type": "_carousel-content",
@@ -271,7 +296,11 @@
                   }
                 }
               },
-              "block_order": ["image_1", "heading_1", "text_1"]
+              "block_order": [
+                "image_1",
+                "heading_1",
+                "text_1"
+              ]
             },
             "card_2": {
               "type": "_card",
@@ -297,7 +326,11 @@
                   }
                 }
               },
-              "block_order": ["image_2", "heading_2", "text_2"]
+              "block_order": [
+                "image_2",
+                "heading_2",
+                "text_2"
+              ]
             },
             "card_3": {
               "type": "_card",
@@ -323,7 +356,11 @@
                   }
                 }
               },
-              "block_order": ["image_3", "heading_3", "text_3"]
+              "block_order": [
+                "image_3",
+                "heading_3",
+                "text_3"
+              ]
             },
             "card_4": {
               "type": "_card",
@@ -349,10 +386,19 @@
                   }
                 }
               },
-              "block_order": ["image_4", "heading_4", "text_4"]
+              "block_order": [
+                "image_4",
+                "heading_4",
+                "text_4"
+              ]
             }
           },
-          "block_order": ["card_1", "card_2", "card_3", "card_4"]
+          "block_order": [
+            "card_1",
+            "card_2",
+            "card_3",
+            "card_4"
+          ]
         }
       }
     }

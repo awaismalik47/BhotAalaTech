@@ -1,0 +1,151 @@
+{%- doc -%}
+  Trust panel for the product page: Cash on Delivery, 100% Original, warranty, replacement window,
+  optional "open parcel" and delivery estimate. Copy comes from Theme settings → Store promises,
+  the product's custom.warranty metafield, and the block's own label overrides.
+{%- enddoc -%}
+
+{%- liquid
+  assign bs = block.settings
+  assign product = closest.product
+
+  assign cod_label = bs.cod_label
+  if cod_label == blank
+    assign cod_label = 'bhotaala.promises.cod' | t
+  endif
+  assign original_label = bs.original_label
+  if original_label == blank
+    assign original_label = 'bhotaala.promises.original' | t
+  endif
+
+  assign warranty_label = product.metafields.custom.warranty.value | default: settings.warranty_default
+  if warranty_label == blank
+    assign warranty_label = 'bhotaala.promises.warranty' | t
+  endif
+
+  assign replacement_days = settings.replacement_days | default: 7
+  assign replacement_label = 'bhotaala.promises.replacement' | t: days: replacement_days
+
+  assign delivery_label = settings.delivery_estimate
+  if delivery_label == blank
+    assign delivery_label = 'bhotaala.promises.delivery' | t
+  endif
+-%}
+
+<div
+  class="trust-badges trust-badges--{{ bs.layout }}{% if bs.boxed %} trust-badges--boxed{% endif %}"
+  {{ block.shopify_attributes }}
+>
+  <ul class="trust-badges__list list-unstyled" role="list">
+    {%- if bs.show_cod -%}
+      <li class="trust-badges__item">
+        <svg class="trust-badges__icon" fill="currentColor" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 20 20">{% render 'icon', icon: 'price_tag' %}</svg>
+        <span>{{ cod_label | escape }}</span>
+      </li>
+    {%- endif -%}
+    {%- if bs.show_original -%}
+      <li class="trust-badges__item">
+        <svg class="trust-badges__icon" fill="currentColor" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 20 20">{% render 'icon', icon: 'check_box' %}</svg>
+        <span>{{ original_label | escape }}</span>
+      </li>
+    {%- endif -%}
+    {%- if bs.show_warranty -%}
+      <li class="trust-badges__item">
+        <svg class="trust-badges__icon" fill="currentColor" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 20 20">{% render 'icon', icon: 'lock' %}</svg>
+        <span>{{ warranty_label | escape }}</span>
+      </li>
+    {%- endif -%}
+    {%- if bs.show_replacement and replacement_days > 0 -%}
+      <li class="trust-badges__item">
+        <svg class="trust-badges__icon" fill="currentColor" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 20 20">{% render 'icon', icon: 'return' %}</svg>
+        <span>{{ replacement_label }}</span>
+      </li>
+    {%- endif -%}
+    {%- if bs.show_open_parcel and settings.show_open_parcel -%}
+      <li class="trust-badges__item">
+        <svg class="trust-badges__icon" fill="currentColor" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 20 20">{% render 'icon', icon: 'box' %}</svg>
+        <span>{{ 'bhotaala.promises.open_parcel' | t }}</span>
+      </li>
+    {%- endif -%}
+  </ul>
+  {%- if bs.show_delivery -%}
+    <p class="trust-badges__delivery">
+      <svg class="trust-badges__icon" fill="currentColor" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 20 20">{% render 'icon', icon: 'truck' %}</svg>
+      <span>{{ delivery_label | escape }}</span>
+    </p>
+  {%- endif -%}
+</div>
+
+{% stylesheet %}
+  .trust-badges {
+    display: grid;
+    gap: 12px;
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+
+  .trust-badges--boxed {
+    padding: 16px;
+    border: 1px solid var(--brand-border);
+    border-radius: 12px;
+    background-color: var(--brand-surface-1);
+  }
+
+  .trust-badges__list {
+    display: grid;
+    gap: 12px 16px;
+    margin: 0;
+  }
+
+  .trust-badges--grid .trust-badges__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .trust-badges__item,
+  .trust-badges__delivery {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    margin: 0;
+  }
+
+  .trust-badges__delivery {
+    padding-block-start: 12px;
+    border-block-start: 1px solid var(--brand-border);
+    color: var(--color-foreground);
+  }
+
+  .trust-badges__icon {
+    flex: none;
+    color: var(--brand-accent);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:bhotaala.blocks.trust_badges.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "t:bhotaala.blocks.trust_badges.layout",
+      "default": "grid",
+      "options": [
+        { "value": "grid", "label": "t:bhotaala.blocks.trust_badges.layout_grid" },
+        { "value": "list", "label": "t:bhotaala.blocks.trust_badges.layout_list" }
+      ]
+    },
+    { "type": "checkbox", "id": "boxed", "label": "t:bhotaala.blocks.trust_badges.boxed", "default": true },
+    { "type": "checkbox", "id": "show_cod", "label": "t:bhotaala.blocks.trust_badges.show_cod", "default": true },
+    { "type": "text", "id": "cod_label", "label": "t:bhotaala.blocks.trust_badges.cod_label", "visible_if": "{{ block.settings.show_cod }}" },
+    { "type": "checkbox", "id": "show_original", "label": "t:bhotaala.blocks.trust_badges.show_original", "default": true },
+    { "type": "text", "id": "original_label", "label": "t:bhotaala.blocks.trust_badges.original_label", "visible_if": "{{ block.settings.show_original }}" },
+    { "type": "checkbox", "id": "show_warranty", "label": "t:bhotaala.blocks.trust_badges.show_warranty", "info": "t:bhotaala.blocks.trust_badges.show_warranty_info", "default": true },
+    { "type": "checkbox", "id": "show_replacement", "label": "t:bhotaala.blocks.trust_badges.show_replacement", "default": true },
+    { "type": "checkbox", "id": "show_open_parcel", "label": "t:bhotaala.blocks.trust_badges.show_open_parcel", "info": "t:bhotaala.blocks.trust_badges.show_open_parcel_info", "default": false },
+    { "type": "checkbox", "id": "show_delivery", "label": "t:bhotaala.blocks.trust_badges.show_delivery", "default": true }
+  ],
+  "presets": [{ "name": "t:bhotaala.blocks.trust_badges.name", "category": "t:categories.product" }]
+}
+{% endschema %}

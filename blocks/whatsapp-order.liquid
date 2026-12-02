@@ -1,26 +1,33 @@
 {%- doc -%}
-  "Order on WhatsApp" button for the product page. Builds a wa.me link with a prefilled message
-  for the selected variant (title, variant, price, URL) and keeps it current when the shopper
-  changes variant. Renders nothing until a WhatsApp number is set.
+  "Order on WhatsApp" button. On a product it prefills the selected variant's title, variant,
+  price and URL, and stays current when the shopper changes variant. Anywhere else it uses the
+  general message from Theme settings → WhatsApp. Renders nothing until a number is set.
 {%- enddoc -%}
 
 {%- liquid
   assign product = closest.product
-  assign variant = product.selected_or_first_available_variant
 
-  assign template_text = block.settings.message | default: settings.whatsapp_product_message
-  if template_text == blank
-    assign template_text = 'bhotaala.whatsapp.product_message' | t
+  if product != blank
+    assign variant = product.selected_or_first_available_variant
+    assign template_text = block.settings.message | default: settings.whatsapp_product_message
+    if template_text == blank
+      assign template_text = 'bhotaala.whatsapp.product_message' | t
+    endif
+
+    assign variant_text = ''
+    unless product.has_only_default_variant
+      assign variant_text = '(' | append: variant.title | append: ')'
+    endunless
+
+    assign price_text = variant.price | money | strip_html
+    assign url_text = request.origin | append: variant.url
+    assign message = template_text | replace: '[product]', product.title | replace: '[variant]', variant_text | replace: '[price]', price_text | replace: '[url]', url_text
+  else
+    assign message = block.settings.message | default: settings.whatsapp_default_message
+    if message == blank
+      assign message = 'bhotaala.whatsapp.default_message' | t
+    endif
   endif
-
-  assign variant_text = ''
-  unless product.has_only_default_variant
-    assign variant_text = '(' | append: variant.title | append: ')'
-  endunless
-
-  assign price_text = variant.price | money | strip_html
-  assign url_text = request.origin | append: variant.url
-  assign message = template_text | replace: '[product]', product.title | replace: '[variant]', variant_text | replace: '[price]', price_text | replace: '[url]', url_text
 
   capture wa_url
     render 'whatsapp-url', message: message, number: block.settings.number
@@ -33,10 +40,9 @@
 -%}
 
 {%- if wa_url != blank -%}
-  <whatsapp-order
+  <variant-refresh
     class="whatsapp-order whatsapp-order--{{ block.settings.style }}{% if block.settings.full_width %} whatsapp-order--full{% endif %}"
     data-block-id="{{ block.id }}"
-    data-product-id="{{ product.id }}"
     {{ block.shopify_attributes }}
   >
     <a
@@ -44,15 +50,16 @@
       href="{{ wa_url }}"
       target="_blank"
       rel="noopener"
-      ref="link"
     >
       {%- if block.settings.show_icon -%}
         <span class="whatsapp-order__icon svg-wrapper">{{ 'icon-whatsapp.svg' | inline_asset_content }}</span>
       {%- endif -%}
       <span>{{ label | escape }}</span>
     </a>
-  </whatsapp-order>
-  <script src="{{ 'whatsapp-order.js' | asset_url }}" type="module" fetchpriority="low"></script>
+  </variant-refresh>
+  {%- if product != blank -%}
+    <script src="{{ 'variant-refresh.js' | asset_url }}" type="module" fetchpriority="low"></script>
+  {%- endif -%}
 {%- elsif request.design_mode -%}
   <p class="whatsapp-order__notice" {{ block.shopify_attributes }}>
     {{ 'bhotaala.whatsapp.editor_missing_number' | t }}

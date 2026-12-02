@@ -1,0 +1,93 @@
+{%- doc -%}
+  "Save Rs. X" pill for the selected variant: compare-at price minus price, formatted with
+  `money`. Renders only when the saving is positive; refreshes when the variant changes.
+{%- enddoc -%}
+
+{%- liquid
+  assign variant = closest.product.selected_or_first_available_variant
+  assign saving = 0
+  if variant.compare_at_price > variant.price
+    assign saving = variant.compare_at_price | minus: variant.price
+    assign percent = saving | times: 100.0 | divided_by: variant.compare_at_price | round
+    assign saving_money = saving | money | strip_html
+  endif
+-%}
+
+{%- if closest.product != blank -%}
+  <variant-refresh
+    class="savings savings--{{ block.settings.style }}"
+    data-block-id="{{ block.id }}"
+    {% if saving <= 0 %}hidden{% endif %}
+    {{ block.shopify_attributes }}
+  >
+    {%- if saving > 0 -%}
+      <span class="savings__pill">
+        {{- 'bhotaala.promises.save' | t: amount: saving_money -}}
+        {%- if block.settings.show_percent %}
+          <span class="savings__percent">{{ 'bhotaala.promises.percent_off' | t: percent: percent }}</span>
+        {%- endif -%}
+      </span>
+    {%- endif -%}
+  </variant-refresh>
+  <script src="{{ 'variant-refresh.js' | asset_url }}" type="module" fetchpriority="low"></script>
+{%- endif -%}
+
+{% stylesheet %}
+  .savings {
+    display: flex;
+  }
+
+  .savings[hidden] {
+    display: none;
+  }
+
+  .savings__pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-family: var(--font-accent--family);
+    font-weight: var(--font-accent--weight);
+    font-size: 0.8125rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .savings--filled .savings__pill {
+    background-color: var(--brand-accent);
+    color: var(--brand-on-accent);
+  }
+
+  .savings--outline .savings__pill {
+    border: 1px solid var(--brand-accent);
+    color: var(--brand-accent);
+  }
+
+  .savings__percent {
+    opacity: 0.75;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:bhotaala.blocks.savings.name",
+  "tag": null,
+  "settings": [
+    { "type": "paragraph", "content": "t:bhotaala.blocks.savings.info" },
+    {
+      "type": "select",
+      "id": "style",
+      "label": "t:bhotaala.blocks.savings.style",
+      "default": "filled",
+      "options": [
+        { "value": "filled", "label": "t:bhotaala.blocks.savings.style_filled" },
+        { "value": "outline", "label": "t:bhotaala.blocks.savings.style_outline" }
+      ]
+    },
+    { "type": "checkbox", "id": "show_percent", "label": "t:bhotaala.blocks.savings.show_percent", "default": false }
+  ],
+  "presets": [{ "name": "t:bhotaala.blocks.savings.name", "category": "t:categories.product" }]
+}
+{% endschema %}

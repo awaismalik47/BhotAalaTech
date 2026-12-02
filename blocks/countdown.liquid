@@ -1,0 +1,93 @@
+{%- doc -%}
+  Optional deal countdown to a merchant-set end time. Off by default, renders nothing when
+  disabled, blank or already past, and removes itself when it reaches zero.
+{%- enddoc -%}
+
+{%- liquid
+  assign end_ts = 0
+  if block.settings.enabled and block.settings.end != blank
+    assign end_ts = block.settings.end | date: '%s' | times: 1
+  endif
+  assign now_ts = 'now' | date: '%s' | times: 1
+  assign label = block.settings.label
+  if label == blank
+    assign label = 'bhotaala.countdown.label' | t
+  endif
+-%}
+
+{%- if end_ts > now_ts -%}
+  <deal-countdown
+    class="countdown"
+    data-end="{{ end_ts }}"
+    role="timer"
+    aria-label="{{ 'bhotaala.countdown.aria' | t | escape }}"
+    {{ block.shopify_attributes }}
+  >
+    <span class="countdown__label">{{ label | escape }}</span>
+    <span class="countdown__time" aria-hidden="true">
+      <span class="countdown__unit"><span data-unit="days">--</span>{{ 'bhotaala.countdown.days' | t }}</span>
+      <span class="countdown__unit"><span data-unit="hours">--</span>{{ 'bhotaala.countdown.hours' | t }}</span>
+      <span class="countdown__unit"><span data-unit="minutes">--</span>{{ 'bhotaala.countdown.minutes' | t }}</span>
+      <span class="countdown__unit"><span data-unit="seconds">--</span>{{ 'bhotaala.countdown.seconds' | t }}</span>
+    </span>
+  </deal-countdown>
+  <script src="{{ 'countdown.js' | asset_url }}" type="module" fetchpriority="low"></script>
+{%- elsif request.design_mode and block.settings.enabled -%}
+  <p class="countdown countdown--notice" {{ block.shopify_attributes }}>{{ 'bhotaala.countdown.label' | t }}: —</p>
+{%- endif -%}
+
+{% stylesheet %}
+  .countdown {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    font-size: 0.875rem;
+  }
+
+  .countdown__label {
+    color: var(--brand-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .countdown__time {
+    display: inline-flex;
+    gap: 6px;
+  }
+
+  .countdown__unit {
+    min-width: 3.25em;
+    padding: 6px 8px;
+    border: 1px solid var(--brand-border);
+    border-radius: 8px;
+    background-color: var(--brand-surface-2);
+    text-align: center;
+    font-family: var(--font-accent--family);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .countdown__unit [data-unit] {
+    color: var(--brand-accent);
+  }
+
+  .countdown--notice {
+    color: var(--brand-muted);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:bhotaala.blocks.countdown.name",
+  "tag": null,
+  "settings": [
+    { "type": "paragraph", "content": "t:bhotaala.blocks.countdown.info" },
+    { "type": "checkbox", "id": "enabled", "label": "t:bhotaala.blocks.countdown.enabled", "default": false },
+    { "type": "text", "id": "end", "label": "t:bhotaala.blocks.countdown.end", "info": "t:bhotaala.blocks.countdown.end_info", "placeholder": "2026-12-31 23:59" },
+    { "type": "text", "id": "label", "label": "t:bhotaala.blocks.countdown.label", "placeholder": "t:bhotaala.blocks.countdown.label_placeholder" }
+  ],
+  "presets": [{ "name": "t:bhotaala.blocks.countdown.name", "category": "t:categories.product" }]
+}
+{% endschema %}
