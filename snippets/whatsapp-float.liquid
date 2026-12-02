@@ -1,0 +1,91 @@
+{%- doc -%}
+  Global floating WhatsApp button, controlled by Theme settings → WhatsApp.
+  Moves up while the product page's sticky add-to-cart bar is showing so they never overlap.
+
+  @example
+  {% render 'whatsapp-float' %}
+{%- enddoc -%}
+{%- liquid
+  assign wa_url = blank
+  if settings.whatsapp_float_enabled
+    assign message = settings.whatsapp_default_message
+    if message == blank
+      assign message = 'bhotaala.whatsapp.default_message' | t
+    endif
+    capture wa_url
+      render 'whatsapp-url', message: message
+    endcapture
+  endif
+-%}
+{%- if wa_url != blank -%}
+<a
+  class="whatsapp-float whatsapp-float--{{ settings.whatsapp_float_position | default: 'right' }}"
+  href="{{ wa_url }}"
+  target="_blank"
+  rel="noopener"
+  aria-label="{{ 'bhotaala.whatsapp.float_label' | t }}"
+>
+  {{- 'icon-whatsapp.svg' | inline_asset_content -}}
+</a>
+{%- endif -%}
+
+{% stylesheet %}
+  .whatsapp-float {
+    --whatsapp-float-size: 56px;
+    --whatsapp-float-gap: 16px;
+    --whatsapp-float-lift: 0px;
+
+    position: fixed;
+    inset-block-end: calc(max(var(--whatsapp-float-gap), env(safe-area-inset-bottom)) + var(--whatsapp-float-lift));
+    z-index: calc(var(--layer-sticky) - 1);
+    display: grid;
+    place-items: center;
+    width: var(--whatsapp-float-size);
+    height: var(--whatsapp-float-size);
+    border-radius: 50%;
+    background-color: var(--brand-whatsapp);
+    color: var(--brand-whatsapp-text);
+    box-shadow: 0 6px 20px rgb(0 0 0 / 0.45);
+    transition: transform 180ms ease-out, inset-block-end 200ms ease-out;
+  }
+
+  .whatsapp-float--right {
+    inset-inline-end: var(--whatsapp-float-gap);
+  }
+
+  .whatsapp-float--left {
+    inset-inline-start: var(--whatsapp-float-gap);
+  }
+
+  .whatsapp-float svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  .whatsapp-float:focus-visible {
+    outline: 2px solid var(--brand-accent);
+    outline-offset: 3px;
+  }
+
+  @media (any-pointer: fine) {
+    .whatsapp-float:hover {
+      transform: scale(1.06);
+    }
+  }
+
+  /* Clear the product page sticky add-to-cart bar (full-width at the bottom on mobile) */
+  body:has(.sticky-add-to-cart__bar[data-stuck='true']) .whatsapp-float {
+    --whatsapp-float-lift: 84px;
+  }
+
+  @media screen and (min-width: 750px) {
+    body:has(.sticky-add-to-cart__bar[data-stuck='true']) .whatsapp-float {
+      --whatsapp-float-lift: 0px;
+    }
+  }
+
+  /* Keep it out of the way while drawers and modals are open */
+  body:has(dialog[open]) .whatsapp-float {
+    visibility: hidden;
+  }
+{% endstylesheet %}

@@ -1,0 +1,164 @@
+{%- doc -%}
+  "Order on WhatsApp" button for the product page. Builds a wa.me link with a prefilled message
+  for the selected variant (title, variant, price, URL) and keeps it current when the shopper
+  changes variant. Renders nothing until a WhatsApp number is set.
+{%- enddoc -%}
+
+{%- liquid
+  assign product = closest.product
+  assign variant = product.selected_or_first_available_variant
+
+  assign template_text = block.settings.message | default: settings.whatsapp_product_message
+  if template_text == blank
+    assign template_text = 'bhotaala.whatsapp.product_message' | t
+  endif
+
+  assign variant_text = ''
+  unless product.has_only_default_variant
+    assign variant_text = '(' | append: variant.title | append: ')'
+  endunless
+
+  assign price_text = variant.price | money | strip_html
+  assign url_text = request.origin | append: variant.url
+  assign message = template_text | replace: '[product]', product.title | replace: '[variant]', variant_text | replace: '[price]', price_text | replace: '[url]', url_text
+
+  capture wa_url
+    render 'whatsapp-url', message: message, number: block.settings.number
+  endcapture
+
+  assign label = block.settings.label
+  if label == blank
+    assign label = 'bhotaala.whatsapp.order_button' | t
+  endif
+-%}
+
+{%- if wa_url != blank -%}
+  <whatsapp-order
+    class="whatsapp-order whatsapp-order--{{ block.settings.style }}{% if block.settings.full_width %} whatsapp-order--full{% endif %}"
+    data-block-id="{{ block.id }}"
+    data-product-id="{{ product.id }}"
+    {{ block.shopify_attributes }}
+  >
+    <a
+      class="whatsapp-order__link button{% if block.settings.style == 'secondary' %} button-secondary{% endif %}"
+      href="{{ wa_url }}"
+      target="_blank"
+      rel="noopener"
+      ref="link"
+    >
+      {%- if block.settings.show_icon -%}
+        <span class="whatsapp-order__icon svg-wrapper">{{ 'icon-whatsapp.svg' | inline_asset_content }}</span>
+      {%- endif -%}
+      <span>{{ label | escape }}</span>
+    </a>
+  </whatsapp-order>
+  <script src="{{ 'whatsapp-order.js' | asset_url }}" type="module" fetchpriority="low"></script>
+{%- elsif request.design_mode -%}
+  <p class="whatsapp-order__notice" {{ block.shopify_attributes }}>
+    {{ 'bhotaala.whatsapp.editor_missing_number' | t }}
+  </p>
+{%- endif -%}
+
+{% stylesheet %}
+  .whatsapp-order {
+    display: block;
+  }
+
+  .whatsapp-order__link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--gap-xs, 8px);
+    min-height: max(44px, var(--height-buy-buttons, 44px));
+  }
+
+  .whatsapp-order--full .whatsapp-order__link {
+    width: 100%;
+  }
+
+  .whatsapp-order--whatsapp .whatsapp-order__link {
+    --button-background-color: var(--brand-whatsapp);
+    --button-color: var(--brand-whatsapp-text);
+    --button-border-color: var(--brand-whatsapp);
+
+    background-color: var(--brand-whatsapp);
+    color: var(--brand-whatsapp-text);
+    border-color: var(--brand-whatsapp);
+  }
+
+  @media (any-pointer: fine) {
+    .whatsapp-order--whatsapp .whatsapp-order__link:hover {
+      filter: brightness(1.08);
+      background-color: var(--brand-whatsapp);
+      color: var(--brand-whatsapp-text);
+    }
+  }
+
+  .whatsapp-order__icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .whatsapp-order__notice {
+    padding: 12px;
+    border: 1px dashed var(--brand-border);
+    border-radius: 8px;
+    font-size: 0.875rem;
+    color: var(--brand-muted);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:bhotaala.blocks.whatsapp_order.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "t:bhotaala.blocks.whatsapp_order.label",
+      "placeholder": "t:bhotaala.blocks.whatsapp_order.label_placeholder"
+    },
+    {
+      "type": "textarea",
+      "id": "message",
+      "label": "t:bhotaala.blocks.whatsapp_order.message",
+      "info": "t:bhotaala.blocks.whatsapp_order.message_info"
+    },
+    {
+      "type": "text",
+      "id": "number",
+      "label": "t:bhotaala.blocks.whatsapp_order.number",
+      "info": "t:bhotaala.blocks.whatsapp_order.number_info"
+    },
+    {
+      "type": "select",
+      "id": "style",
+      "label": "t:bhotaala.blocks.whatsapp_order.style",
+      "default": "whatsapp",
+      "options": [
+        { "value": "whatsapp", "label": "t:bhotaala.blocks.whatsapp_order.style_whatsapp" },
+        { "value": "secondary", "label": "t:bhotaala.blocks.whatsapp_order.style_secondary" }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "show_icon",
+      "label": "t:bhotaala.blocks.whatsapp_order.show_icon",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "t:bhotaala.blocks.whatsapp_order.full_width",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:bhotaala.blocks.whatsapp_order.name",
+      "category": "t:categories.product"
+    }
+  ]
+}
+{% endschema %}

@@ -29,6 +29,55 @@
         "compact_mobile_headings_info": "Mobile sizes: H1 36px, H2 28px, H3 22px, H4 18px.",
         "tabular_prices": "Align numbers in prices and specs",
         "accent_divider": "Show accent line under the header"
+      },
+      "whatsapp": {
+        "name": "WhatsApp",
+        "number": "WhatsApp number",
+        "number_info": "International format, digits only, e.g. 923001234567. WhatsApp buttons stay hidden until this is set.",
+        "header_float": "Floating button",
+        "float_enabled": "Show floating WhatsApp button",
+        "float_position": "Position",
+        "position_right": "Bottom right",
+        "position_left": "Bottom left",
+        "header_messages": "Prefilled messages",
+        "default_message": "General message",
+        "product_message": "Product message",
+        "product_message_info": "Placeholders: [product], [variant], [price], [url]. Leave blank for the default.",
+        "cart_message": "Cart message intro",
+        "header_colors": "Colours",
+        "color": "Button colour",
+        "text_color": "Button text colour",
+        "text_color_info": "Dark text on WhatsApp green meets contrast guidelines; white text does not.",
+        "phone": "Phone number",
+        "phone_info": "Shown as a call link, e.g. +92 300 1234567."
+      },
+      "promises": {
+        "name": "Store promises",
+        "info": "Used in trust badges, the product page and the cart drawer.",
+        "free_delivery_threshold": "Free delivery threshold (Rs.)",
+        "free_delivery_threshold_info": "Cart total needed for free delivery. Set to 0 to hide the progress bar.",
+        "delivery_estimate": "Delivery estimate",
+        "delivery_estimate_placeholder": "Lahore: 1–2 days · Other cities: 2–4 days",
+        "warranty_default": "Default warranty",
+        "warranty_default_info": "Shown when a product has no custom.warranty metafield, e.g. \"1 Year warranty\".",
+        "replacement_days": "Replacement window (days)",
+        "show_open_parcel": "Offer \"Open parcel before you pay\""
+      }
+    },
+    "blocks": {
+      "whatsapp_order": {
+        "name": "WhatsApp order button",
+        "label": "Button label",
+        "label_placeholder": "Order on WhatsApp",
+        "message": "Message",
+        "message_info": "Placeholders: [product], [variant], [price], [url]. Leave blank to use Theme settings → WhatsApp.",
+        "number": "WhatsApp number override",
+        "number_info": "Leave blank to use Theme settings → WhatsApp.",
+        "style": "Style",
+        "style_whatsapp": "WhatsApp green",
+        "style_secondary": "Outline",
+        "show_icon": "Show WhatsApp icon",
+        "full_width": "Full width"
       }
     }
   },

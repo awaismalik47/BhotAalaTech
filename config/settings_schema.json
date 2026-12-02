@@ -153,6 +153,131 @@
     ]
   },
   {
+    "name": "t:bhotaala.settings.whatsapp.name",
+    "settings": [
+      {
+        "type": "text",
+        "id": "whatsapp_number",
+        "label": "t:bhotaala.settings.whatsapp.number",
+        "info": "t:bhotaala.settings.whatsapp.number_info",
+        "placeholder": "923001234567"
+      },
+      {
+        "type": "text",
+        "id": "store_phone",
+        "label": "t:bhotaala.settings.whatsapp.phone",
+        "info": "t:bhotaala.settings.whatsapp.phone_info"
+      },
+      {
+        "type": "header",
+        "content": "t:bhotaala.settings.whatsapp.header_float"
+      },
+      {
+        "type": "checkbox",
+        "id": "whatsapp_float_enabled",
+        "label": "t:bhotaala.settings.whatsapp.float_enabled",
+        "default": true
+      },
+      {
+        "type": "select",
+        "id": "whatsapp_float_position",
+        "label": "t:bhotaala.settings.whatsapp.float_position",
+        "default": "right",
+        "options": [
+          {
+            "value": "right",
+            "label": "t:bhotaala.settings.whatsapp.position_right"
+          },
+          {
+            "value": "left",
+            "label": "t:bhotaala.settings.whatsapp.position_left"
+          }
+        ],
+        "visible_if": "{{ settings.whatsapp_float_enabled }}"
+      },
+      {
+        "type": "header",
+        "content": "t:bhotaala.settings.whatsapp.header_messages"
+      },
+      {
+        "type": "textarea",
+        "id": "whatsapp_default_message",
+        "label": "t:bhotaala.settings.whatsapp.default_message"
+      },
+      {
+        "type": "textarea",
+        "id": "whatsapp_product_message",
+        "label": "t:bhotaala.settings.whatsapp.product_message",
+        "info": "t:bhotaala.settings.whatsapp.product_message_info"
+      },
+      {
+        "type": "textarea",
+        "id": "whatsapp_cart_message",
+        "label": "t:bhotaala.settings.whatsapp.cart_message"
+      },
+      {
+        "type": "header",
+        "content": "t:bhotaala.settings.whatsapp.header_colors"
+      },
+      {
+        "type": "color",
+        "id": "whatsapp_color",
+        "label": "t:bhotaala.settings.whatsapp.color",
+        "default": "#25D366"
+      },
+      {
+        "type": "color",
+        "id": "whatsapp_text_color",
+        "label": "t:bhotaala.settings.whatsapp.text_color",
+        "info": "t:bhotaala.settings.whatsapp.text_color_info",
+        "default": "#0A0A0A"
+      }
+    ]
+  },
+  {
+    "name": "t:bhotaala.settings.promises.name",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "t:bhotaala.settings.promises.info"
+      },
+      {
+        "type": "number",
+        "id": "free_delivery_threshold",
+        "label": "t:bhotaala.settings.promises.free_delivery_threshold",
+        "info": "t:bhotaala.settings.promises.free_delivery_threshold_info",
+        "default": 0
+      },
+      {
+        "type": "text",
+        "id": "delivery_estimate",
+        "label": "t:bhotaala.settings.promises.delivery_estimate",
+        "placeholder": "t:bhotaala.settings.promises.delivery_estimate_placeholder"
+      },
+      {
+        "type": "text",
+        "id": "warranty_default",
+        "label": "t:bhotaala.settings.promises.warranty_default",
+        "info": "t:bhotaala.settings.promises.warranty_default_info"
+      },
+      {
+        "type": "range",
+        "id": "replacement_days",
+        "label": "t:bhotaala.settings.promises.replacement_days",
+        "min": 0,
+        "max": 30,
+        "step": 1,
+        "default": 7
+      },
+      {
+        "type": "checkbox",
+        "id": "show_open_parcel",
+        "label": "t:bhotaala.settings.promises.show_open_parcel",
+        "default": false
+      }
+    ]
+  },
+  {
     "name": "t:names.typography",
     "settings": [
       {

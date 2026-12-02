@@ -8,6 +8,32 @@
  * ------------------------------------------------------------
  */
 {
+  "bhotaala": {
+    "whatsapp": {
+      "float_label": "Chat with us on WhatsApp",
+      "order_button": "Order on WhatsApp",
+      "cart_link": "Order via WhatsApp instead",
+      "default_message": "Hi BhotAala Tech! I have a question.",
+      "product_message": "Hi BhotAala Tech! I'd like to order:\n[product] [variant]\nPrice: [price]\n[url]",
+      "cart_message": "Hi BhotAala Tech! I'd like to order these items:",
+      "cart_line": "[quantity] × [title] – [price]",
+      "cart_total": "Total: [total]",
+      "editor_missing_number": "Add your WhatsApp number in Theme settings → WhatsApp to show this button."
+    },
+    "promises": {
+      "cod": "Cash on Delivery available",
+      "original": "100% Original",
+      "warranty": "Local warranty",
+      "replacement": "{{ days }}-Day Replacement",
+      "open_parcel": "Open parcel before you pay",
+      "delivery": "Lahore: 1–2 days · Other cities: 2–4 days",
+      "save": "Save {{ amount }}",
+      "cart_trust": "Cash on Delivery · {{ days }}-Day Replacement",
+      "free_delivery_remaining_html": "You're <strong>{{ amount }}</strong> away from free delivery",
+      "free_delivery_unlocked": "You've unlocked free delivery!",
+      "free_delivery_progress": "Free delivery progress"
+    }
+  },
   "blocks": {
     "load_video": "Φόρτωση βίντεο: {{ description }}",
     "sold_out": "Εξαντλήθηκε",

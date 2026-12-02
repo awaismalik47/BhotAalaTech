@@ -1,0 +1,19 @@
+{%- doc -%}
+  Outputs a wa.me URL that opens a WhatsApp chat with a prefilled message.
+  Outputs nothing when no number is available, so callers can test the captured value.
+
+  @param {string} message - Plain-text message to prefill
+  @param {string} [number] - WhatsApp number; defaults to Theme settings → WhatsApp
+
+  @example
+  {% capture wa_url %}{% render 'whatsapp-url', message: 'Hi!' %}{% endcapture %}
+{%- enddoc -%}
+{%- liquid
+  assign wa_number = number | default: settings.whatsapp_number
+  assign wa_number = wa_number | remove: '+' | remove: ' ' | remove: '-' | remove: '(' | remove: ')' | strip
+  if wa_number != blank
+    # url_encode turns spaces into "+"; WhatsApp expects %20
+    assign wa_text = message | strip_html | strip | url_encode | replace: '+', '%20'
+    echo 'https://wa.me/' | append: wa_number | append: '?text=' | append: wa_text
+  endif
+-%}
