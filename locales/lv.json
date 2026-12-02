@@ -55,6 +55,10 @@
       "heading": "Specifications",
       "label": "Specification",
       "value": "Value"
+    },
+    "breadcrumb": {
+      "label": "Breadcrumb",
+      "home": "Home"
     }
   },
   "accessibility": {

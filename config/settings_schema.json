@@ -149,6 +149,12 @@
         "id": "brand_accent_divider",
         "label": "t:bhotaala.settings.brand.accent_divider",
         "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "brand_sticky_mobile_only",
+        "label": "t:bhotaala.settings.sticky.mobile_only",
+        "default": true
       }
     ]
   },

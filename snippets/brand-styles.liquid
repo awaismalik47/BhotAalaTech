@@ -98,6 +98,13 @@
       border-block-end: 2px solid var(--brand-accent);
     }
   {% endif %}
+  {% if settings.brand_sticky_mobile_only %}
+    @media screen and (min-width: 750px) {
+      sticky-add-to-cart .sticky-add-to-cart__bar {
+        display: none;
+      }
+    }
+  {% endif %}
 {% endstyle %}
 
 {% stylesheet %}

@@ -66,6 +66,9 @@
       "accordion_row": {
         "hide_when_empty": "Hide row when it has no content",
         "hide_when_empty_info": "Useful for rows fed by product metafields."
+      },
+      "sticky": {
+        "mobile_only": "Sticky add-to-cart bar on mobile only"
       }
     },
     "blocks": {
@@ -130,6 +133,15 @@
       "spec_table": {
         "name": "Spec table",
         "info": "Reads the product metafield custom.specs. Use JSON ({\"DPI\": \"25,600\"}) or multi-line text with one \"Label: Value\" per line. Hidden when empty."
+      },
+      "breadcrumb": {
+        "name": "Breadcrumb",
+        "show_collection": "Show collection"
+      },
+      "metafield_text": {
+        "name": "Product metafield text",
+        "key": "Metafield",
+        "key_info": "namespace.key, e.g. custom.in_the_box. Renders nothing when the product has no value."
       }
     },
     "sections": {

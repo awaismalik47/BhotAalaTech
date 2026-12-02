@@ -1,0 +1,51 @@
+{%- doc -%}
+  Renders a product metafield (text, rich text or list of text) chosen by key, e.g. custom.in_the_box.
+  Works before the metafield definition exists and renders nothing when the product has no value,
+  so accordion rows set to "Hide row when it has no content" disappear cleanly.
+{%- enddoc -%}
+
+{%- liquid
+  assign key_parts = block.settings.key | strip | split: '.'
+  assign field = blank
+  if key_parts.size == 2
+    assign namespace = key_parts[0]
+    assign key = key_parts[1]
+    assign field = closest.product.metafields[namespace][key]
+  endif
+-%}
+
+{%- if field != blank -%}
+  <div class="metafield-text rte" {{ block.shopify_attributes }}>
+    {%- case field.type -%}
+      {%- when 'rich_text_field' -%}
+        {{ field | metafield_tag }}
+      {%- when 'list.single_line_text_field' -%}
+        <ul>
+          {%- for item in field.value -%}
+            <li>{{ item | escape }}</li>
+          {%- endfor -%}
+        </ul>
+      {%- when 'multi_line_text_field' -%}
+        <p>{{ field.value | escape | newline_to_br }}</p>
+      {%- else -%}
+        <p>{{ field.value | escape }}</p>
+    {%- endcase -%}
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:bhotaala.blocks.metafield_text.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "key",
+      "label": "t:bhotaala.blocks.metafield_text.key",
+      "info": "t:bhotaala.blocks.metafield_text.key_info",
+      "placeholder": "custom.in_the_box"
+    }
+  ],
+  "presets": [{ "name": "t:bhotaala.blocks.metafield_text.name", "category": "t:categories.product" }]
+}
+{% endschema %}
