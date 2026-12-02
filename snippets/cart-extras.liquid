@@ -1,0 +1,152 @@
+{%- doc -%}
+  Cart drawer additions, re-rendered with the cart on every update.
+  - `progress`: free-delivery progress bar (Theme settings → Store promises; hidden at 0).
+  - `footer`: COD / replacement trust line and an "Order via WhatsApp instead" link that
+    prefills every cart line and the total (hidden until a WhatsApp number is set).
+
+  @param {string} part - 'progress' or 'footer'
+
+  @example
+  {% render 'cart-extras', part: 'progress' %}
+{%- enddoc -%}
+
+{%- liquid
+  assign threshold = settings.free_delivery_threshold | default: 0 | times: 100
+-%}
+
+{%- if part == 'progress' and threshold > 0 and cart.item_count > 0 -%}
+  {%- liquid
+    assign remaining = threshold | minus: cart.total_price
+    assign percent = cart.total_price | times: 100 | divided_by: threshold
+    if percent > 100
+      assign percent = 100
+    endif
+    assign remaining_money = remaining | money
+  -%}
+  <div class="free-delivery">
+    <p class="free-delivery__text">
+      {%- if remaining > 0 -%}
+        {{ 'bhotaala.promises.free_delivery_remaining_html' | t: amount: remaining_money }}
+      {%- else -%}
+        {{ 'bhotaala.promises.free_delivery_unlocked' | t }}
+      {%- endif -%}
+    </p>
+    <div
+      class="free-delivery__track"
+      role="progressbar"
+      aria-label="{{ 'bhotaala.promises.free_delivery_progress' | t | escape }}"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="{{ percent }}"
+    >
+      <span class="free-delivery__bar" style="--free-delivery-percent: {{ percent }}%;"></span>
+    </div>
+  </div>
+{%- elsif part == 'footer' and cart.item_count > 0 -%}
+  {%- capture nl %}
+{% endcapture -%}
+  {%- liquid
+    assign days = settings.replacement_days | default: 7
+
+    assign intro = settings.whatsapp_cart_message
+    if intro == blank
+      assign intro = 'bhotaala.whatsapp.cart_message' | t
+    endif
+    capture message
+      echo intro
+      for item in cart.items
+        assign item_title = item.product.title
+        unless item.product.has_only_default_variant
+          assign item_title = item_title | append: ' (' | append: item.variant.title | append: ')'
+        endunless
+        assign line_price = item.final_line_price | money | strip_html
+        echo nl
+        echo 'bhotaala.whatsapp.cart_line' | t | replace: '[quantity]', item.quantity | replace: '[title]', item_title | replace: '[price]', line_price
+      endfor
+      assign total = cart.total_price | money | strip_html
+      echo nl
+      echo 'bhotaala.whatsapp.cart_total' | t | replace: '[total]', total
+    endcapture
+    capture wa_url
+      render 'whatsapp-url', message: message
+    endcapture
+  -%}
+  <div class="cart-extras__footer">
+    <p class="cart-extras__trust">{{ 'bhotaala.promises.cart_trust' | t: days: days }}</p>
+    {%- if wa_url != blank -%}
+      <a class="cart-extras__whatsapp" href="{{ wa_url }}" target="_blank" rel="noopener">
+        <span class="svg-wrapper">{{ 'icon-whatsapp.svg' | inline_asset_content }}</span>
+        <span>{{ 'bhotaala.whatsapp.cart_link' | t }}</span>
+      </a>
+    {%- endif -%}
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .free-delivery {
+    display: grid;
+    gap: 8px;
+    padding: 12px var(--drawer-padding, 20px);
+    border-block-end: 1px solid var(--brand-border);
+    font-size: 0.875rem;
+  }
+
+  .free-delivery__text {
+    margin: 0;
+  }
+
+  .free-delivery__text strong {
+    color: var(--brand-accent);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .free-delivery__track {
+    height: 6px;
+    border-radius: 999px;
+    background-color: var(--brand-border);
+    overflow: hidden;
+  }
+
+  .free-delivery__bar {
+    display: block;
+    width: var(--free-delivery-percent, 0%);
+    height: 100%;
+    border-radius: inherit;
+    background-color: var(--brand-accent);
+    transition: width 200ms ease-out;
+  }
+
+  .cart-extras__footer {
+    display: grid;
+    gap: 8px;
+    justify-items: center;
+    padding-block-start: 12px;
+    text-align: center;
+    font-size: 0.8125rem;
+  }
+
+  .cart-extras__trust {
+    margin: 0;
+    color: var(--brand-muted);
+  }
+
+  .cart-extras__whatsapp {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    color: var(--color-foreground);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .cart-extras__whatsapp .svg-wrapper {
+    color: var(--brand-whatsapp);
+  }
+
+  .cart-extras__whatsapp svg {
+    width: 18px;
+    height: 18px;
+  }
+{% endstylesheet %}

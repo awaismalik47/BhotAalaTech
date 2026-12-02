@@ -18,129 +18,151 @@
           "type": "group",
           "settings": {
             "content_direction": "column",
-            "vertical_on_mobile": true,
-            "horizontal_alignment": "flex-start",
-            "vertical_alignment": "center",
-            "align_baseline": false,
-            "horizontal_alignment_flex_direction_column": "flex-start",
-            "vertical_alignment_flex_direction_column": "center",
-            "gap": 6,
+            "gap": 16,
             "width": "fill",
-            "custom_width": 100,
             "width_mobile": "fill",
-            "custom_width_mobile": 100,
-            "height": "fit",
-            "custom_height": 100,
-            "background_media": "none",
-            "video_position": "cover",
-            "background_image_position": "cover",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_radius": 0,
-            "toggle_overlay": false,
-            "overlay_color": "#00000026",
-            "overlay_style": "solid",
-            "gradient_direction": "to top",
-            "open_in_new_tab": false,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
+            "height": "fit"
           },
           "blocks": {
-            "text_LWt8Pz": {
-              "type": "text",
+            "footer_logo": {
+              "type": "logo",
               "settings": {
-                "text": "<h2>Join our email list</h2>",
-                "width": "100%",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "h4",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
+                "inverse": true,
+                "unit": "pixel",
+                "pixel_height": 40,
+                "custom_mobile_size": true,
+                "unit_mobile": "pixel",
+                "pixel_height_mobile": 34
               },
               "blocks": {}
             },
-            "text_f9CFLH": {
+            "text_LWt8Pz": {
               "type": "text",
               "settings": {
-                "text": "<p>Get exclusive deals and early access to new products.</p>",
+                "text": "<p>100% original tech gear, delivered across Pakistan. Cash on Delivery everywhere.</p>",
+                "type_preset": "custom",
+                "width": "100%",
+                "max_width": "narrow",
+                "alignment": "left",
+                "wrap": "pretty",
+                "font_size": "0.875rem",
+                "text_color": "#A1A1A1"
+              },
+              "blocks": {}
+            },
+            "footer_payment_label": {
+              "type": "text",
+              "settings": {
+                "text": "<p><strong>Payment:</strong> Cash on Delivery</p>",
+                "type_preset": "custom",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",
-                "type_preset": "rte",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
                 "wrap": "pretty",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
+                "font_size": "0.75rem"
+              },
+              "blocks": {}
+            },
+            "footer_payment_icons": {
+              "type": "payment-icons",
+              "settings": {
+                "horizontal_alignment": "flex-start",
+                "gap": 8
               },
               "blocks": {}
             }
           },
           "block_order": [
+            "footer_logo",
             "text_LWt8Pz",
-            "text_f9CFLH"
+            "footer_payment_label",
+            "footer_payment_icons"
           ]
         },
-        "email_signup_crihX7": {
-          "type": "email-signup",
+        "footer_menu_shop": {
+          "type": "menu",
           "settings": {
-            "width": "fill",
-            "custom_width": 100,
-            "heading_preset": "h3",
-            "border_style": "all",
-            "input_style": "custom",
-            "border_width": 1,
-            "border_radius": 100,
-            "input_background_color": "{{ settings.color_palette.background }}",
-            "input_text_color": "{{ settings.color_palette.color1 }}",
-            "input_border_color": "{{ settings.color_palette.color2 }}",
-            "input_type_preset": "paragraph",
-            "style_class": "button-unstyled",
-            "display_type": "arrow",
-            "label": "Sign up",
-            "integrated_button": true,
-            "button_type_preset": "paragraph",
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
+            "menu": "main-menu",
+            "heading": "Shop",
+            "menu_spacing": 10,
+            "show_as_accordion": true,
+            "accordion_icon": "plus",
+            "accordion_dividers": true,
+            "heading_preset": "paragraph",
+            "link_preset": "paragraph"
           },
           "blocks": {}
+        },
+        "footer_menu_help": {
+          "type": "menu",
+          "settings": {
+            "menu": "footer",
+            "heading": "Help",
+            "menu_spacing": 10,
+            "show_as_accordion": true,
+            "accordion_icon": "plus",
+            "accordion_dividers": true,
+            "heading_preset": "paragraph",
+            "link_preset": "paragraph"
+          },
+          "blocks": {}
+        },
+        "footer_contact": {
+          "type": "group",
+          "settings": {
+            "content_direction": "column",
+            "gap": 10,
+            "width": "fill",
+            "width_mobile": "fill",
+            "height": "fit"
+          },
+          "blocks": {
+            "footer_contact_heading": {
+              "type": "text",
+              "settings": {
+                "text": "<p><strong>Contact</strong></p>",
+                "type_preset": "paragraph",
+                "width": "100%",
+                "max_width": "normal",
+                "alignment": "left",
+                "wrap": "pretty"
+              },
+              "blocks": {}
+            },
+            "footer_contact_text": {
+              "type": "text",
+              "settings": {
+                "text": "<p>WhatsApp: add your number<br/>Phone: add your number<br/>Email: <a href=\"mailto:bhotalatech@gmail.com\" title=\"Email\">bhotalatech@gmail.com</a><br/>Lahore, Pakistan</p>",
+                "type_preset": "custom",
+                "width": "100%",
+                "max_width": "normal",
+                "alignment": "left",
+                "wrap": "pretty",
+                "font_size": "0.875rem",
+                "line_height": "loose"
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "footer_contact_heading",
+            "footer_contact_text"
+          ]
         }
       },
       "block_order": [
         "group_H6VpwJ",
-        "email_signup_crihX7"
+        "footer_menu_shop",
+        "footer_menu_help",
+        "footer_contact"
       ],
       "name": "t:names.footer",
       "settings": {
         "section_width": "page-width",
-        "gap": 20,
-        "background_color": "{{ settings.color_palette.background }}",
-        "padding-block-start": 30,
-        "padding-block-end": 30
+        "gap": 32,
+        "background_color": "#0A0A0A",
+        "padding-block-start": 56,
+        "padding-block-end": 32
       }
     },
     "footer_utilities_jLGE8U": {
@@ -149,7 +171,7 @@
         "footer_copyright_jweRK8": {
           "type": "footer-copyright",
           "settings": {
-            "show_powered_by": true,
+            "show_powered_by": false,
             "font_size": "0.75rem",
             "case": "none"
           },
@@ -166,11 +188,12 @@
         "social_links_Ew63Kq": {
           "type": "social-links",
           "settings": {
-            "facebook_url": "https://www.facebook.com/",
-            "instagram_url": "https://www.instagram.com/",
-            "youtube_url": "https://www.youtube.com/",
-            "tiktok_url": "https://www.tiktok.com/",
-            "twitter_url": "https://x.com/"
+            "icon_color": "{{ settings.color_palette.foreground }}",
+            "facebook_url": "",
+            "instagram_url": "",
+            "tiktok_url": "",
+            "youtube_url": "",
+            "twitter_url": ""
           },
           "blocks": {}
         }
@@ -186,9 +209,9 @@
         "gap": 24,
         "divider_thickness": 1,
         "divider_color": "{{ settings.color_palette.color2 }}",
-        "background_color": "{{ settings.color_palette.background }}",
+        "background_color": "#0A0A0A",
         "padding-block-start": 20,
-        "padding-block-end": 48
+        "padding-block-end": 96
       }
     }
   },
