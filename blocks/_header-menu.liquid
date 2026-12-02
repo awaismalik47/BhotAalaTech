@@ -11,6 +11,19 @@
   assign effective_submenu_color = block_settings.background_color | default: settings.page_background_color
 %}
 
+{%- liquid
+  # Highlighted top-level item (e.g. "Deals"), matched by link handle so the menu loops stay simple
+  assign highlight_handle = block_settings.highlight_link | handleize
+-%}
+{%- if highlight_handle != blank -%}
+  {% style %}
+    .menu-list__link[data-link-handle='{{ highlight_handle }}'],
+    .menu-drawer__menu-item[data-link-handle='{{ highlight_handle }}'] {
+      color: var(--brand-accent);
+    }
+  {% endstyle %}
+{%- endif -%}
+
 {% case variant %}
   {% when 'mobile' %}
     <div
@@ -106,7 +119,7 @@
           <a
             href="{{ link.url }}"
             data-skip-node-update="true"
-            class="menu-list__link{% if link.active %} menu-list__link--active{% endif %}"
+            class="menu-list__link{% if link.active %} menu-list__link--active{% endif %}" data-link-handle="{{ link.handle }}"
             {% if link.current %}
               aria-current="page"
             {% endif %}
@@ -1079,6 +1092,12 @@
     {
       "type": "header",
       "content": "t:content.submenu_feature"
+    },
+    {
+      "type": "text",
+      "id": "highlight_link",
+      "label": "t:bhotaala.blocks.header_menu.highlight_link",
+      "info": "t:bhotaala.blocks.header_menu.highlight_link_info"
     },
     {
       "type": "select",

@@ -1,0 +1,136 @@
+{%- doc -%}
+  WhatsApp (and optional phone) contact links for the header.
+  - `header`: compact WhatsApp link beside the header actions (desktop only).
+  - `drawer`: full-width WhatsApp and call buttons pinned to the bottom of the mobile menu.
+  Uses the number and message from Theme settings → WhatsApp; renders nothing without them.
+
+  @param {string} variant - 'header' or 'drawer'
+  @param {string} [label] - Merchant label for the WhatsApp link
+  @param {boolean} [show_whatsapp] - Drawer only; defaults to true
+  @param {boolean} [show_phone] - Drawer only; show a call button when a phone number is set
+
+  @example
+  {% render 'header-contact', variant: 'header', label: section.settings.whatsapp_link_label %}
+{%- enddoc -%}
+{%- liquid
+  assign message = settings.whatsapp_default_message
+  if message == blank
+    assign message = 'bhotaala.whatsapp.default_message' | t
+  endif
+  capture wa_url
+    render 'whatsapp-url', message: message
+  endcapture
+
+  assign wa_label = label
+  if wa_label == blank
+    assign wa_label = 'bhotaala.header.whatsapp_label' | t
+  endif
+
+  assign phone = settings.store_phone | strip
+  assign phone_href = phone | remove: ' ' | remove: '-' | remove: '(' | remove: ')'
+
+  if show_whatsapp == false
+    assign wa_url = blank
+  endif
+  if show_phone != true
+    assign phone = blank
+  endif
+-%}
+
+{%- if variant == 'header' and wa_url != blank -%}
+  <a class="header-contact header-contact--header" href="{{ wa_url }}" target="_blank" rel="noopener">
+    <span class="svg-wrapper header-contact__icon">{{ 'icon-whatsapp.svg' | inline_asset_content }}</span>
+    <span class="header-contact__label">{{ wa_label | escape }}</span>
+  </a>
+{%- elsif variant == 'drawer' -%}
+  {%- if wa_url != blank or phone != blank -%}
+    <div class="header-contact header-contact--drawer">
+      {%- if wa_url != blank -%}
+        <a class="button header-contact__button header-contact__button--whatsapp" href="{{ wa_url }}" target="_blank" rel="noopener">
+          <span class="svg-wrapper header-contact__icon">{{ 'icon-whatsapp.svg' | inline_asset_content }}</span>
+          <span>{{ wa_label | escape }}</span>
+        </a>
+      {%- endif -%}
+      {%- if phone != blank -%}
+        <a
+          class="button button-secondary header-contact__button"
+          href="tel:{{ phone_href }}"
+          aria-label="{{ 'bhotaala.header.call_aria' | t: phone: phone | escape }}"
+        >
+          {{ 'bhotaala.header.call' | t }}
+        </a>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+{%- endif -%}
+
+{% stylesheet %}
+  .header-contact--header {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding-inline: 12px;
+    margin-inline-end: 4px;
+    border: 1px solid var(--brand-border);
+    border-radius: 999px;
+    color: var(--color-foreground);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: border-color 180ms ease-out, color 180ms ease-out;
+  }
+
+  .header-contact--header .header-contact__icon {
+    color: var(--brand-whatsapp);
+  }
+
+  @media screen and (min-width: 990px) {
+    .header-contact--header {
+      display: inline-flex;
+    }
+  }
+
+  @media (any-pointer: fine) {
+    .header-contact--header:hover {
+      border-color: var(--brand-whatsapp);
+    }
+  }
+
+  .header-contact__icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .header-contact--drawer {
+    position: sticky;
+    inset-block-end: 0;
+    z-index: 1;
+    display: grid;
+    gap: 8px;
+    margin-block-start: auto;
+    padding: 16px var(--drawer-padding, 20px) max(16px, env(safe-area-inset-bottom));
+    border-block-start: 1px solid var(--brand-border);
+    background-color: var(--color-background);
+  }
+
+  .header-contact__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 48px;
+  }
+
+  .header-contact__button--whatsapp {
+    background-color: var(--brand-whatsapp);
+    border-color: var(--brand-whatsapp);
+    color: var(--brand-whatsapp-text);
+  }
+
+  .header-contact__button--whatsapp .header-contact__icon {
+    color: currentcolor;
+  }
+{% endstylesheet %}

@@ -32,6 +32,12 @@
       "free_delivery_remaining_html": "You're <strong>{{ amount }}</strong> away from free delivery",
       "free_delivery_unlocked": "You've unlocked free delivery!",
       "free_delivery_progress": "Free delivery progress"
+    },
+    "header": {
+      "whatsapp_label": "Order on WhatsApp",
+      "whatsapp_short": "WhatsApp",
+      "call": "Call us",
+      "call_aria": "Call {{ phone }}"
     }
   },
   "blocks": {

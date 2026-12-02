@@ -142,7 +142,17 @@
     "brand_card_glow": true,
     "brand_compact_mobile_headings": true,
     "brand_tabular_prices": true,
-    "brand_accent_divider": false
+    "brand_accent_divider": false,
+    "whatsapp_header_link": true,
+    "whatsapp_header_label": "",
+    "whatsapp_drawer_phone": true,
+    "whatsapp_float_enabled": true,
+    "whatsapp_float_position": "right",
+    "whatsapp_color": "#25D366",
+    "whatsapp_text_color": "#0A0A0A",
+    "free_delivery_threshold": 0,
+    "replacement_days": 7,
+    "show_open_parcel": false
   },
   "presets": {
     "Horizon": {

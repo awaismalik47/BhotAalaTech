@@ -170,6 +170,30 @@
       },
       {
         "type": "header",
+        "content": "t:bhotaala.sections.header.header_contact",
+        "info": "t:bhotaala.sections.header.show_whatsapp_link_info"
+      },
+      {
+        "type": "checkbox",
+        "id": "whatsapp_header_link",
+        "label": "t:bhotaala.sections.header.show_whatsapp_link",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "whatsapp_header_label",
+        "label": "t:bhotaala.sections.header.whatsapp_link_label",
+        "placeholder": "t:bhotaala.sections.header.whatsapp_link_label_placeholder",
+        "visible_if": "{{ settings.whatsapp_header_link }}"
+      },
+      {
+        "type": "checkbox",
+        "id": "whatsapp_drawer_phone",
+        "label": "t:bhotaala.sections.header.show_drawer_phone",
+        "default": true
+      },
+      {
+        "type": "header",
         "content": "t:bhotaala.settings.whatsapp.header_float"
       },
       {

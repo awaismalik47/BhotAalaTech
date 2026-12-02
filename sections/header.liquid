@@ -102,6 +102,9 @@
   endif
 
   capture actions
+    if settings.whatsapp_header_link
+      render 'header-contact', variant: 'header', label: settings.whatsapp_header_label
+    endif
     render 'header-actions', customer_account_menu: section.settings.customer_account_menu, display_style: section.settings.actions_display_style, section: section
   endcapture
 

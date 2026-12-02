@@ -78,6 +78,20 @@
         "style_secondary": "Outline",
         "show_icon": "Show WhatsApp icon",
         "full_width": "Full width"
+      },
+      "header_menu": {
+        "highlight_link": "Highlighted menu item",
+        "highlight_link_info": "Exact title of a top-level menu item to show in the accent colour, e.g. Deals."
+      }
+    },
+    "sections": {
+      "header": {
+        "header_contact": "WhatsApp & phone",
+        "show_whatsapp_link": "Show WhatsApp link",
+        "show_whatsapp_link_info": "Uses the number from Theme settings → WhatsApp. Shown on desktop and at the bottom of the mobile menu.",
+        "whatsapp_link_label": "WhatsApp link label",
+        "whatsapp_link_label_placeholder": "Order on WhatsApp",
+        "show_drawer_phone": "Show phone button in mobile menu"
       }
     }
   },
