@@ -8,6 +8,30 @@
  * ------------------------------------------------------------
  */
 {
+  "bhotaala": {
+    "settings": {
+      "brand": {
+        "name": "Brand",
+        "header_colors": "Brand accents",
+        "info": "Used for highlights the core settings don't cover: sale prices, selected states, focus ring, stock status. Keep the accent to about 5–10% of any screen.",
+        "accent_color": "Accent",
+        "on_accent_color": "Text on accent",
+        "on_accent_color_info": "Use a dark colour. White text on a bright accent fails contrast.",
+        "muted_color": "Muted text",
+        "muted_color_info": "Lightest grey used for captions and struck-through prices. Keep it at least #8A8A8A on dark backgrounds.",
+        "urgency_color": "Low stock",
+        "success_color": "In stock",
+        "error_color": "Error",
+        "header_effects": "Effects",
+        "highlight_sale_price": "Show sale prices in accent colour",
+        "card_glow": "Accent border and glow on card hover",
+        "compact_mobile_headings": "Compact headings on mobile",
+        "compact_mobile_headings_info": "Mobile sizes: H1 36px, H2 28px, H3 22px, H4 18px.",
+        "tabular_prices": "Align numbers in prices and specs",
+        "accent_divider": "Show accent line under the header"
+      }
+    }
+  },
   "names": {
     "404": "404",
     "colors": "Färgpalett",

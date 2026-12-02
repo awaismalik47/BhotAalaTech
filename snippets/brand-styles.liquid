@@ -1,0 +1,145 @@
+{%- doc -%}
+  BhotAala Tech brand layer. Outputs the Brand and WhatsApp theme settings as CSS custom
+  properties and the few global rules that core Horizon settings can't express: accent focus
+  ring, sale-price highlight, card hover glow, stock-status colours, compact mobile headings.
+
+  Rendered once from `layout/theme.liquid`, after `color-palette`, so it can read palette
+  variables. See DESIGN.md for the token contract.
+
+  @example
+  {% render 'brand-styles' %}
+{%- enddoc -%}
+
+{%- liquid
+  assign accent = settings.brand_accent_color | default: '#A3FF12'
+  assign accent_hover = accent | color_lighten: 10
+  assign accent_pressed = accent | color_darken: 6
+  assign on_accent = settings.brand_on_accent_color | default: '#0A0A0A'
+  assign whatsapp = settings.whatsapp_color | default: '#25D366'
+-%}
+
+{% style %}
+  :root {
+    --brand-accent: {{ accent }};
+    --brand-accent-rgb: {{ accent.rgb }};
+    --brand-accent-hover: {{ accent_hover }};
+    --brand-accent-pressed: {{ accent_pressed }};
+    --brand-on-accent: {{ on_accent }};
+    --brand-muted: {{ settings.brand_muted_color | default: '#8A8A8A' }};
+    --brand-surface-1: {{ settings.color_palette.color1 | default: '#141414' }};
+    --brand-surface-2: {{ settings.palette_input_background | default: '#1C1C1C' }};
+    --brand-border: {{ settings.color_palette.color2 | default: '#2A2A2A' }};
+    --brand-glow: 0 0 24px rgb({{ accent.rgb }} / 0.35);
+    --brand-whatsapp: {{ whatsapp }};
+    --brand-whatsapp-text: {{ settings.whatsapp_text_color | default: '#FFFFFF' }};
+
+    /* Status colours tuned for a dark background */
+    --color-error: {{ settings.brand_error_color | default: '#FF4D4F' }};
+    --color-success: {{ settings.brand_success_color | default: '#3DDC84' }};
+    --color-instock: {{ settings.brand_success_color | default: '#3DDC84' }};
+    --color-lowstock: {{ settings.brand_urgency_color | default: '#FFB020' }};
+    --color-outofstock: {{ settings.brand_muted_color | default: '#8A8A8A' }};
+  }
+
+  {% if settings.brand_compact_mobile_headings %}
+    @media screen and (max-width: 749px) {
+      :root {
+        --font-size--h1: 2.25rem;
+        --font-size--h2: 1.75rem;
+        --font-size--h3: 1.375rem;
+        --font-size--h4: 1.125rem;
+      }
+    }
+  {% endif %}
+
+  {% if settings.brand_highlight_sale_price %}
+    .price-item__group.price:has(~ .compare-at-price),
+    .compare-at-price ~ .price-item__group.price {
+      color: var(--brand-accent);
+    }
+  {% endif %}
+
+  {% if settings.brand_tabular_prices %}
+    .price,
+    .compare-at-price,
+    .unit-price,
+    product-price,
+    .cart-items__price,
+    .brand-spec-table td {
+      font-variant-numeric: tabular-nums;
+    }
+  {% endif %}
+
+  {% if settings.brand_card_glow %}
+    .product-card .card-gallery,
+    .collection-card,
+    .brand-tile {
+      transition:
+        box-shadow var(--brand-motion, 180ms) ease-out,
+        border-color var(--brand-motion, 180ms) ease-out;
+    }
+
+    @media (any-pointer: fine) {
+      .product-card:hover .card-gallery,
+      .collection-card:hover,
+      .brand-tile:hover {
+        box-shadow: 0 0 0 1px var(--brand-accent), var(--brand-glow);
+      }
+    }
+
+    .product-card:focus-within .card-gallery,
+    .collection-card:focus-within {
+      box-shadow: 0 0 0 1px var(--brand-accent);
+    }
+  {% endif %}
+
+  {% if settings.brand_accent_divider %}
+    #header-group .header-section {
+      border-block-end: 2px solid var(--brand-accent);
+    }
+  {% endif %}
+{% endstyle %}
+
+{% stylesheet %}
+  /* Accent focus ring everywhere; dark ring on accent surfaces so it stays visible */
+  *:focus-visible {
+    outline-color: var(--brand-accent);
+  }
+
+  .brand-on-accent *:focus-visible {
+    outline-color: var(--brand-on-accent);
+  }
+
+  ::selection {
+    background-color: var(--brand-accent);
+    color: var(--brand-on-accent);
+  }
+
+  /* One highlighted word: bold or italic text inside a heading renders in the accent colour */
+  :is(h1, h2, h3, .h1, .h2, .h3) :is(strong, em) {
+    color: var(--brand-accent);
+    font-style: normal;
+  }
+
+  .compare-at-price {
+    color: var(--brand-muted);
+    text-decoration-color: var(--brand-muted);
+  }
+
+  /* Product media sits on a raised surface so cut-out images read well on the dark page */
+  .product-card .card-gallery,
+  .product-media-container {
+    background-color: var(--brand-surface-1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+{% endstylesheet %}

@@ -70,6 +70,89 @@
     ]
   },
   {
+    "name": "t:bhotaala.settings.brand.name",
+    "settings": [
+      {
+        "type": "header",
+        "content": "t:bhotaala.settings.brand.header_colors",
+        "info": "t:bhotaala.settings.brand.info"
+      },
+      {
+        "type": "color",
+        "id": "brand_accent_color",
+        "label": "t:bhotaala.settings.brand.accent_color",
+        "default": "#A3FF12"
+      },
+      {
+        "type": "color",
+        "id": "brand_on_accent_color",
+        "label": "t:bhotaala.settings.brand.on_accent_color",
+        "info": "t:bhotaala.settings.brand.on_accent_color_info",
+        "default": "#0A0A0A"
+      },
+      {
+        "type": "color",
+        "id": "brand_muted_color",
+        "label": "t:bhotaala.settings.brand.muted_color",
+        "info": "t:bhotaala.settings.brand.muted_color_info",
+        "default": "#8A8A8A"
+      },
+      {
+        "type": "color",
+        "id": "brand_urgency_color",
+        "label": "t:bhotaala.settings.brand.urgency_color",
+        "default": "#FFB020"
+      },
+      {
+        "type": "color",
+        "id": "brand_success_color",
+        "label": "t:bhotaala.settings.brand.success_color",
+        "default": "#3DDC84"
+      },
+      {
+        "type": "color",
+        "id": "brand_error_color",
+        "label": "t:bhotaala.settings.brand.error_color",
+        "default": "#FF4D4F"
+      },
+      {
+        "type": "header",
+        "content": "t:bhotaala.settings.brand.header_effects"
+      },
+      {
+        "type": "checkbox",
+        "id": "brand_highlight_sale_price",
+        "label": "t:bhotaala.settings.brand.highlight_sale_price",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "brand_card_glow",
+        "label": "t:bhotaala.settings.brand.card_glow",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "brand_compact_mobile_headings",
+        "label": "t:bhotaala.settings.brand.compact_mobile_headings",
+        "info": "t:bhotaala.settings.brand.compact_mobile_headings_info",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "brand_tabular_prices",
+        "label": "t:bhotaala.settings.brand.tabular_prices",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "brand_accent_divider",
+        "label": "t:bhotaala.settings.brand.accent_divider",
+        "default": false
+      }
+    ]
+  },
+  {
     "name": "t:names.typography",
     "settings": [
       {
