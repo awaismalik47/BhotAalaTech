@@ -60,7 +60,8 @@
             "background_color": "#a3ff12",
             "text_color": "#111315",
             "button_background": "#111315",
-            "button_text": "#ffffff"
+            "button_text": "#ffffff",
+            "image": "shopify://shop_images/Panda_Speaker_Joyful_Glow.png"
           },
           "blocks": {}
         },
