@@ -229,12 +229,12 @@
               "type": "group",
               "settings": {
                 "content_direction": "row",
+                "vertical_on_mobile": false,
+                "vertical_alignment": "center",
                 "gap": 12,
                 "width": "fill",
                 "width_mobile": "fill",
-                "height": "fit",
-                "vertical_on_mobile": false,
-                "vertical_alignment": "center"
+                "height": "fit"
               },
               "blocks": {
                 "price_tVjtKg": {
@@ -325,7 +325,6 @@
           ]
         }
       },
-      "block_order": [],
       "settings": {
         "content_width": "content-center-aligned",
         "desktop_media_position": "left",
@@ -340,18 +339,6 @@
     },
     "story_1": {
       "type": "media-with-content",
-      "disabled": true,
-      "name": "Feature story",
-      "settings": {
-        "media_position": "left",
-        "media_width": "medium",
-        "media_height": "60svh",
-        "section_width": "page-width",
-        "extend_media": false,
-        "background_color": "#FFFFFF",
-        "padding-block-start": 48,
-        "padding-block-end": 48
-      },
       "blocks": {
         "media": {
           "type": "_media-without-appearance",
@@ -375,10 +362,10 @@
               "type": "text",
               "settings": {
                 "text": "<h3>Built for <strong>precision</strong></h3>",
-                "type_preset": "h3",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",
+                "type_preset": "h3",
                 "wrap": "pretty"
               },
               "blocks": {}
@@ -387,10 +374,10 @@
               "type": "text",
               "settings": {
                 "text": "<p>Describe the headline feature. Enable this section in the theme editor when you have a feature image.</p>",
-                "type_preset": "paragraph",
                 "width": "100%",
                 "max_width": "narrow",
                 "alignment": "left",
+                "type_preset": "paragraph",
                 "wrap": "pretty"
               },
               "blocks": {}
@@ -402,14 +389,10 @@
           ]
         }
       },
-      "block_order": []
-    },
-    "story_2": {
-      "type": "media-with-content",
       "disabled": true,
       "name": "Feature story",
       "settings": {
-        "media_position": "right",
+        "media_position": "left",
         "media_width": "medium",
         "media_height": "60svh",
         "section_width": "page-width",
@@ -417,7 +400,10 @@
         "background_color": "#FFFFFF",
         "padding-block-start": 48,
         "padding-block-end": 48
-      },
+      }
+    },
+    "story_2": {
+      "type": "media-with-content",
       "blocks": {
         "media": {
           "type": "_media-without-appearance",
@@ -441,10 +427,10 @@
               "type": "text",
               "settings": {
                 "text": "<h3>All-day <strong>comfort</strong></h3>",
-                "type_preset": "h3",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",
+                "type_preset": "h3",
                 "wrap": "pretty"
               },
               "blocks": {}
@@ -453,10 +439,10 @@
               "type": "text",
               "settings": {
                 "text": "<p>Describe a second feature. Enable this section in the theme editor when you have a feature image.</p>",
-                "type_preset": "paragraph",
                 "width": "100%",
                 "max_width": "narrow",
                 "alignment": "left",
+                "type_preset": "paragraph",
                 "wrap": "pretty"
               },
               "blocks": {}
@@ -468,7 +454,18 @@
           ]
         }
       },
-      "block_order": []
+      "disabled": true,
+      "name": "Feature story",
+      "settings": {
+        "media_position": "right",
+        "media_width": "medium",
+        "media_height": "60svh",
+        "section_width": "page-width",
+        "extend_media": false,
+        "background_color": "#FFFFFF",
+        "padding-block-start": 48,
+        "padding-block-end": 48
+      }
     },
     "complementary": {
       "type": "product-recommendations",
@@ -593,15 +590,15 @@
               "type": "text",
               "settings": {
                 "text": "<p>{{ closest.product.vendor }}</p>",
-                "type_preset": "custom",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",
-                "wrap": "pretty",
+                "type_preset": "custom",
                 "font": "var(--font-subheading--family)",
                 "font_size": "0.625rem",
                 "letter_spacing": "loose",
                 "case": "uppercase",
+                "wrap": "pretty",
                 "text_color": "#3F6212",
                 "padding-block-start": 8
               },
@@ -786,15 +783,15 @@
               "type": "text",
               "settings": {
                 "text": "<p>{{ closest.product.vendor }}</p>",
-                "type_preset": "custom",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",
-                "wrap": "pretty",
+                "type_preset": "custom",
                 "font": "var(--font-subheading--family)",
                 "font_size": "0.625rem",
                 "letter_spacing": "loose",
                 "case": "uppercase",
+                "wrap": "pretty",
                 "text_color": "#3F6212",
                 "padding-block-start": 8
               },
@@ -858,7 +855,6 @@
     },
     "product_videos": {
       "type": "product-videos",
-      "name": "See it in Action",
       "blocks": {
         "in_box": {
           "type": "_action-video",
@@ -890,6 +886,7 @@
         "setup",
         "how_to"
       ],
+      "name": "See it in Action",
       "settings": {
         "heading": "See it in Action",
         "aspect_ratio": "9 / 16",
@@ -900,7 +897,6 @@
     },
     "product_tabs": {
       "type": "product-tabs",
-      "name": "Product tabs",
       "blocks": {
         "tab_delivery": {
           "type": "_product-tab",
@@ -923,6 +919,7 @@
         "tab_delivery",
         "tab_warranty"
       ],
+      "name": "Product tabs",
       "settings": {
         "description_label": "Description",
         "padding-block-start": 24,
@@ -931,7 +928,6 @@
     },
     "breadcrumbs": {
       "type": "section",
-      "name": "Breadcrumbs",
       "blocks": {
         "crumbs": {
           "type": "breadcrumb",
@@ -944,6 +940,7 @@
       "block_order": [
         "crumbs"
       ],
+      "name": "Breadcrumbs",
       "settings": {
         "content_direction": "column",
         "gap": 0,
