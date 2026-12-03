@@ -103,8 +103,19 @@
               {% if product_option_value.size > longest_value and option_id_attribute %}
                 {% assign longest_value = product_option_value.size %}
               {% endif %}
+              {%- liquid
+                # BhotAala: colour options without swatch data get a dot from the value's name (e.g. "Black")
+                assign option_name_lower = product_option.name | downcase
+                assign dot_colour = blank
+                if variant_style == 'buttons' and option_name_lower == 'color' or option_name_lower == 'colour'
+                  assign dot_colour = product_option_value.swatch.color | default: product_option_value.name | downcase | remove: ' '
+                endif
+              -%}
               <label
-                class="variant-option__button-label{% if variant_style == 'swatch' %} variant-option__button-label--has-swatch{% endif %}"
+                class="variant-option__button-label{% if variant_style == 'swatch' %} variant-option__button-label--has-swatch{% endif %}{% if dot_colour != blank %} variant-option__button-label--dot{% endif %}"
+                {% if dot_colour != blank %}
+                  style="--variant-dot: {{ dot_colour }};"
+                {% endif %}
               >
                 <input
                   type="radio"

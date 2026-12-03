@@ -81,6 +81,9 @@
     },
     "product_videos": {
       "editor_empty": "This product has no clips yet. Add videos to its \"Video\" metafields in the product admin, then they appear here."
+    },
+    "product_tabs": {
+      "label": "Product details"
     }
   },
   "accessibility": {

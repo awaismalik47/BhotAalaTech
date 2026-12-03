@@ -1,0 +1,341 @@
+{% comment %}
+  Section contract.
+  Tabbed product details under the main product area. Tabs are built from the product
+  description: the text before the first <h3> becomes "Description", and every <h3> heading
+  (Key features, Specifications, What's in the box...) becomes its own tab. Extra tabs such as
+  delivery or warranty come from the section's tab blocks; their tab buttons are added by
+  product-tabs.js from each panel's heading. The Description tab also shows the
+  key features list and an optional banner from the product metafield custom.feature_banner.
+  Without JavaScript every panel is shown in order with its heading.
+  @example
+  <!-- Product template → "Product tabs", below the main product information -->
+{% endcomment %}
+
+{%- liquid
+  assign tabs_id = 'ProductTabs-' | append: section.id
+  assign description = product.description
+  # parts.first is always the text before the first <h3> (empty when the description starts with one)
+  assign parts = description | split: '<h3'
+  assign intro = parts.first | strip
+
+  # Key features list for the Description tab: the first description section whose heading mentions "feature"
+  assign feature_heading = ''
+  assign feature_body = ''
+  for part in parts
+    if forloop.first
+      continue
+    endif
+    assign heading_html = part | split: '</h3>' | first
+    assign heading = heading_html | split: '>' | last | strip_html | strip
+    assign heading_lower = heading | downcase
+    if heading_lower contains 'feature'
+      assign feature_heading = heading
+      assign feature_body = part | remove_first: heading_html | remove_first: '</h3>'
+      break
+    endif
+  endfor
+
+  assign banner = product.metafields.custom.feature_banner.value
+-%}
+
+{%- capture extra_tabs -%}
+  {%- content_for 'blocks' -%}
+{%- endcapture -%}
+
+{%- if product != blank -%}
+  <div class="section-background"></div>
+  <div
+    class="section section--page-width spacing-style"
+    style="{% render 'spacing-style', settings: section.settings %}"
+  >
+    <product-tabs class="product-tabs" data-tabs-id="{{ tabs_id }}">
+      <div class="product-tabs__list" role="tablist" aria-label="{{ 'bhotaala.product_tabs.label' | t | escape }}" ref="tablist">
+        <button
+          type="button"
+          role="tab"
+          class="product-tabs__tab"
+          id="{{ tabs_id }}-tab-0"
+          aria-controls="{{ tabs_id }}-panel-0"
+          aria-selected="true"
+          ref="tabs[]"
+        >
+          {{- section.settings.description_label | default: 'Description' | escape -}}
+        </button>
+        {%- for part in parts -%}
+          {%- if forloop.first -%}{%- continue -%}{%- endif -%}
+          {%- liquid
+            assign heading_html = part | split: '</h3>' | first
+            assign heading = heading_html | split: '>' | last | strip_html | strip
+          -%}
+          {%- if heading != blank -%}
+            <button
+              type="button"
+              role="tab"
+              class="product-tabs__tab"
+              id="{{ tabs_id }}-tab-d{{ forloop.index }}"
+              aria-controls="{{ tabs_id }}-panel-d{{ forloop.index }}"
+              aria-selected="false"
+              tabindex="-1"
+              ref="tabs[]"
+            >
+              {{- heading | escape -}}
+            </button>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+
+      <div
+        class="product-tabs__panel product-tabs__panel--description{% if feature_body != blank or banner != blank %} product-tabs__panel--split{% endif %}"
+        role="tabpanel"
+        id="{{ tabs_id }}-panel-0"
+        aria-labelledby="{{ tabs_id }}-tab-0"
+        tabindex="0"
+        ref="panels[]"
+      >
+        <h2 class="product-tabs__panel-heading h4">{{ section.settings.description_label | default: 'Description' | escape }}</h2>
+        {%- if intro != blank -%}
+          <div class="product-tabs__intro rte">{{ intro }}</div>
+        {%- endif -%}
+        {%- if feature_body != blank -%}
+          <div class="product-tabs__features rte">
+            <h3 class="product-tabs__features-heading h5">{{ feature_heading | escape }}</h3>
+            {{ feature_body }}
+          </div>
+        {%- endif -%}
+        {%- if banner != blank -%}
+          <div class="product-tabs__banner">
+            {{
+              banner
+              | image_url: width: 1000
+              | image_tag:
+                widths: '400, 600, 800, 1000',
+                sizes: '(min-width: 990px) 30vw, 100vw',
+                loading: 'lazy',
+                alt: banner.alt
+            }}
+          </div>
+        {%- endif -%}
+      </div>
+
+      {%- for part in parts -%}
+        {%- if forloop.first -%}{%- continue -%}{%- endif -%}
+        {%- liquid
+          assign heading_html = part | split: '</h3>' | first
+          assign heading = heading_html | split: '>' | last | strip_html | strip
+          assign body = part | remove_first: heading_html | remove_first: '</h3>'
+        -%}
+        {%- if heading != blank -%}
+          <div
+            class="product-tabs__panel"
+            role="tabpanel"
+            id="{{ tabs_id }}-panel-d{{ forloop.index }}"
+            aria-labelledby="{{ tabs_id }}-tab-d{{ forloop.index }}"
+            tabindex="0"
+            ref="panels[]"
+          >
+            <h2 class="product-tabs__panel-heading h4">{{ heading | escape }}</h2>
+            <div class="rte">{{ body }}</div>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+
+      {{ extra_tabs }}
+    </product-tabs>
+  </div>
+  <script src="{{ 'product-tabs.js' | asset_url }}" type="module" fetchpriority="low"></script>
+{%- endif -%}
+
+{% stylesheet %}
+  .product-tabs {
+    display: block;
+  }
+
+  .product-tabs__list {
+    display: none;
+  }
+
+  /* Enhanced: one panel at a time under a scrollable tab row */
+  .product-tabs[data-enhanced] .product-tabs__list {
+    display: flex;
+    gap: 8px;
+    margin-block-end: 24px;
+    overflow-x: auto;
+    border-block-end: 1px solid var(--brand-border);
+    scrollbar-width: none;
+  }
+
+  .product-tabs__tab {
+    flex: none;
+    min-height: 44px;
+    padding: 10px 14px;
+    border: 0;
+    border-block-end: 3px solid transparent;
+    background: none;
+    color: var(--brand-muted);
+    font-family: var(--font-accent--family);
+    font-weight: var(--font-accent--weight);
+    font-size: 1rem;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .product-tabs__tab[aria-selected='true'] {
+    border-block-end-color: var(--brand-accent);
+    color: var(--color-foreground);
+  }
+
+  .product-tabs__tab:focus-visible {
+    outline: 2px solid var(--brand-accent-ink);
+    outline-offset: -2px;
+  }
+
+  .product-tabs__panel {
+    padding-block: 8px 24px;
+  }
+
+  .product-tabs__panel:focus-visible {
+    outline: 2px solid var(--brand-accent-ink);
+    outline-offset: 4px;
+  }
+
+  .product-tabs[data-enhanced] .product-tabs__panel[hidden] {
+    display: none;
+  }
+
+  .product-tabs[data-enhanced] .product-tabs__panel-heading {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .product-tabs__panel .rte {
+    max-width: 72ch;
+  }
+
+  /* Description: intro, key features and banner side by side on wide screens */
+  @media screen and (min-width: 990px) {
+    .product-tabs__panel--split:not([hidden]) {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+      grid-auto-flow: column;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .product-tabs__panel--split .product-tabs__features {
+      padding-inline-start: 40px;
+      border-inline-start: 1px solid var(--brand-border);
+    }
+  }
+
+  .product-tabs__features-heading {
+    margin-block: 0 12px;
+  }
+
+  /* Lime check bullets for feature and box lists */
+  .product-tabs__panel .rte ul {
+    padding: 0;
+    list-style: none;
+  }
+
+  .product-tabs__panel .rte ul li {
+    position: relative;
+    padding-inline-start: 30px;
+    margin-block-end: 8px;
+  }
+
+  .product-tabs__panel .rte ul li::before {
+    content: '';
+    position: absolute;
+    inset-block-start: 0.2em;
+    inset-inline-start: 0;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background:
+      no-repeat center / 10px
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 10'%3E%3Cpath d='M1 5l3.5 3.5L11 1.5' fill='none' stroke='%23111315' stroke-width='2'/%3E%3C/svg%3E"),
+      var(--brand-accent);
+  }
+
+  .product-tabs__panel .rte table {
+    width: 100%;
+    max-width: 640px;
+    border-collapse: collapse;
+  }
+
+  .product-tabs__panel .rte td {
+    padding: 12px 14px;
+    border-block-end: 1px solid var(--brand-border);
+  }
+
+  .product-tabs__panel .rte tr:nth-child(odd) td {
+    background-color: var(--brand-surface-1);
+  }
+
+  .product-tabs__banner img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:bhotaala.sections.product_tabs.name",
+  "class": "product-tabs-section",
+  "enabled_on": {
+    "templates": ["product"]
+  },
+  "blocks": [
+    {
+      "type": "_product-tab"
+    }
+  ],
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:bhotaala.sections.product_tabs.info"
+    },
+    {
+      "type": "text",
+      "id": "description_label",
+      "label": "t:bhotaala.sections.product_tabs.description_label",
+      "default": "Description"
+    },
+    {
+      "type": "header",
+      "content": "t:content.padding"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 40
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:bhotaala.sections.product_tabs.name"
+    }
+  ]
+}
+{% endschema %}

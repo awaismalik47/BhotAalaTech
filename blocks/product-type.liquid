@@ -1,0 +1,61 @@
+{%- doc -%}
+  Small pill above the product title showing the product type (e.g. "Mice"), or the vendor when
+  the product has no type. Renders nothing when both are empty. Settings are read from
+  `block.settings`.
+
+  @example
+  {% content_for 'block', type: 'product-type', id: 'product-type' %}
+{%- enddoc -%}
+
+{%- liquid
+  assign product = closest.product
+  assign label = product.type
+  if block.settings.source == 'vendor' or label == blank
+    assign label = product.vendor
+  endif
+-%}
+
+{%- if label != blank -%}
+  <p class="product-type-pill" {{ block.shopify_attributes }}>{{ label | escape }}</p>
+{%- endif -%}
+
+{% stylesheet %}
+  .product-type-pill {
+    width: fit-content;
+    max-width: 100%;
+    margin: 0;
+    padding: 4px 14px;
+    border: 1px solid var(--brand-accent);
+    border-radius: 999px;
+    background-color: rgb(var(--brand-accent-rgb) / 0.2);
+    color: var(--color-foreground);
+    font-size: 0.875rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:bhotaala.blocks.product_type.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "select",
+      "id": "source",
+      "label": "t:bhotaala.blocks.product_type.source",
+      "options": [
+        { "value": "type", "label": "t:bhotaala.blocks.product_type.source_type" },
+        { "value": "vendor", "label": "t:bhotaala.blocks.product_type.source_vendor" }
+      ],
+      "default": "type"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:bhotaala.blocks.product_type.name",
+      "category": "t:categories.product"
+    }
+  ]
+}
+{% endschema %}

@@ -239,6 +239,121 @@
     color: var(--brand-on-accent);
   }
 
+  /* ---------- Product page ---------- */
+
+  /* Main photo on a soft panel with two lime streaks; cut-out photos sit on top */
+  .product-information__media .product-media-container {
+    overflow: hidden;
+    border-radius: 18px;
+    background-color: var(--brand-surface-1);
+    background-image:
+      linear-gradient(
+        125deg,
+        transparent 30%,
+        rgb(var(--brand-accent-rgb) / 0.55) 30%,
+        rgb(var(--brand-accent-rgb) / 0.2) 52%,
+        transparent 52%
+      ),
+      linear-gradient(
+        125deg,
+        transparent 62%,
+        rgb(var(--brand-accent-rgb) / 0.35) 62%,
+        transparent 76%
+      );
+  }
+
+  .product-details .text-block :is(h1, .h1) {
+    font-family: var(--font-accent--family);
+    font-weight: var(--font-accent--weight);
+    line-height: 1.1;
+  }
+
+  .product-details .price {
+    font-weight: 700;
+  }
+
+  /* Colour and option buttons: compact pills, lime ring and check on the selected one */
+  .product-details .variant-option--buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .product-details .variant-option--buttons legend {
+    margin-block-end: 8px;
+  }
+
+  .product-details .variant-option--buttons .variant-option__button-label {
+    flex: 0 0 auto;
+    min-width: 96px;
+    min-height: 44px;
+    padding-inline: 18px;
+    border-radius: 999px;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+
+  .product-details .variant-option--buttons .variant-option__button-label__pill {
+    display: none;
+  }
+
+  /* Colour dot drawn as a background layer: the button's own ::before/::after are its border */
+  .product-details .variant-option--buttons .variant-option__button-label--dot {
+    padding-inline-start: 40px;
+    background-image:
+      radial-gradient(circle at 22px 50%, var(--variant-dot, transparent) 7px, rgb(0 0 0 / 0.25) 7.5px, transparent 8.5px);
+  }
+
+  .product-details .variant-option--buttons .variant-option__button-label--dot:dir(rtl) {
+    padding-inline: 18px 40px;
+    background-position: right 0 center;
+    background-image:
+      radial-gradient(circle at calc(100% - 22px) 50%, var(--variant-dot, transparent) 7px, rgb(0 0 0 / 0.25) 7.5px, transparent 8.5px);
+  }
+
+  .product-details .variant-option--buttons .variant-option__button-label:has(:checked) {
+    --color-selected-variant-border: var(--brand-accent-ink);
+
+    overflow: visible;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+
+  .product-details
+    .variant-option--buttons
+    .variant-option__button-label:has(:checked):not(:has([data-option-available='false']))::after {
+    content: '';
+    position: absolute;
+    inset-block-start: -7px;
+    inset-inline-end: -5px;
+    z-index: 3;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background:
+      no-repeat center / 10px
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 10'%3E%3Cpath d='M1 5l3.5 3.5L11 1.5' fill='none' stroke='%23111315' stroke-width='2'/%3E%3C/svg%3E"),
+      var(--brand-accent);
+    clip-path: none;
+  }
+
+  /* Buy it now under Add to cart: outlined so the lime Add to cart stays the main action */
+  .product-details .shopify-payment-button__button--unbranded {
+    border: 1.5px solid var(--color-foreground);
+    background-color: transparent;
+    color: var(--color-foreground);
+    box-shadow: none;
+  }
+
+  /* Cart count in brand lime */
+  .cart-bubble__background {
+    background-color: var(--brand-accent);
+  }
+
+  .cart-bubble__text {
+    color: var(--brand-on-accent);
+  }
+
   /* Footer: hairline top border */
   footer .shopify-section:first-child {
     border-block-start: 1px solid var(--brand-border);

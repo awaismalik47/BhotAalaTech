@@ -1,0 +1,108 @@
+{%- doc -%}
+  Row of up to four short product highlights with icons, e.g. "Up to 8000 DPI precision".
+  Text comes from the product metafield custom.highlights (list of single-line text). Each icon
+  is picked from the highlight's words (DPI, RGB, warranty, battery, wireless...), with a
+  lightning bolt as the default. Renders nothing when the metafield is empty.
+
+  @example
+  {% content_for 'block', type: 'product-highlights', id: 'product-highlights' %}
+{%- enddoc -%}
+
+{%- assign highlights = closest.product.metafields.custom.highlights.value -%}
+
+{%- if highlights != blank -%}
+  <ul class="product-highlights" role="list" {{ block.shopify_attributes }}>
+    {%- for highlight in highlights limit: 4 -%}
+      {%- liquid
+        assign words = highlight | downcase
+        assign icon = 'lightning_bolt'
+        if words contains 'warranty' or words contains 'original' or words contains 'genuine'
+          assign icon = 'check_box'
+        elsif words contains 'dpi' or words contains 'sensor' or words contains 'precision' or words contains 'laser'
+          assign icon = 'eye'
+        elsif words contains 'rgb' or words contains 'light' or words contains 'led' or words contains 'colour' or words contains 'color'
+          assign icon = 'star'
+        elsif words contains 'battery' or words contains 'hour' or words contains 'month' or words contains 'year'
+          assign icon = 'stopwatch'
+        elsif words contains 'quiet' or words contains 'silent' or words contains 'comfort' or words contains 'soft'
+          assign icon = 'leaf'
+        elsif words contains 'mic' or words contains 'call' or words contains 'sound' or words contains 'audio' or words contains 'speaker'
+          assign icon = 'chat_bubble'
+        elsif words contains 'range' or words contains 'distance'
+          assign icon = 'map_pin'
+        elsif words contains 'gift' or words contains 'cute'
+          assign icon = 'heart'
+        endif
+      -%}
+      <li class="product-highlights__item">
+        <svg class="product-highlights__icon" viewBox="0 0 20 20" width="24" height="24" fill="currentColor" aria-hidden="true">
+          {%- render 'icon', icon: icon -%}
+        </svg>
+        <span class="product-highlights__text">{{ highlight | escape }}</span>
+      </li>
+    {%- endfor -%}
+  </ul>
+{%- endif -%}
+
+{% stylesheet %}
+  .product-highlights {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    margin: 0;
+    padding: 14px 8px;
+    border-radius: 14px;
+    background-color: var(--brand-surface-1);
+    list-style: none;
+  }
+
+  .product-highlights__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    padding: 4px 10px;
+    text-align: center;
+  }
+
+  .product-highlights__item + .product-highlights__item {
+    border-inline-start: 1px solid var(--brand-border);
+  }
+
+  .product-highlights__icon {
+    flex: none;
+    color: var(--brand-accent-ink);
+  }
+
+  .product-highlights__text {
+    font-size: 0.8125rem;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+
+  /* Two by two on phones; the dividers follow the grid */
+  @media screen and (max-width: 599px) {
+    .product-highlights {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: 12px;
+    }
+
+    .product-highlights__item:nth-child(odd) {
+      border-inline-start: 0;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:bhotaala.blocks.product_highlights.name",
+  "tag": null,
+  "presets": [
+    {
+      "name": "t:bhotaala.blocks.product_highlights.name",
+      "category": "t:categories.product"
+    }
+  ]
+}
+{% endschema %}

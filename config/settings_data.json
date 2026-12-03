@@ -145,7 +145,7 @@
     "brand_compact_mobile_headings": true,
     "brand_tabular_prices": true,
     "brand_accent_divider": false,
-    "whatsapp_header_link": true,
+    "whatsapp_header_link": false,
     "whatsapp_header_label": "",
     "whatsapp_drawer_phone": true,
     "whatsapp_float_enabled": true,

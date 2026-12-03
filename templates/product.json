@@ -22,13 +22,13 @@
             "large_first_image": false,
             "slideshow_controls_style": "thumbnails",
             "slideshow_mobile_controls_style": "thumbnails",
-            "thumbnail_position": "bottom",
-            "thumbnail_width": 56,
-            "thumbnail_radius": 8,
+            "thumbnail_position": "left",
+            "thumbnail_width": 72,
+            "thumbnail_radius": 12,
             "aspect_ratio": "1",
             "constrain_to_viewport": true,
             "media_fit": "contain",
-            "media_radius": 12,
+            "media_radius": 18,
             "extend_media": false,
             "zoom": true,
             "video_loop": false,
@@ -106,23 +106,6 @@
                 "padding-inline-end": 0
               },
               "blocks": {
-                "pdp_vendor": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>{{ closest.product.vendor }}</p>",
-                    "type_preset": "custom",
-                    "width": "100%",
-                    "max_width": "normal",
-                    "alignment": "left",
-                    "wrap": "pretty",
-                    "font": "var(--font-subheading--family)",
-                    "font_size": "0.75rem",
-                    "letter_spacing": "loose",
-                    "case": "uppercase",
-                    "text_color": "#5C6370"
-                  },
-                  "blocks": {}
-                },
                 "text_xrnftG": {
                   "type": "text",
                   "name": "t:names.product_title",
@@ -153,10 +136,17 @@
                   "type": "review",
                   "settings": {},
                   "blocks": {}
+                },
+                "pdp_type": {
+                  "type": "product-type",
+                  "settings": {
+                    "source": "type"
+                  },
+                  "blocks": {}
                 }
               },
               "block_order": [
-                "pdp_vendor",
+                "pdp_type",
                 "text_xrnftG",
                 "pdp_review"
               ]
@@ -283,24 +273,17 @@
                 "pdp_savings"
               ]
             },
-            "pdp_breadcrumb": {
-              "type": "breadcrumb",
-              "settings": {
-                "show_collection": true
-              },
-              "blocks": {}
-            },
             "pdp_trust": {
               "type": "trust-badges",
               "settings": {
-                "layout": "grid",
-                "boxed": true,
+                "layout": "row",
+                "boxed": false,
                 "show_cod": true,
                 "show_original": true,
                 "show_warranty": true,
                 "show_replacement": true,
                 "show_open_parcel": false,
-                "show_delivery": true
+                "show_delivery": false
               },
               "blocks": {}
             },
@@ -318,198 +301,27 @@
                 "label": "",
                 "message": "",
                 "number": "",
-                "style": "whatsapp",
+                "style": "dark",
                 "show_icon": true,
                 "full_width": true
               },
               "blocks": {}
             },
-            "pdp_features": {
-              "type": "key-features",
-              "settings": {
-                "show_heading": true,
-                "heading": ""
-              },
+            "pdp_highlights": {
+              "type": "product-highlights",
+              "settings": {},
               "blocks": {}
-            },
-            "pdp_accordion": {
-              "type": "accordion",
-              "settings": {
-                "icon": "plus",
-                "dividers": true,
-                "divider_color": "{{ settings.color_palette.color2 }}",
-                "type_preset": "h6"
-              },
-              "blocks": {
-                "acc_description": {
-                  "type": "_accordion-row",
-                  "settings": {
-                    "heading": "Description",
-                    "open_by_default": true,
-                    "hide_when_empty": true
-                  },
-                  "blocks": {
-                    "text_aEtTtq": {
-                      "type": "text",
-                      "name": "t:names.product_description",
-                      "settings": {
-                        "text": "{{ closest.product.description }}",
-                        "width": "100%",
-                        "max_width": "normal",
-                        "alignment": "left",
-                        "type_preset": "rte",
-                        "font": "var(--font-body--family)",
-                        "font_size": "1rem",
-                        "line_height": "normal",
-                        "letter_spacing": "normal",
-                        "case": "none",
-                        "wrap": "pretty",
-                        "text_color": "",
-                        "background": false,
-                        "background_color": "#00000026",
-                        "corner_radius": 0,
-                        "padding-block-start": 0,
-                        "padding-block-end": 0,
-                        "padding-inline-start": 0,
-                        "padding-inline-end": 0
-                      },
-                      "blocks": {}
-                    }
-                  },
-                  "block_order": [
-                    "text_aEtTtq"
-                  ]
-                },
-                "acc_specs": {
-                  "type": "_accordion-row",
-                  "settings": {
-                    "heading": "Specifications",
-                    "open_by_default": false,
-                    "hide_when_empty": true
-                  },
-                  "blocks": {
-                    "acc_spec_table": {
-                      "type": "spec-table",
-                      "settings": {},
-                      "blocks": {}
-                    }
-                  },
-                  "block_order": [
-                    "acc_spec_table"
-                  ]
-                },
-                "acc_box": {
-                  "type": "_accordion-row",
-                  "settings": {
-                    "heading": "What's in the box",
-                    "open_by_default": false,
-                    "hide_when_empty": true
-                  },
-                  "blocks": {
-                    "acc_box_text": {
-                      "type": "metafield-text",
-                      "settings": {
-                        "key": "custom.in_the_box"
-                      },
-                      "blocks": {}
-                    }
-                  },
-                  "block_order": [
-                    "acc_box_text"
-                  ]
-                },
-                "acc_warranty": {
-                  "type": "_accordion-row",
-                  "settings": {
-                    "heading": "Warranty & Replacement",
-                    "open_by_default": false,
-                    "hide_when_empty": false
-                  },
-                  "blocks": {
-                    "acc_warranty_text": {
-                      "type": "text",
-                      "settings": {
-                        "text": "<p>Every product comes with local warranty. If your item arrives faulty or wrong, contact us within 7 days for a hassle-free replacement.</p>",
-                        "type_preset": "rte",
-                        "width": "100%",
-                        "max_width": "normal",
-                        "alignment": "left",
-                        "wrap": "pretty"
-                      },
-                      "blocks": {}
-                    }
-                  },
-                  "block_order": [
-                    "acc_warranty_text"
-                  ]
-                },
-                "acc_delivery": {
-                  "type": "_accordion-row",
-                  "settings": {
-                    "heading": "Delivery & Cash on Delivery",
-                    "open_by_default": false,
-                    "hide_when_empty": false
-                  },
-                  "blocks": {
-                    "acc_delivery_text": {
-                      "type": "text",
-                      "settings": {
-                        "text": "<p>Lahore: 1–2 working days. Other cities: 2–4 working days. Pay in cash when your parcel arrives. Delivery charges are shown at checkout.</p>",
-                        "type_preset": "rte",
-                        "width": "100%",
-                        "max_width": "normal",
-                        "alignment": "left",
-                        "wrap": "pretty"
-                      },
-                      "blocks": {}
-                    }
-                  },
-                  "block_order": [
-                    "acc_delivery_text"
-                  ]
-                },
-                "acc_compat": {
-                  "type": "_accordion-row",
-                  "settings": {
-                    "heading": "Compatibility",
-                    "open_by_default": false,
-                    "hide_when_empty": true
-                  },
-                  "blocks": {
-                    "acc_compat_text": {
-                      "type": "metafield-text",
-                      "settings": {
-                        "key": "custom.compatibility"
-                      },
-                      "blocks": {}
-                    }
-                  },
-                  "block_order": [
-                    "acc_compat_text"
-                  ]
-                }
-              },
-              "block_order": [
-                "acc_description",
-                "acc_specs",
-                "acc_box",
-                "acc_warranty",
-                "acc_delivery",
-                "acc_compat"
-              ]
             }
           },
           "block_order": [
-            "pdp_breadcrumb",
             "group_icgrde",
             "pdp_price_group",
-            "pdp_trust",
+            "pdp_highlights",
             "variant_picker_R3rGDr",
             "pdp_inventory",
             "buy_buttons_eYQEYi",
             "pdp_whatsapp",
-            "pdp_features",
-            "pdp_accordion"
+            "pdp_trust"
           ]
         }
       },
@@ -1085,10 +897,66 @@
         "padding-block-start": 40,
         "padding-block-end": 40
       }
+    },
+    "product_tabs": {
+      "type": "product-tabs",
+      "name": "Product tabs",
+      "blocks": {
+        "tab_delivery": {
+          "type": "_product-tab",
+          "settings": {
+            "heading": "Delivery & Cash on Delivery",
+            "content": "<p>Lahore: 1–2 working days. Other cities: 2–4 working days. Pay in cash when your parcel arrives. Delivery charges are shown at checkout.</p>"
+          },
+          "blocks": {}
+        },
+        "tab_warranty": {
+          "type": "_product-tab",
+          "settings": {
+            "heading": "Warranty & Replacement",
+            "content": "<p>Every product comes with local warranty. If your item arrives faulty or wrong, contact us within 7 days for a hassle-free replacement.</p>"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "tab_delivery",
+        "tab_warranty"
+      ],
+      "settings": {
+        "description_label": "Description",
+        "padding-block-start": 24,
+        "padding-block-end": 40
+      }
+    },
+    "breadcrumbs": {
+      "type": "section",
+      "name": "Breadcrumbs",
+      "blocks": {
+        "crumbs": {
+          "type": "breadcrumb",
+          "settings": {
+            "show_collection": true
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "crumbs"
+      ],
+      "settings": {
+        "content_direction": "column",
+        "gap": 0,
+        "section_width": "page-width",
+        "padding-block-start": 16,
+        "padding-block-end": 0
+      }
     }
   },
   "order": [
+    "breadcrumbs",
     "main",
+    "product_tabs",
     "product_videos",
     "story_1",
     "story_2",

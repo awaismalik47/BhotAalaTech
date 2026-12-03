@@ -88,7 +88,8 @@
         "style_whatsapp": "WhatsApp green",
         "style_secondary": "Outline",
         "show_icon": "Show WhatsApp icon",
-        "full_width": "Full width"
+        "full_width": "Full width",
+        "style_dark": "Dark"
       },
       "header_menu": {
         "highlight_link": "Highlighted menu item",
@@ -126,7 +127,8 @@
         "show_delivery": "Delivery estimate",
         "boxed": "Show as boxed panel",
         "cod_label": "Cash on Delivery label",
-        "original_label": "100% Original label"
+        "original_label": "100% Original label",
+        "layout_row": "Row"
       },
       "key_features": {
         "name": "Key features",
@@ -205,6 +207,20 @@
         "heading": "Heading",
         "methods": "Payment methods",
         "methods_info": "One per line. List only methods your checkout really accepts."
+      },
+      "product_tab": {
+        "name": "Tab",
+        "heading": "Tab heading",
+        "content": "Content"
+      },
+      "product_highlights": {
+        "name": "Product highlights"
+      },
+      "product_type": {
+        "name": "Product type pill",
+        "source": "Show",
+        "source_type": "Product type",
+        "source_vendor": "Vendor"
       }
     },
     "sections": {
@@ -250,6 +266,11 @@
         "ratio_portrait": "Portrait (9:16)",
         "ratio_square": "Square",
         "ratio_landscape": "Landscape (16:9)"
+      },
+      "product_tabs": {
+        "name": "Product tabs",
+        "info": "Tabs come from the product description: each Heading 3 in the description becomes a tab. Add tab blocks for extra tabs such as delivery or warranty.",
+        "description_label": "First tab label"
       }
     }
   },

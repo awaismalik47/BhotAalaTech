@@ -101,6 +101,29 @@
     }
   }
 
+  /* Dark pill with the WhatsApp mark in its own green */
+  .whatsapp-order--dark .whatsapp-order__link {
+    --button-background-color: var(--color-foreground);
+    --button-color: var(--color-background);
+    --button-border-color: var(--color-foreground);
+
+    border-color: var(--color-foreground);
+    background-color: var(--color-foreground);
+    color: var(--color-background);
+    box-shadow: none;
+  }
+
+  .whatsapp-order--dark .whatsapp-order__icon {
+    color: var(--brand-whatsapp);
+  }
+
+  @media (any-pointer: fine) {
+    .whatsapp-order--dark .whatsapp-order__link:hover {
+      background-color: rgb(var(--color-foreground-rgb) / var(--opacity-85));
+      color: var(--color-background);
+    }
+  }
+
   .whatsapp-order__icon svg {
     width: 20px;
     height: 20px;
@@ -145,7 +168,8 @@
       "default": "whatsapp",
       "options": [
         { "value": "whatsapp", "label": "t:bhotaala.blocks.whatsapp_order.style_whatsapp" },
-        { "value": "secondary", "label": "t:bhotaala.blocks.whatsapp_order.style_secondary" }
+        { "value": "secondary", "label": "t:bhotaala.blocks.whatsapp_order.style_secondary" },
+        { "value": "dark", "label": "t:bhotaala.blocks.whatsapp_order.style_dark" }
       ]
     },
     {

@@ -100,6 +100,41 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  /* Row: promises side by side with hairline dividers, wrapping on narrow screens */
+  .trust-badges--row .trust-badges__list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    gap: 12px 0;
+  }
+
+  .trust-badges--row .trust-badges__item {
+    flex: 1 1 140px;
+    justify-content: center;
+    padding-inline: 12px;
+  }
+
+  .trust-badges--row .trust-badges__item + .trust-badges__item {
+    border-inline-start: 1px solid var(--brand-border);
+  }
+
+  /* Phones: two by two, no dividers */
+  @media screen and (max-width: 599px) {
+    .trust-badges--row .trust-badges__list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .trust-badges--row .trust-badges__item {
+      justify-content: flex-start;
+      padding-inline: 0;
+    }
+
+    .trust-badges--row .trust-badges__item + .trust-badges__item {
+      border-inline-start: 0;
+    }
+  }
+
   .trust-badges__item,
   .trust-badges__delivery {
     display: flex;
@@ -133,7 +168,8 @@
       "default": "grid",
       "options": [
         { "value": "grid", "label": "t:bhotaala.blocks.trust_badges.layout_grid" },
-        { "value": "list", "label": "t:bhotaala.blocks.trust_badges.layout_list" }
+        { "value": "list", "label": "t:bhotaala.blocks.trust_badges.layout_list" },
+        { "value": "row", "label": "t:bhotaala.blocks.trust_badges.layout_row" }
       ]
     },
     { "type": "checkbox", "id": "boxed", "label": "t:bhotaala.blocks.trust_badges.boxed", "default": true },
