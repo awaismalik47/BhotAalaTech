@@ -794,14 +794,28 @@
                 "padding-block-start": 8
               },
               "blocks": {}
+            },
+            "card_badge": {
+              "type": "card-badge",
+              "settings": {},
+              "blocks": {}
+            },
+            "card_cta": {
+              "type": "card-add-to-cart",
+              "settings": {
+                "show_buy_now": true
+              },
+              "blocks": {}
             }
           },
           "block_order": [
+            "card_badge",
             "product_card_gallery_DNizbJ",
             "card_type",
             "product_title_M7MJkb",
             "card_spec",
-            "price_gLWgA6"
+            "price_gLWgA6",
+            "card_cta"
           ]
         }
       },
@@ -964,14 +978,28 @@
                 "padding-block-start": 8
               },
               "blocks": {}
+            },
+            "card_badge": {
+              "type": "card-badge",
+              "settings": {},
+              "blocks": {}
+            },
+            "card_cta": {
+              "type": "card-add-to-cart",
+              "settings": {
+                "show_buy_now": true
+              },
+              "blocks": {}
             }
           },
           "block_order": [
+            "card_badge",
             "product_card_gallery_DNizbJ",
             "card_type",
             "product_title_M7MJkb",
             "card_spec",
-            "price_gLWgA6"
+            "price_gLWgA6",
+            "card_cta"
           ]
         }
       },

@@ -1,0 +1,171 @@
+{%- doc -%}
+  Full-width purchase buttons for product cards.
+  Single-variant products: "Add to cart" (Horizon product form, adds without leaving the page)
+  and an optional "Buy it now" that opens checkout directly through a cart permalink, which
+  leaves the shopper's existing cart untouched. Products with options link to the product page,
+  where the shopper picks a variant first. Settings are read from `block.settings`.
+
+  @example
+  {% content_for 'block', type: 'card-add-to-cart', id: 'card-add-to-cart' %}
+{%- enddoc -%}
+
+{%- liquid
+  assign product = closest.product
+  if product == blank and request.visual_preview_mode
+    assign product = collections.all.products.first
+  endif
+
+  assign variant = product.selected_or_first_available_variant
+  assign direct = false
+  if product.variants_count == 1 and product.requires_selling_plan == false and product.selling_plan_groups.size == 0
+    assign direct = true
+  endif
+
+  assign quantity = 1
+  if variant.quantity_rule.min > 1
+    assign quantity = variant.quantity_rule.min
+  endif
+
+  assign form_id = 'CardAddToCart-' | append: block.id | append: '-' | append: product.id
+-%}
+
+{%- if product != blank -%}
+  <div class="card-cta" {{ block.shopify_attributes }}>
+    {%- if direct -%}
+      <product-form-component
+        data-section-id="{{ section.id }}"
+        data-product-id="{{ product.id }}"
+        on:submit="/handleSubmit"
+        class="card-cta__form"
+      >
+        <div
+          class="visually-hidden"
+          aria-live="assertive"
+          role="status"
+          aria-atomic="true"
+          ref="liveRegion"
+        ></div>
+        {%- form 'product', product, id: form_id, novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+          <input
+            type="hidden"
+            name="id"
+            ref="variantId"
+            value="{{ variant.id }}"
+            {% if variant.available == false %}
+              disabled
+            {% endif %}
+          >
+          <input type="hidden" name="quantity" value="{{ quantity }}">
+          {%- liquid
+            if variant.available
+              assign button_text = 'products.product.add_to_cart' | t
+            else
+              assign button_text = 'products.product.sold_out' | t
+            endif
+            render 'add-to-cart-button', add_to_cart_text: button_text, class: 'card-cta__button add-to-cart-button', can_add_to_cart: variant.available, show_icon: true, product: product
+          -%}
+        {%- endform -%}
+      </product-form-component>
+
+      {%- if block.settings.show_buy_now and variant.available -%}
+        <a
+          class="card-cta__buy-now"
+          href="{{ routes.cart_url }}/{{ variant.id }}:{{ quantity }}"
+          aria-label="{{ 'bhotaala.card_cta.buy_now_aria' | t: title: product.title | escape }}"
+        >
+          {{- 'bhotaala.card_cta.buy_now' | t -}}
+        </a>
+      {%- endif -%}
+    {%- else -%}
+      <a
+        class="card-cta__choose"
+        href="{{ product.url }}"
+        aria-label="{{ 'bhotaala.card_cta.choose_aria' | t: title: product.title | escape }}"
+      >
+        {{- 'bhotaala.card_cta.choose' | t -}}
+      </a>
+    {%- endif -%}
+  </div>
+  {% render 'add-to-cart-button-styles' %}
+{%- endif -%}
+
+{% stylesheet %}
+  .card-cta {
+    position: relative;
+    z-index: var(--layer-raised);
+    display: grid;
+    gap: 8px;
+    margin-block-start: auto;
+  }
+
+  .card-cta .card-cta__button,
+  .card-cta__buy-now,
+  .card-cta__choose {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 44px;
+    padding-inline: 12px;
+    border-radius: var(--style-border-radius-buttons-primary, 40px);
+    font-family: var(--font-accent--family);
+    font-weight: var(--font-accent--weight);
+    font-size: 0.875rem;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .card-cta .card-cta__button {
+    border: 0;
+    background-color: var(--brand-accent);
+    color: var(--brand-on-accent);
+  }
+
+  .card-cta .card-cta__button .add-to-cart-icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .card-cta__buy-now,
+  .card-cta__choose {
+    border: 1px solid var(--color-foreground);
+    background-color: var(--color-foreground);
+    color: var(--color-background);
+  }
+
+  .card-cta__choose {
+    background-color: transparent;
+    color: var(--color-foreground);
+  }
+
+  .card-cta__buy-now:hover {
+    background-color: rgb(var(--color-foreground-rgb) / var(--opacity-85));
+  }
+
+  .card-cta__choose:hover {
+    background-color: var(--color-foreground);
+    color: var(--color-background);
+  }
+
+  .card-cta :is(.card-cta__button, .card-cta__buy-now, .card-cta__choose):focus-visible {
+    outline: 2px solid var(--brand-accent-ink);
+    outline-offset: 2px;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:bhotaala.blocks.card_cta.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_buy_now",
+      "label": "t:bhotaala.blocks.card_cta.show_buy_now",
+      "info": "t:bhotaala.blocks.card_cta.show_buy_now_info",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

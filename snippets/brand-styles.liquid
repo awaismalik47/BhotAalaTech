@@ -100,6 +100,14 @@
       border-block-end: 2px solid var(--brand-accent);
     }
   {% endif %}
+  {% if settings.brand_card_background != blank %}
+    .product-card .card-gallery {
+      background-image: url('{{ settings.brand_card_background | image_url: width: 900 }}');
+      background-position: center;
+      background-size: cover;
+    }
+  {% endif %}
+
   {% if settings.brand_sticky_mobile_only %}
     @media screen and (min-width: 750px) {
       sticky-add-to-cart .sticky-add-to-cart__bar {
@@ -153,14 +161,28 @@
   /* Product media sits on a raised surface so cut-out images read well on the dark page */
   /* Transparent product shots sit on the page colour; a faint radial lift keeps dark products defined */
   .product-card .card-gallery,
-  .product-media-container,
-  .collection-card__image {
+  .product-media-container {
     background-color: var(--color-background);
     background-image: radial-gradient(
       ellipse 70% 60% at 50% 45%,
       rgb(var(--color-foreground-rgb) / var(--opacity-5)),
       transparent 70%
     );
+  }
+
+  /* Category cards: product cut-out inside a soft accent circle */
+  .collection-card .collection-card__image {
+    margin: 12px 12px 0;
+    background-image: radial-gradient(
+      circle at 50% 45%,
+      rgb(var(--brand-accent-rgb) / 0.22),
+      rgb(var(--brand-accent-rgb) / 0.06) 70%
+    );
+  }
+
+  .collection-card .collection-card__image img {
+    object-fit: contain;
+    padding: 12%;
   }
 
   @media (prefers-reduced-motion: reduce) {

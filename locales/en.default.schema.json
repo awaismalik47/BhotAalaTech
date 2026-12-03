@@ -30,7 +30,9 @@
         "compact_mobile_headings": "Compact headings on mobile",
         "compact_mobile_headings_info": "Mobile sizes: H1 36px, H2 28px, H3 22px, H4 18px.",
         "tabular_prices": "Align numbers in prices and specs",
-        "accent_divider": "Show accent line under the header"
+        "accent_divider": "Show accent line under the header",
+        "card_background": "Product card background image",
+        "card_background_info": "Optional image behind every product photo on product cards. Use a soft, light image so products stay clear."
       },
       "whatsapp": {
         "name": "WhatsApp",
@@ -163,6 +165,16 @@
         "text_color": "Text",
         "button_background": "Button background",
         "button_text": "Button text"
+      },
+      "card_cta": {
+        "name": "Card buttons",
+        "show_buy_now": "Show Buy it now",
+        "show_buy_now_info": "Single-variant products go straight to checkout with one item. The shopper's cart is not changed. Products with options show Choose options instead."
+      },
+      "card_badge": {
+        "name": "Card badge",
+        "tags": "Tags to show",
+        "tags_info": "One per line, first match wins. Write Tag or Tag=Label, e.g. Wireless Mouse=Wireless. A product metafield custom.badge overrides this."
       }
     },
     "sections": {

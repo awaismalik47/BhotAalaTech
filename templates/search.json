@@ -183,15 +183,29 @@
                 "padding-block-start": 8
               },
               "blocks": {}
+            },
+            "card_badge": {
+              "type": "card-badge",
+              "settings": {},
+              "blocks": {}
+            },
+            "card_cta": {
+              "type": "card-add-to-cart",
+              "settings": {
+                "show_buy_now": true
+              },
+              "blocks": {}
             }
           },
           "block_order": [
+            "card_badge",
             "product_card_gallery_cFExAi",
             "card_type",
             "product_title_j7qXTx",
             "card_spec",
             "card_review",
-            "price_fYkUgG"
+            "price_fYkUgG",
+            "card_cta"
           ]
         }
       },

@@ -226,15 +226,29 @@
                 "padding-block-start": 8
               },
               "blocks": {}
+            },
+            "card_badge": {
+              "type": "card-badge",
+              "settings": {},
+              "blocks": {}
+            },
+            "card_cta": {
+              "type": "card-add-to-cart",
+              "settings": {
+                "show_buy_now": true
+              },
+              "blocks": {}
             }
           },
           "block_order": [
+            "card_badge",
             "card-gallery",
             "card_type",
             "product_title_4nY4eT",
             "card_spec",
             "card_review",
-            "price_EzJzMm"
+            "price_EzJzMm",
+            "card_cta"
           ]
         }
       },

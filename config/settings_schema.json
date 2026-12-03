@@ -158,6 +158,12 @@
         "default": false
       },
       {
+        "type": "image_picker",
+        "id": "brand_card_background",
+        "label": "t:bhotaala.settings.brand.card_background",
+        "info": "t:bhotaala.settings.brand.card_background_info"
+      },
+      {
         "type": "checkbox",
         "id": "brand_sticky_mobile_only",
         "label": "t:bhotaala.settings.sticky.mobile_only",

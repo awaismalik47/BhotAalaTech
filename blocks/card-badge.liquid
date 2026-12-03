@@ -1,0 +1,101 @@
+{%- doc -%}
+  Coloured label pinned to the top corner of a product card, e.g. "Wireless" or "Gaming".
+  Uses the product's `custom.badge` metafield when set; otherwise the first product tag that
+  matches the block's tag list. Each list entry is `Tag` or `Tag=Label`. Renders nothing when
+  no tag matches, so labels only appear on products that are really tagged.
+
+  @example
+  {% content_for 'block', type: 'card-badge', id: 'card-badge' %}
+{%- enddoc -%}
+
+{%- liquid
+  assign product = closest.product
+  assign label = blank
+  assign tone = 0
+
+  if product != blank
+    assign label = product.metafields.custom.badge.value
+    if label == blank
+      assign entries = block.settings.tags | newline_to_br | replace: '<br />', ',' | split: ','
+      for entry in entries
+        assign parts = entry | split: '='
+        assign tag = parts[0] | strip
+        if tag != blank and product.tags contains tag
+          assign label = parts[1] | default: tag | strip
+          assign tone = forloop.index0 | modulo: 5
+          break
+        endif
+      endfor
+    endif
+  endif
+-%}
+
+{%- if label != blank -%}
+  <span class="card-badge card-badge--tone-{{ tone }}" {{ block.shopify_attributes }}>{{ label | escape }}</span>
+{%- endif -%}
+
+{% stylesheet %}
+  .product-card__content:has(> .card-badge) {
+    position: relative;
+  }
+
+  .card-badge {
+    position: absolute;
+    inset-block-start: 14px;
+    inset-inline-start: 14px;
+    z-index: var(--layer-raised);
+    max-width: calc(100% - 28px);
+    padding: 3px 10px;
+    overflow: hidden;
+    border-radius: 999px;
+    font-family: var(--font-accent--family);
+    font-weight: var(--font-accent--weight);
+    font-size: 0.6875rem;
+    line-height: 1.4;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  /* Five tones, each with at least 4.5:1 text contrast */
+  .card-badge--tone-0 {
+    background-color: var(--brand-accent);
+    color: var(--brand-on-accent);
+  }
+
+  .card-badge--tone-1 {
+    background-color: #c81e1e;
+    color: #ffffff;
+  }
+
+  .card-badge--tone-2 {
+    background-color: #6d28d9;
+    color: #ffffff;
+  }
+
+  .card-badge--tone-3 {
+    background-color: #f97316;
+    color: #111315;
+  }
+
+  .card-badge--tone-4 {
+    background-color: #15803d;
+    color: #ffffff;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:bhotaala.blocks.card_badge.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "tags",
+      "label": "t:bhotaala.blocks.card_badge.tags",
+      "info": "t:bhotaala.blocks.card_badge.tags_info",
+      "default": "Best Seller\nTrending\nGaming\nSilent Mouse=Silent\nBluetooth Mouse=Bluetooth\nBluetooth Keyboard=Bluetooth\nWireless Mouse=Wireless\nWireless Keyboard=Wireless\nRGB Keyboard=RGB\nHeadset with Mic=With mic\nPresentation Remote=Presenter\nWired Keyboard=Wired\nWired Mouse=Wired"
+    }
+  ]
+}
+{% endschema %}

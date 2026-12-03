@@ -67,6 +67,12 @@
       "from_price": "From {{ price }}",
       "sale_price": "Sale price",
       "regular_price": "Regular price"
+    },
+    "card_cta": {
+      "buy_now": "Buy it now",
+      "buy_now_aria": "Buy {{ title }} now",
+      "choose": "Choose options",
+      "choose_aria": "Choose options for {{ title }}"
     }
   },
   "blocks": {
