@@ -92,7 +92,8 @@
         "gradient_direction": "to top",
         "padding-block-start": 40,
         "padding-block-end": 16
-      }
+      },
+      "disabled": true
     },
     "main": {
       "type": "main-collection",
@@ -108,7 +109,7 @@
             "show_swatch_label": false,
             "show_filter_label": false,
             "enable_sorting": true,
-            "enable_grid_density": false,
+            "enable_grid_density": true,
             "padding-block-start": 8,
             "padding-block-end": 8,
             "padding-inline-start": 0,
@@ -263,7 +264,7 @@
       },
       "settings": {
         "layout_type": "grid",
-        "product_card_size": "medium",
+        "product_card_size": "small",
         "mobile_product_card_size": "small",
         "product_grid_width": "centered",
         "full_width_on_mobile": true,
@@ -275,9 +276,21 @@
         "padding-block-start": 0,
         "padding-block-end": 56
       }
+    },
+    "collection_hero": {
+      "type": "collection-hero",
+      "name": "Collection banner",
+      "settings": {
+        "show_description": true,
+        "show_button": true,
+        "button_label": "Explore collection",
+        "padding-block-start": 16,
+        "padding-block-end": 16
+      }
     }
   },
   "order": [
+    "collection_hero",
     "section",
     "main"
   ]

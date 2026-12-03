@@ -345,6 +345,26 @@
     box-shadow: none;
   }
 
+  /* ---------- Collection page ---------- */
+
+  /* Vertical filters sit in a white card with a soft shadow */
+  @media screen and (min-width: 750px) {
+    .facets-block-wrapper--vertical:not(.color-custom-drawer) {
+      align-self: start;
+      padding: 20px;
+      border: 1px solid var(--brand-border);
+      border-radius: 18px;
+      background-color: var(--color-background);
+      box-shadow: 0 10px 28px -18px rgb(var(--color-foreground-rgb) / var(--opacity-30));
+    }
+  }
+
+  /* Card prices bold in the accent text colour (sale and regular alike) */
+  .product-card .price {
+    color: var(--brand-accent-ink);
+    font-weight: 700;
+  }
+
   /* Cart count in brand lime */
   .cart-bubble__background {
     background-color: var(--brand-accent);

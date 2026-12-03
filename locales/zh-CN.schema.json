@@ -271,6 +271,13 @@
         "name": "Product tabs",
         "info": "Tabs come from the product description: each Heading 3 in the description becomes a tab. Add tab blocks for extra tabs such as delivery or warranty.",
         "description_label": "First tab label"
+      },
+      "collection_hero": {
+        "name": "Collection banner",
+        "info": "Title, description and image come from the collection. Add the optional label, tagline and banner image in the collection's metafields in admin.",
+        "show_description": "Show description",
+        "show_button": "Show button",
+        "button_label": "Button label"
       }
     }
   },
