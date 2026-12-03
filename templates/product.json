@@ -1043,10 +1043,53 @@
         "padding-block-start": 48,
         "padding-block-end": 48
       }
+    },
+    "product_videos": {
+      "type": "product-videos",
+      "name": "See it in Action",
+      "blocks": {
+        "in_box": {
+          "type": "_action-video",
+          "settings": {
+            "label": "What is in the box",
+            "video": "{{ product.metafields.custom.video_in_box.value }}"
+          },
+          "blocks": {}
+        },
+        "setup": {
+          "type": "_action-video",
+          "settings": {
+            "label": "Set up in a minute",
+            "video": "{{ product.metafields.custom.video_setup.value }}"
+          },
+          "blocks": {}
+        },
+        "how_to": {
+          "type": "_action-video",
+          "settings": {
+            "label": "How to use",
+            "video": "{{ product.metafields.custom.video_how_to.value }}"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "in_box",
+        "setup",
+        "how_to"
+      ],
+      "settings": {
+        "heading": "See it in Action",
+        "aspect_ratio": "9 / 16",
+        "background_color": "",
+        "padding-block-start": 40,
+        "padding-block-end": 40
+      }
     }
   },
   "order": [
     "main",
+    "product_videos",
     "story_1",
     "story_2",
     "complementary",

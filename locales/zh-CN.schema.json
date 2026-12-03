@@ -193,6 +193,18 @@
         "icon_box": "Box",
         "title": "Title",
         "text": "Supporting text"
+      },
+      "action_video": {
+        "name": "Action clip",
+        "label": "Label",
+        "video": "Video",
+        "video_info": "Connect this to a product video metafield (the database icon) so each product shows its own clip. Clips without a video are hidden."
+      },
+      "payment_methods": {
+        "name": "Payment methods",
+        "heading": "Heading",
+        "methods": "Payment methods",
+        "methods_info": "One per line. List only methods your checkout really accepts."
       }
     },
     "sections": {
@@ -230,6 +242,14 @@
         "icon_color": "Icons",
         "title_color": "Titles",
         "text_color": "Supporting text"
+      },
+      "product_videos": {
+        "name": "See it in Action",
+        "heading": "Heading",
+        "aspect_ratio": "Video shape",
+        "ratio_portrait": "Portrait (9:16)",
+        "ratio_square": "Square",
+        "ratio_landscape": "Landscape (16:9)"
       }
     }
   },

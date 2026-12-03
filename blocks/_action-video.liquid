@@ -1,0 +1,118 @@
+{%- doc -%}
+  One clip in the "See it in Action" section: a short product video with a numbered label.
+  The video usually comes from a product metafield (connected as a dynamic source), so each
+  product shows its own clips. Renders nothing when the product has no video for this tile.
+  Settings are read from `block.settings`.
+
+  @example
+  {% content_for 'blocks' %}
+{%- enddoc -%}
+
+{%- liquid
+  assign video = block.settings.video
+  assign label = block.settings.label
+  assign caption_id = 'ActionVideo-' | append: block.id
+-%}
+
+{%- if video != blank -%}
+  <li class="action-video" {{ block.shopify_attributes }}>
+    <figure class="action-video__figure" {% if label != blank %}aria-labelledby="{{ caption_id }}"{% endif %}>
+      <div class="action-video__media">
+        {{
+          video
+          | video_tag:
+            image_size: '720x',
+            controls: true,
+            muted: true,
+            playsinline: true,
+            loop: true,
+            preload: 'none',
+            class: 'action-video__video'
+        }}
+      </div>
+      {%- if label != blank -%}
+        <figcaption class="action-video__label" id="{{ caption_id }}">
+          <span class="action-video__step" aria-hidden="true"></span>
+          {{- label | escape -}}
+        </figcaption>
+      {%- endif -%}
+    </figure>
+  </li>
+{%- endif -%}
+
+{% stylesheet %}
+  .action-video {
+    min-width: 0;
+    counter-increment: action-video;
+    scroll-snap-align: start;
+  }
+
+  .action-video__figure {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0;
+  }
+
+  .action-video__media {
+    overflow: hidden;
+    aspect-ratio: var(--action-video-ratio, 9 / 16);
+    border-radius: 16px;
+    background-color: var(--color-foreground);
+  }
+
+  .action-video__video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .action-video__label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-accent--family);
+    font-weight: var(--font-accent--weight);
+    font-size: 1rem;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+
+  /* Step number from the clip's position, so skipped clips never leave a gap */
+  .action-video__step {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background-color: var(--brand-accent);
+    color: var(--brand-on-accent);
+    font-size: 0.8125rem;
+  }
+
+  .action-video__step::before {
+    content: counter(action-video);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:bhotaala.blocks.action_video.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "t:bhotaala.blocks.action_video.label"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "t:bhotaala.blocks.action_video.video",
+      "info": "t:bhotaala.blocks.action_video.video_info"
+    }
+  ]
+}
+{% endschema %}

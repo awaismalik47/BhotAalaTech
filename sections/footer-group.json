@@ -50,19 +50,6 @@
               },
               "blocks": {}
             },
-            "footer_payment_label": {
-              "type": "text",
-              "settings": {
-                "text": "<p><strong>Payment:</strong> Cash on Delivery</p>",
-                "type_preset": "custom",
-                "width": "100%",
-                "max_width": "normal",
-                "alignment": "left",
-                "wrap": "pretty",
-                "font_size": "0.75rem"
-              },
-              "blocks": {}
-            },
             "footer_payment_icons": {
               "type": "payment-icons",
               "settings": {
@@ -70,12 +57,20 @@
                 "gap": 8
               },
               "blocks": {}
+            },
+            "footer_payment_methods": {
+              "type": "payment-methods",
+              "settings": {
+                "heading": "We accept",
+                "methods": "Cash on Delivery\nJazzCash\nEasypaisa\nBank Transfer\nDebit / Credit Card"
+              },
+              "blocks": {}
             }
           },
           "block_order": [
             "footer_logo",
             "text_LWt8Pz",
-            "footer_payment_label",
+            "footer_payment_methods",
             "footer_payment_icons"
           ]
         },
@@ -132,7 +127,7 @@
             "footer_contact_text": {
               "type": "text",
               "settings": {
-                "text": "<p>WhatsApp: add your number<br/>Phone: add your number<br/>Email: <a href=\"mailto:bhotalatech@gmail.com\" title=\"Email\">bhotalatech@gmail.com</a><br/>Lahore, Pakistan</p>",
+                "text": "<p>WhatsApp: <a href=\"https://wa.me/923274029736\" title=\"WhatsApp\">0327 4029736</a><br/>Phone: <a href=\"tel:+923274029736\" title=\"Call\">0327 4029736</a><br/>Email: <a href=\"mailto:Bhotalatech@gmail.com\" title=\"Email\">Bhotalatech@gmail.com</a><br/>Abdul Rasheed Street # 0, Malik Manazar Road, Ali Park Extension, Bhatta Chowk, Lahore</p>",
                 "type_preset": "custom",
                 "width": "100%",
                 "max_width": "normal",

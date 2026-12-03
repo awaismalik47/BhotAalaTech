@@ -1,0 +1,95 @@
+{%- doc -%}
+  "We accept" list for the footer: one pill per payment method the shop offers, such as Cash on
+  Delivery, JazzCash or Easypaisa. Methods come from the block's list setting, one per line,
+  so the merchant keeps it in step with what checkout really accepts. Shopify's own card icons
+  stay in the separate Payment icons block. Settings are read from `block.settings`.
+
+  @example
+  {% content_for 'block', type: 'payment-methods', id: 'footer-payment-methods' %}
+{%- enddoc -%}
+
+{%- liquid
+  assign methods = block.settings.methods | newline_to_br | split: '<br />'
+-%}
+
+<div class="payment-methods" {{ block.shopify_attributes }}>
+  {%- if block.settings.heading != blank -%}
+    <p class="payment-methods__heading">{{ block.settings.heading | escape }}</p>
+  {%- endif -%}
+  <ul class="payment-methods__list" role="list">
+    {%- for method in methods -%}
+      {%- assign name = method | strip -%}
+      {%- if name != blank -%}
+        <li class="payment-methods__item">{{ name | escape }}</li>
+      {%- endif -%}
+    {%- endfor -%}
+  </ul>
+</div>
+
+{% stylesheet %}
+  .payment-methods {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .payment-methods__heading {
+    margin: 0;
+    font-family: var(--font-accent--family);
+    font-weight: var(--font-accent--weight);
+    font-size: 0.8125rem;
+  }
+
+  .payment-methods__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .payment-methods__item {
+    padding: 4px 12px;
+    border: 1px solid rgb(var(--color-foreground-rgb) / var(--opacity-20));
+    border-radius: 999px;
+    font-size: 0.75rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  /* The first method (usually Cash on Delivery) is highlighted */
+  .payment-methods__item:first-child {
+    border-color: var(--brand-accent);
+    background-color: var(--brand-accent);
+    color: var(--brand-on-accent);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:bhotaala.blocks.payment_methods.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:bhotaala.blocks.payment_methods.heading",
+      "default": "We accept"
+    },
+    {
+      "type": "textarea",
+      "id": "methods",
+      "label": "t:bhotaala.blocks.payment_methods.methods",
+      "info": "t:bhotaala.blocks.payment_methods.methods_info",
+      "default": "Cash on Delivery\nJazzCash\nEasypaisa\nBank Transfer\nDebit / Credit Card"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:bhotaala.blocks.payment_methods.name"
+    }
+  ]
+}
+{% endschema %}

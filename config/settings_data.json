@@ -155,7 +155,9 @@
     "free_delivery_threshold": 0,
     "replacement_days": 7,
     "show_open_parcel": false,
-    "brand_accent_text_color": "#3F6212"
+    "brand_accent_text_color": "#3F6212",
+    "whatsapp_number": "923274029736",
+    "store_phone": "0327 4029736"
   },
   "presets": {
     "Horizon": {
