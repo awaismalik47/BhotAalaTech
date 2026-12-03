@@ -57,7 +57,7 @@
             "padding-block-end": 0,
             "padding-inline-start": 0,
             "padding-inline-end": 0,
-            "text_color": "#A1A1A1"
+            "text_color": "#5C6370"
           },
           "blocks": {}
         }
@@ -79,7 +79,7 @@
         "section_width": "page-width",
         "section_height_custom": 50,
         "background_media": "none",
-        "background_color": "#0A0A0A",
+        "background_color": "#FFFFFF",
         "video_position": "cover",
         "background_image_position": "cover",
         "border": "none",
@@ -122,25 +122,27 @@
           "type": "_product-card",
           "static": true,
           "settings": {
-            "product_card_gap": 6,
-            "border": "none",
+            "product_card_gap": 4,
+            "border": "solid",
             "border_width": 1,
             "border_opacity": 100,
-            "border_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
+            "border_radius": 10,
+            "padding-block-start": 8,
+            "padding-block-end": 12,
+            "padding-inline-start": 8,
+            "padding-inline-end": 8,
+            "background_color": "#FFFFFF",
+            "border_color": "{{ settings.color_palette.color2 }}"
           },
           "blocks": {
             "card-gallery": {
               "type": "_product-card-gallery",
               "settings": {
                 "image_ratio": "square",
-                "border": "solid",
+                "border": "none",
                 "border_width": 1,
                 "border_opacity": 100,
-                "border_radius": 12,
+                "border_radius": 8,
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
@@ -166,7 +168,7 @@
                 "background": false,
                 "background_color": "#00000026",
                 "corner_radius": 0,
-                "padding-block-start": 8,
+                "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
                 "padding-inline-end": 0
@@ -182,8 +184,8 @@
                 "type_preset": "custom",
                 "width": "100%",
                 "alignment": "left",
-                "font": "var(--font-accent--family)",
-                "font_size": "1rem",
+                "font": "var(--font-heading--family)",
+                "font_size": "1.125rem",
                 "line_height": "normal",
                 "letter_spacing": "normal",
                 "case": "none",
@@ -206,10 +208,29 @@
                 "style": "caption"
               },
               "blocks": {}
+            },
+            "card_type": {
+              "type": "text",
+              "settings": {
+                "text": "<p>{{ closest.product.vendor }}</p>",
+                "type_preset": "custom",
+                "width": "100%",
+                "max_width": "normal",
+                "alignment": "left",
+                "wrap": "pretty",
+                "font": "var(--font-subheading--family)",
+                "font_size": "0.625rem",
+                "letter_spacing": "loose",
+                "case": "uppercase",
+                "text_color": "#3F6212",
+                "padding-block-start": 8
+              },
+              "blocks": {}
             }
           },
           "block_order": [
             "card-gallery",
+            "card_type",
             "product_title_4nY4eT",
             "card_spec",
             "card_review",
@@ -227,7 +248,7 @@
         "columns_gap_vertical": 32,
         "padding-inline-start": 0,
         "padding-inline-end": 0,
-        "background_color": "#0A0A0A",
+        "background_color": "#FFFFFF",
         "padding-block-start": 0,
         "padding-block-end": 56
       }

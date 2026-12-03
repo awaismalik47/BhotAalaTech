@@ -92,6 +92,13 @@
       },
       {
         "type": "color",
+        "id": "brand_accent_text_color",
+        "label": "t:bhotaala.settings.brand.accent_text_color",
+        "info": "t:bhotaala.settings.brand.accent_text_color_info",
+        "default": "#3F6212"
+      },
+      {
+        "type": "color",
         "id": "brand_muted_color",
         "label": "t:bhotaala.settings.brand.muted_color",
         "info": "t:bhotaala.settings.brand.muted_color_info",

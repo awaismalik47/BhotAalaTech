@@ -15,6 +15,7 @@
   assign accent_hover = accent | color_lighten: 10
   assign accent_pressed = accent | color_darken: 6
   assign on_accent = settings.brand_on_accent_color | default: '#0A0A0A'
+  assign accent_ink = settings.brand_accent_text_color | default: '#3F6212'
   assign whatsapp = settings.whatsapp_color | default: '#25D366'
 -%}
 
@@ -25,6 +26,7 @@
     --brand-accent-hover: {{ accent_hover }};
     --brand-accent-pressed: {{ accent_pressed }};
     --brand-on-accent: {{ on_accent }};
+    --brand-accent-ink: {{ accent_ink }};
     --brand-muted: {{ settings.brand_muted_color | default: '#8A8A8A' }};
     --brand-surface-1: {{ settings.color_palette.color1 | default: '#141414' }};
     --brand-surface-2: {{ settings.palette_input_background | default: '#1C1C1C' }};
@@ -55,7 +57,7 @@
   {% if settings.brand_highlight_sale_price %}
     .price-item__group.price:has(~ .compare-at-price),
     .compare-at-price ~ .price-item__group.price {
-      color: var(--brand-accent);
+      color: var(--brand-accent-ink);
     }
   {% endif %}
 
@@ -110,7 +112,7 @@
 {% stylesheet %}
   /* Accent focus ring everywhere; dark ring on accent surfaces so it stays visible */
   *:focus-visible {
-    outline-color: var(--brand-accent);
+    outline-color: var(--brand-accent-ink);
   }
 
   .brand-on-accent *:focus-visible {
@@ -122,9 +124,24 @@
     color: var(--brand-on-accent);
   }
 
-  /* One highlighted word: bold or italic text inside a heading renders in the accent colour */
+  /* Primary CTAs: soft accent lift so the main action stands out on light surfaces */
+  .button:not(.button-secondary, .button-unstyled) {
+    box-shadow: 0 8px 20px -10px rgb(var(--brand-accent-rgb) / 0.9);
+    transition:
+      transform 160ms ease-out,
+      box-shadow 160ms ease-out;
+  }
+
+  @media (any-pointer: fine) {
+    .button:not(.button-secondary, .button-unstyled):hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 24px -10px rgb(var(--brand-accent-rgb) / 1);
+    }
+  }
+
+  /* One highlighted word: bold or italic text inside a heading renders in the accent text colour */
   :is(h1, h2, h3, .h1, .h2, .h3) :is(strong, em) {
-    color: var(--brand-accent);
+    color: var(--brand-accent-ink);
     font-style: normal;
   }
 
@@ -134,20 +151,14 @@
   }
 
   /* Product media sits on a raised surface so cut-out images read well on the dark page */
+  /* Transparent product shots sit on the page colour; a faint radial lift keeps dark products defined */
   .product-card .card-gallery,
   .product-media-container,
   .collection-card__image {
-    background-color: var(--brand-surface-1);
-  }
-
-  /* Soft spotlight so dark, transparent product shots don't sink into the surface */
-  .product-card .card-gallery,
-  .product-media-container,
-  .collection-card__image,
-  .hero .image-block {
+    background-color: var(--color-background);
     background-image: radial-gradient(
       ellipse 70% 60% at 50% 45%,
-      rgb(var(--color-foreground-rgb) / var(--opacity-10)),
+      rgb(var(--color-foreground-rgb) / var(--opacity-5)),
       transparent 70%
     );
   }
@@ -162,7 +173,7 @@
       scroll-behavior: auto !important;
     }
   }
-  /* Header: translucent dark bar with blur (colour comes from the header's top-row setting) */
+  /* Header: translucent bar with blur (colour comes from the header's top-row setting) */
   .header__row--top {
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
@@ -171,8 +182,8 @@
   /* Active filters as accent pills */
   .facets-remove__pill {
     border: 1px solid var(--brand-accent);
-    background-color: transparent;
-    color: var(--brand-accent);
+    background-color: var(--brand-accent);
+    color: var(--brand-on-accent);
   }
 
   /* Footer: hairline top border */

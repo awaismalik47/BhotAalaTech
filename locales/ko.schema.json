@@ -18,7 +18,7 @@
         "on_accent_color": "Text on accent",
         "on_accent_color_info": "Use a dark colour. White text on a bright accent fails contrast.",
         "muted_color": "Muted text",
-        "muted_color_info": "Lightest grey used for captions and struck-through prices. Keep it at least #8A8A8A on dark backgrounds.",
+        "muted_color_info": "Grey used for captions and struck-through prices. Keep at least 4.5:1 contrast with the page background.",
         "urgency_color": "Low stock",
         "success_color": "In stock",
         "error_color": "Error",
@@ -28,7 +28,9 @@
         "compact_mobile_headings": "Compact headings on mobile",
         "compact_mobile_headings_info": "Mobile sizes: H1 36px, H2 28px, H3 22px, H4 18px.",
         "tabular_prices": "Align numbers in prices and specs",
-        "accent_divider": "Show accent line under the header"
+        "accent_divider": "Show accent line under the header",
+        "accent_text_color": "Accent text",
+        "accent_text_color_info": "Darker shade of the accent for small text, icons and highlighted words on light backgrounds. A bright accent is unreadable as text on white."
       },
       "whatsapp": {
         "name": "WhatsApp",

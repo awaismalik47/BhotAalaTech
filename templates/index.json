@@ -36,7 +36,7 @@
                 "font_size": "0.75rem",
                 "letter_spacing": "loose",
                 "case": "uppercase",
-                "text_color": "#A3FF12"
+                "text_color": "#3F6212"
               },
               "blocks": {}
             },
@@ -62,7 +62,7 @@
                 "max_width": "narrow",
                 "alignment": "left",
                 "wrap": "pretty",
-                "text_color": "#A1A1A1"
+                "text_color": "#5C6370"
               },
               "blocks": {}
             },
@@ -151,7 +151,7 @@
         "section_width": "page-width",
         "section_height": "auto",
         "section_height_custom": 50,
-        "background_color": "#0A0A0A",
+        "background_color": "#F3F5F7",
         "toggle_overlay": false,
         "overlay_color": "rgba(10,10,10,0.85)",
         "overlay_style": "gradient",
@@ -179,15 +179,10 @@
             "horizontal_alignment": "flex-start",
             "vertical_alignment": "flex-start",
             "custom_width": 25,
-            "background_color": "{{ settings.color_palette.color1 }}",
-            "border": "solid",
-            "border_width": 1,
-            "border_color": "{{ settings.color_palette.color2 }}",
-            "border_radius": 12,
-            "padding-block-start": 20,
-            "padding-block-end": 20,
-            "padding-inline-start": 16,
-            "padding-inline-end": 16
+            "padding-block-start": 8,
+            "padding-block-end": 8,
+            "padding-inline-start": 8,
+            "padding-inline-end": 8
           },
           "blocks": {
             "trust_cod_icon": {
@@ -195,7 +190,7 @@
               "settings": {
                 "icon": "price_tag",
                 "width": 28,
-                "icon_color": "#A3FF12"
+                "icon_color": "#111315"
               },
               "blocks": {}
             },
@@ -217,7 +212,8 @@
                     "width": "100%",
                     "max_width": "normal",
                     "alignment": "left",
-                    "wrap": "pretty"
+                    "wrap": "pretty",
+                    "text_color": "#111315"
                   },
                   "blocks": {}
                 },
@@ -231,7 +227,7 @@
                     "alignment": "left",
                     "wrap": "pretty",
                     "font_size": "0.875rem",
-                    "text_color": "#A1A1A1"
+                    "text_color": "#111315"
                   },
                   "blocks": {}
                 },
@@ -245,7 +241,7 @@
                     "alignment": "left",
                     "wrap": "pretty",
                     "font_size": "0.75rem",
-                    "text_color": "#8A8A8A"
+                    "text_color": "#111315"
                   },
                   "blocks": {}
                 }
@@ -274,15 +270,10 @@
             "horizontal_alignment": "flex-start",
             "vertical_alignment": "flex-start",
             "custom_width": 25,
-            "background_color": "{{ settings.color_palette.color1 }}",
-            "border": "solid",
-            "border_width": 1,
-            "border_color": "{{ settings.color_palette.color2 }}",
-            "border_radius": 12,
-            "padding-block-start": 20,
-            "padding-block-end": 20,
-            "padding-inline-start": 16,
-            "padding-inline-end": 16
+            "padding-block-start": 8,
+            "padding-block-end": 8,
+            "padding-inline-start": 8,
+            "padding-inline-end": 8
           },
           "blocks": {
             "trust_warranty_icon": {
@@ -290,7 +281,7 @@
               "settings": {
                 "icon": "check_box",
                 "width": 28,
-                "icon_color": "#A3FF12"
+                "icon_color": "#111315"
               },
               "blocks": {}
             },
@@ -312,7 +303,8 @@
                     "width": "100%",
                     "max_width": "normal",
                     "alignment": "left",
-                    "wrap": "pretty"
+                    "wrap": "pretty",
+                    "text_color": "#111315"
                   },
                   "blocks": {}
                 },
@@ -326,7 +318,7 @@
                     "alignment": "left",
                     "wrap": "pretty",
                     "font_size": "0.875rem",
-                    "text_color": "#A1A1A1"
+                    "text_color": "#111315"
                   },
                   "blocks": {}
                 }
@@ -354,15 +346,10 @@
             "horizontal_alignment": "flex-start",
             "vertical_alignment": "flex-start",
             "custom_width": 25,
-            "background_color": "{{ settings.color_palette.color1 }}",
-            "border": "solid",
-            "border_width": 1,
-            "border_color": "{{ settings.color_palette.color2 }}",
-            "border_radius": 12,
-            "padding-block-start": 20,
-            "padding-block-end": 20,
-            "padding-inline-start": 16,
-            "padding-inline-end": 16
+            "padding-block-start": 8,
+            "padding-block-end": 8,
+            "padding-inline-start": 8,
+            "padding-inline-end": 8
           },
           "blocks": {
             "trust_delivery_icon": {
@@ -370,7 +357,7 @@
               "settings": {
                 "icon": "truck",
                 "width": 28,
-                "icon_color": "#A3FF12"
+                "icon_color": "#111315"
               },
               "blocks": {}
             },
@@ -392,7 +379,8 @@
                     "width": "100%",
                     "max_width": "normal",
                     "alignment": "left",
-                    "wrap": "pretty"
+                    "wrap": "pretty",
+                    "text_color": "#111315"
                   },
                   "blocks": {}
                 },
@@ -406,7 +394,7 @@
                     "alignment": "left",
                     "wrap": "pretty",
                     "font_size": "0.875rem",
-                    "text_color": "#A1A1A1"
+                    "text_color": "#111315"
                   },
                   "blocks": {}
                 }
@@ -434,15 +422,10 @@
             "horizontal_alignment": "flex-start",
             "vertical_alignment": "flex-start",
             "custom_width": 25,
-            "background_color": "{{ settings.color_palette.color1 }}",
-            "border": "solid",
-            "border_width": 1,
-            "border_color": "{{ settings.color_palette.color2 }}",
-            "border_radius": 12,
-            "padding-block-start": 20,
-            "padding-block-end": 20,
-            "padding-inline-start": 16,
-            "padding-inline-end": 16
+            "padding-block-start": 8,
+            "padding-block-end": 8,
+            "padding-inline-start": 8,
+            "padding-inline-end": 8
           },
           "blocks": {
             "trust_replacement_icon": {
@@ -450,7 +433,7 @@
               "settings": {
                 "icon": "return",
                 "width": 28,
-                "icon_color": "#A3FF12"
+                "icon_color": "#111315"
               },
               "blocks": {}
             },
@@ -472,7 +455,8 @@
                     "width": "100%",
                     "max_width": "normal",
                     "alignment": "left",
-                    "wrap": "pretty"
+                    "wrap": "pretty",
+                    "text_color": "#111315"
                   },
                   "blocks": {}
                 },
@@ -486,7 +470,7 @@
                     "alignment": "left",
                     "wrap": "pretty",
                     "font_size": "0.875rem",
-                    "text_color": "#A1A1A1"
+                    "text_color": "#111315"
                   },
                   "blocks": {}
                 }
@@ -516,9 +500,9 @@
         "vertical_alignment": "flex-start",
         "gap": 12,
         "section_width": "page-width",
-        "background_color": "#0A0A0A",
-        "padding-block-start": 24,
-        "padding-block-end": 24
+        "background_color": "#A3FF12",
+        "padding-block-start": 20,
+        "padding-block-end": 20
       },
       "name": "Trust strip"
     },
@@ -532,7 +516,8 @@
             "gap": 8,
             "width": "fill",
             "width_mobile": "fill",
-            "height": "fit"
+            "height": "fit",
+            "horizontal_alignment_flex_direction_column": "center"
           },
           "blocks": {
             "cat_eyebrow": {
@@ -542,12 +527,13 @@
                 "type_preset": "custom",
                 "width": "100%",
                 "max_width": "normal",
-                "alignment": "left",
+                "alignment": "center",
                 "wrap": "pretty",
                 "font": "var(--font-subheading--family)",
                 "font_size": "0.75rem",
                 "letter_spacing": "loose",
-                "case": "uppercase"
+                "case": "uppercase",
+                "text_color": "#3F6212"
               },
               "blocks": {}
             },
@@ -558,15 +544,29 @@
                 "type_preset": "h2",
                 "width": "100%",
                 "max_width": "normal",
-                "alignment": "left",
+                "alignment": "center",
                 "wrap": "pretty"
+              },
+              "blocks": {}
+            },
+            "cat_sub": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Mice, keyboards, headsets and presenters — 100% original, Cash on Delivery.</p>",
+                "type_preset": "paragraph",
+                "width": "100%",
+                "max_width": "narrow",
+                "alignment": "center",
+                "wrap": "pretty",
+                "text_color": "#5C6370"
               },
               "blocks": {}
             }
           },
           "block_order": [
             "cat_eyebrow",
-            "cat_heading"
+            "cat_heading",
+            "cat_sub"
           ]
         },
         "static-collection-card": {
@@ -589,7 +589,7 @@
                 "border": "solid",
                 "border_width": 1,
                 "border_color": "{{ settings.color_palette.color2 }}",
-                "border_radius": 12,
+                "border_radius": 10,
                 "toggle_overlay": false
               },
               "blocks": {}
@@ -600,11 +600,11 @@
                 "type_preset": "custom",
                 "font": "var(--font-heading--family)",
                 "font_size": "1rem",
-                "case": "uppercase",
+                "case": "none",
                 "alignment": "center",
                 "width": "100%",
                 "background": false,
-                "text_color": "{{ settings.color_palette.foreground }}"
+                "text_color": "#111315"
               },
               "blocks": {}
             }
@@ -636,7 +636,7 @@
         "max_collections": 6,
         "section_width": "page-width",
         "gap": 24,
-        "background_color": "#0A0A0A",
+        "background_color": "#F3F5F7",
         "padding-block-start": 56,
         "padding-block-end": 56
       },
@@ -650,12 +650,9 @@
           "name": "t:names.header",
           "static": true,
           "settings": {
-            "content_direction": "row",
-            "vertical_on_mobile": false,
-            "horizontal_alignment": "space-between",
-            "vertical_alignment": "flex-end",
+            "content_direction": "column",
             "align_baseline": true,
-            "horizontal_alignment_flex_direction_column": "flex-start",
+            "horizontal_alignment_flex_direction_column": "center",
             "vertical_alignment_flex_direction_column": "center",
             "gap": 12,
             "width": "fill",
@@ -677,50 +674,40 @@
             "padding-inline-end": 0
           },
           "blocks": {
-            "pl_title_group": {
-              "type": "group",
+            "pl_pill": {
+              "type": "text",
               "settings": {
-                "content_direction": "column",
-                "gap": 8,
+                "text": "<p>Mice that just work</p>",
+                "type_preset": "custom",
                 "width": "fit-content",
-                "width_mobile": "fit-content",
-                "height": "fit"
+                "max_width": "normal",
+                "alignment": "center",
+                "wrap": "pretty",
+                "font": "var(--font-heading--family)",
+                "font_size": "1.5rem",
+                "background": true,
+                "background_color": "#A3FF12",
+                "text_color": "#111315",
+                "corner_radius": 40,
+                "padding-block-start": 8,
+                "padding-block-end": 8,
+                "padding-inline-start": 24,
+                "padding-inline-end": 24
               },
-              "blocks": {
-                "pl_eyebrow": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>Mice</p>",
-                    "type_preset": "custom",
-                    "width": "100%",
-                    "max_width": "normal",
-                    "alignment": "left",
-                    "wrap": "pretty",
-                    "font": "var(--font-subheading--family)",
-                    "font_size": "0.75rem",
-                    "letter_spacing": "loose",
-                    "case": "uppercase"
-                  },
-                  "blocks": {}
-                },
-                "product_list_text_YFtzcL": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<h2>Point. Click. <strong>Done.</strong></h2>",
-                    "type_preset": "h2",
-                    "width": "fit-content",
-                    "max_width": "normal",
-                    "alignment": "left",
-                    "wrap": "pretty"
-                  },
-                  "blocks": {},
-                  "name": "t:names.collection_title"
-                }
+              "blocks": {}
+            },
+            "pl_sub": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Wireless, silent and gaming mice from Logitech. Pay cash when it arrives.</p>",
+                "type_preset": "paragraph",
+                "width": "100%",
+                "max_width": "narrow",
+                "alignment": "center",
+                "wrap": "pretty",
+                "text_color": "#5C6370"
               },
-              "block_order": [
-                "pl_eyebrow",
-                "product_list_text_YFtzcL"
-              ]
+              "blocks": {}
             },
             "product_list_button_MWeP9V": {
               "type": "_product-list-button",
@@ -735,7 +722,8 @@
             }
           },
           "block_order": [
-            "pl_title_group",
+            "pl_pill",
+            "pl_sub",
             "product_list_button_MWeP9V"
           ]
         },
@@ -744,15 +732,17 @@
           "name": "t:names.product_card",
           "static": true,
           "settings": {
-            "product_card_gap": 6,
-            "border": "none",
+            "product_card_gap": 4,
+            "border": "solid",
             "border_width": 1,
             "border_opacity": 100,
-            "border_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
+            "border_radius": 10,
+            "padding-block-start": 8,
+            "padding-block-end": 12,
+            "padding-inline-start": 8,
+            "padding-inline-end": 8,
+            "background_color": "#FFFFFF",
+            "border_color": "{{ settings.color_palette.color2 }}"
           },
           "blocks": {
             "product_card_gallery_677WP3": {
@@ -760,10 +750,10 @@
               "name": "t:names.product_card_media",
               "settings": {
                 "image_ratio": "square",
-                "border": "solid",
+                "border": "none",
                 "border_width": 1,
                 "border_opacity": 100,
-                "border_radius": 12,
+                "border_radius": 8,
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
@@ -789,7 +779,7 @@
                 "background": false,
                 "background_color": "#00000026",
                 "corner_radius": 0,
-                "padding-block-start": 8,
+                "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
                 "padding-inline-end": 0
@@ -806,8 +796,8 @@
                 "type_preset": "custom",
                 "width": "100%",
                 "alignment": "left",
-                "font": "var(--font-accent--family)",
-                "font_size": "1rem",
+                "font": "var(--font-heading--family)",
+                "font_size": "1.125rem",
                 "line_height": "normal",
                 "letter_spacing": "normal",
                 "case": "none",
@@ -818,24 +808,34 @@
               },
               "blocks": {}
             },
+            "card_type": {
+              "type": "text",
+              "settings": {
+                "text": "<p>{{ closest.product.vendor }}</p>",
+                "type_preset": "custom",
+                "width": "100%",
+                "max_width": "normal",
+                "alignment": "left",
+                "wrap": "pretty",
+                "font": "var(--font-subheading--family)",
+                "font_size": "0.625rem",
+                "letter_spacing": "loose",
+                "case": "uppercase",
+                "text_color": "#3F6212",
+                "padding-block-start": 8
+              },
+              "blocks": {}
+            },
             "product_review": {
               "type": "review",
               "settings": {},
-              "blocks": {}
-            },
-            "card_spec": {
-              "type": "metafield-text",
-              "settings": {
-                "key": "custom.card_spec",
-                "style": "caption"
-              },
               "blocks": {}
             }
           },
           "block_order": [
             "product_card_gallery_677WP3",
+            "card_type",
             "product_title_YXxMTj",
-            "card_spec",
             "product_review",
             "price_JQzVV4"
           ]
@@ -844,20 +844,20 @@
       "name": "t:names.product_list",
       "settings": {
         "collection": "mice",
-        "layout_type": "grid",
+        "layout_type": "carousel",
         "carousel_on_mobile": true,
-        "max_products": 8,
-        "columns": 4,
+        "max_products": 12,
+        "columns": 5,
         "mobile_columns": "2",
-        "mobile_card_size": "60cqw",
+        "mobile_card_size": "44cqw",
         "columns_gap": 12,
-        "rows_gap": 32,
+        "rows_gap": 24,
         "icons_style": "arrow",
-        "icons_shape": "none",
+        "icons_shape": "circle",
         "section_width": "page-width",
         "horizontal_alignment": "flex-start",
         "gap": 28,
-        "background_color": "#0A0A0A",
+        "background_color": "#FFFFFF",
         "padding-block-start": 56,
         "padding-block-end": 56
       }
@@ -870,9 +870,9 @@
         "desktop_media_position": "left",
         "equal_columns": true,
         "gap": 40,
-        "background_color": "#141414",
-        "padding-block-start": 56,
-        "padding-block-end": 56
+        "background_color": "#111315",
+        "padding-block-start": 64,
+        "padding-block-end": 64
       },
       "blocks": {
         "media-gallery": {
@@ -1017,12 +1017,9 @@
           "name": "t:names.header",
           "static": true,
           "settings": {
-            "content_direction": "row",
-            "vertical_on_mobile": false,
-            "horizontal_alignment": "space-between",
-            "vertical_alignment": "flex-end",
+            "content_direction": "column",
             "align_baseline": true,
-            "horizontal_alignment_flex_direction_column": "flex-start",
+            "horizontal_alignment_flex_direction_column": "center",
             "vertical_alignment_flex_direction_column": "center",
             "gap": 12,
             "width": "fill",
@@ -1044,50 +1041,40 @@
             "padding-inline-end": 0
           },
           "blocks": {
-            "pl_title_group": {
-              "type": "group",
+            "pl_pill": {
+              "type": "text",
               "settings": {
-                "content_direction": "column",
-                "gap": 8,
+                "text": "<p>Keyboards for every desk</p>",
+                "type_preset": "custom",
                 "width": "fit-content",
-                "width_mobile": "fit-content",
-                "height": "fit"
+                "max_width": "normal",
+                "alignment": "center",
+                "wrap": "pretty",
+                "font": "var(--font-heading--family)",
+                "font_size": "1.5rem",
+                "background": true,
+                "background_color": "#A3FF12",
+                "text_color": "#111315",
+                "corner_radius": 40,
+                "padding-block-start": 8,
+                "padding-block-end": 8,
+                "padding-inline-start": 24,
+                "padding-inline-end": 24
               },
-              "blocks": {
-                "pl_eyebrow": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>Keyboards</p>",
-                    "type_preset": "custom",
-                    "width": "100%",
-                    "max_width": "normal",
-                    "alignment": "left",
-                    "wrap": "pretty",
-                    "font": "var(--font-subheading--family)",
-                    "font_size": "0.75rem",
-                    "letter_spacing": "loose",
-                    "case": "uppercase"
-                  },
-                  "blocks": {}
-                },
-                "product_list_text_YFtzcL": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<h2>Type in <strong>style</strong>.</h2>",
-                    "type_preset": "h2",
-                    "width": "fit-content",
-                    "max_width": "normal",
-                    "alignment": "left",
-                    "wrap": "pretty"
-                  },
-                  "blocks": {},
-                  "name": "t:names.collection_title"
-                }
+              "blocks": {}
+            },
+            "pl_sub": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Compact, wireless, touchpad and RGB keyboards, all original Logitech.</p>",
+                "type_preset": "paragraph",
+                "width": "100%",
+                "max_width": "narrow",
+                "alignment": "center",
+                "wrap": "pretty",
+                "text_color": "#5C6370"
               },
-              "block_order": [
-                "pl_eyebrow",
-                "product_list_text_YFtzcL"
-              ]
+              "blocks": {}
             },
             "product_list_button_MWeP9V": {
               "type": "_product-list-button",
@@ -1102,7 +1089,8 @@
             }
           },
           "block_order": [
-            "pl_title_group",
+            "pl_pill",
+            "pl_sub",
             "product_list_button_MWeP9V"
           ]
         },
@@ -1111,15 +1099,17 @@
           "name": "t:names.product_card",
           "static": true,
           "settings": {
-            "product_card_gap": 6,
-            "border": "none",
+            "product_card_gap": 4,
+            "border": "solid",
             "border_width": 1,
             "border_opacity": 100,
-            "border_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
+            "border_radius": 10,
+            "padding-block-start": 8,
+            "padding-block-end": 12,
+            "padding-inline-start": 8,
+            "padding-inline-end": 8,
+            "background_color": "#FFFFFF",
+            "border_color": "{{ settings.color_palette.color2 }}"
           },
           "blocks": {
             "product_card_gallery_677WP3": {
@@ -1127,10 +1117,10 @@
               "name": "t:names.product_card_media",
               "settings": {
                 "image_ratio": "square",
-                "border": "solid",
+                "border": "none",
                 "border_width": 1,
                 "border_opacity": 100,
-                "border_radius": 12,
+                "border_radius": 8,
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
@@ -1156,7 +1146,7 @@
                 "background": false,
                 "background_color": "#00000026",
                 "corner_radius": 0,
-                "padding-block-start": 8,
+                "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
                 "padding-inline-end": 0
@@ -1173,8 +1163,8 @@
                 "type_preset": "custom",
                 "width": "100%",
                 "alignment": "left",
-                "font": "var(--font-accent--family)",
-                "font_size": "1rem",
+                "font": "var(--font-heading--family)",
+                "font_size": "1.125rem",
                 "line_height": "normal",
                 "letter_spacing": "normal",
                 "case": "none",
@@ -1185,24 +1175,34 @@
               },
               "blocks": {}
             },
+            "card_type": {
+              "type": "text",
+              "settings": {
+                "text": "<p>{{ closest.product.vendor }}</p>",
+                "type_preset": "custom",
+                "width": "100%",
+                "max_width": "normal",
+                "alignment": "left",
+                "wrap": "pretty",
+                "font": "var(--font-subheading--family)",
+                "font_size": "0.625rem",
+                "letter_spacing": "loose",
+                "case": "uppercase",
+                "text_color": "#3F6212",
+                "padding-block-start": 8
+              },
+              "blocks": {}
+            },
             "product_review": {
               "type": "review",
               "settings": {},
-              "blocks": {}
-            },
-            "card_spec": {
-              "type": "metafield-text",
-              "settings": {
-                "key": "custom.card_spec",
-                "style": "caption"
-              },
               "blocks": {}
             }
           },
           "block_order": [
             "product_card_gallery_677WP3",
+            "card_type",
             "product_title_YXxMTj",
-            "card_spec",
             "product_review",
             "price_JQzVV4"
           ]
@@ -1211,20 +1211,20 @@
       "name": "t:names.product_list",
       "settings": {
         "collection": "keyboards",
-        "layout_type": "grid",
+        "layout_type": "carousel",
         "carousel_on_mobile": true,
-        "max_products": 8,
-        "columns": 4,
+        "max_products": 12,
+        "columns": 5,
         "mobile_columns": "2",
-        "mobile_card_size": "60cqw",
+        "mobile_card_size": "44cqw",
         "columns_gap": 12,
-        "rows_gap": 32,
+        "rows_gap": 24,
         "icons_style": "arrow",
-        "icons_shape": "none",
+        "icons_shape": "circle",
         "section_width": "page-width",
         "horizontal_alignment": "flex-start",
         "gap": 28,
-        "background_color": "#0A0A0A",
+        "background_color": "#FFFFFF",
         "padding-block-start": 56,
         "padding-block-end": 56
       }
@@ -1243,7 +1243,7 @@
         "section_width": "page-width",
         "alignment": "left",
         "image_position": "right",
-        "background_color": "#0A0A0A",
+        "background_color": "#FFFFFF",
         "padding-block-start": 56,
         "padding-block-end": 56
       },
@@ -1287,7 +1287,7 @@
         "media_height": "60svh",
         "section_width": "page-width",
         "extend_media": false,
-        "background_color": "#0A0A0A",
+        "background_color": "#FFFFFF",
         "padding-block-start": 56,
         "padding-block-end": 56
       },
@@ -1323,7 +1323,8 @@
                 "font": "var(--font-subheading--family)",
                 "font_size": "0.75rem",
                 "letter_spacing": "loose",
-                "case": "uppercase"
+                "case": "uppercase",
+                "text_color": "#3F6212"
               },
               "blocks": {}
             },
@@ -1395,7 +1396,7 @@
         "mobile_columns": "1",
         "section_width": "page-width",
         "columns_gap": 12,
-        "background_color": "#0A0A0A",
+        "background_color": "#FFFFFF",
         "icons_style": "arrow",
         "icons_shape": "circle",
         "hide_without_images": true,
@@ -1426,7 +1427,8 @@
                 "font": "var(--font-subheading--family)",
                 "font_size": "0.75rem",
                 "letter_spacing": "loose",
-                "case": "uppercase"
+                "case": "uppercase",
+                "text_color": "#3F6212"
               },
               "blocks": {}
             },
@@ -1485,7 +1487,7 @@
                     "alignment": "left",
                     "wrap": "pretty",
                     "font_size": "0.875rem",
-                    "text_color": "#A1A1A1"
+                    "text_color": "#5C6370"
                   },
                   "blocks": {}
                 }
@@ -1524,7 +1526,7 @@
                     "alignment": "left",
                     "wrap": "pretty",
                     "font_size": "0.875rem",
-                    "text_color": "#A1A1A1"
+                    "text_color": "#5C6370"
                   },
                   "blocks": {}
                 }
@@ -1563,7 +1565,7 @@
                     "alignment": "left",
                     "wrap": "pretty",
                     "font_size": "0.875rem",
-                    "text_color": "#A1A1A1"
+                    "text_color": "#5C6370"
                   },
                   "blocks": {}
                 }
@@ -1602,7 +1604,7 @@
                     "alignment": "left",
                     "wrap": "pretty",
                     "font_size": "0.875rem",
-                    "text_color": "#A1A1A1"
+                    "text_color": "#5C6370"
                   },
                   "blocks": {}
                 }
@@ -1633,7 +1635,8 @@
             "gap": 8,
             "width": "fill",
             "width_mobile": "fill",
-            "height": "fit"
+            "height": "fit",
+            "horizontal_alignment_flex_direction_column": "center"
           },
           "blocks": {
             "faq_eyebrow": {
@@ -1643,206 +1646,238 @@
                 "type_preset": "custom",
                 "width": "100%",
                 "max_width": "normal",
-                "alignment": "left",
+                "alignment": "center",
                 "wrap": "pretty",
                 "font": "var(--font-subheading--family)",
                 "font_size": "0.75rem",
                 "letter_spacing": "loose",
-                "case": "uppercase"
+                "case": "uppercase",
+                "text_color": "#3F6212"
               },
               "blocks": {}
             },
             "faq_heading": {
               "type": "text",
               "settings": {
-                "text": "<h2>Questions? <strong>Answered.</strong></h2>",
+                "text": "<h2>Frequently asked <strong>questions</strong></h2>",
                 "type_preset": "h2",
                 "width": "100%",
                 "max_width": "normal",
-                "alignment": "left",
+                "alignment": "center",
                 "wrap": "pretty"
+              },
+              "blocks": {}
+            },
+            "faq_sub": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Can't find your answer? Message us on WhatsApp and we'll get back to you.</p>",
+                "type_preset": "paragraph",
+                "width": "100%",
+                "max_width": "narrow",
+                "alignment": "center",
+                "wrap": "pretty",
+                "text_color": "#5C6370"
               },
               "blocks": {}
             }
           },
           "block_order": [
             "faq_eyebrow",
-            "faq_heading"
+            "faq_heading",
+            "faq_sub"
           ]
         },
-        "faq_accordion": {
-          "type": "accordion",
+        "faq_body": {
+          "type": "group",
           "settings": {
-            "icon": "plus",
-            "dividers": true,
-            "divider_color": "{{ settings.color_palette.color2 }}",
-            "type_preset": "h5"
+            "content_direction": "column",
+            "gap": 12,
+            "width": "custom",
+            "width_mobile": "fill",
+            "height": "fit",
+            "custom_width": 70
           },
           "blocks": {
-            "faq_row_1": {
-              "type": "_accordion-row",
+            "faq_accordion": {
+              "type": "accordion",
               "settings": {
-                "heading": "How does Cash on Delivery work?",
-                "open_by_default": true
+                "icon": "plus",
+                "dividers": true,
+                "divider_color": "{{ settings.color_palette.color2 }}",
+                "type_preset": "h5"
               },
               "blocks": {
-                "faq_answer_1": {
-                  "type": "text",
+                "faq_row_1": {
+                  "type": "_accordion-row",
                   "settings": {
-                    "text": "<p>Place your order online or on WhatsApp. We confirm by phone, ship your parcel, and you pay the rider in cash when it arrives.</p>",
-                    "type_preset": "rte",
-                    "width": "100%",
-                    "max_width": "normal",
-                    "alignment": "left",
-                    "wrap": "pretty"
+                    "heading": "How does Cash on Delivery work?",
+                    "open_by_default": true
                   },
-                  "blocks": {}
+                  "blocks": {
+                    "faq_answer_1": {
+                      "type": "text",
+                      "settings": {
+                        "text": "<p>Place your order online or on WhatsApp. We confirm by phone, ship your parcel, and you pay the rider in cash when it arrives.</p>",
+                        "type_preset": "rte",
+                        "width": "100%",
+                        "max_width": "normal",
+                        "alignment": "left",
+                        "wrap": "pretty"
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "faq_answer_1"
+                  ]
+                },
+                "faq_row_2": {
+                  "type": "_accordion-row",
+                  "settings": {
+                    "heading": "Delivery time and charges",
+                    "open_by_default": false
+                  },
+                  "blocks": {
+                    "faq_answer_2": {
+                      "type": "text",
+                      "settings": {
+                        "text": "<p>Lahore: 1–2 working days. Other cities: 2–4 working days. Delivery charges are shown at checkout.</p>",
+                        "type_preset": "rte",
+                        "width": "100%",
+                        "max_width": "normal",
+                        "alignment": "left",
+                        "wrap": "pretty"
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "faq_answer_2"
+                  ]
+                },
+                "faq_row_3": {
+                  "type": "_accordion-row",
+                  "settings": {
+                    "heading": "Do products come with warranty?",
+                    "open_by_default": false
+                  },
+                  "blocks": {
+                    "faq_answer_3": {
+                      "type": "text",
+                      "settings": {
+                        "text": "<p>Yes. Logitech products come with a 1-year warranty. The warranty for each product is listed on its product page.</p>",
+                        "type_preset": "rte",
+                        "width": "100%",
+                        "max_width": "normal",
+                        "alignment": "left",
+                        "wrap": "pretty"
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "faq_answer_3"
+                  ]
+                },
+                "faq_row_4": {
+                  "type": "_accordion-row",
+                  "settings": {
+                    "heading": "What is your replacement policy?",
+                    "open_by_default": false
+                  },
+                  "blocks": {
+                    "faq_answer_4": {
+                      "type": "text",
+                      "settings": {
+                        "text": "<p>If your product arrives faulty or wrong, tell us within 7 days and we'll replace it, hassle-free.</p>",
+                        "type_preset": "rte",
+                        "width": "100%",
+                        "max_width": "normal",
+                        "alignment": "left",
+                        "wrap": "pretty"
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "faq_answer_4"
+                  ]
+                },
+                "faq_row_5": {
+                  "type": "_accordion-row",
+                  "settings": {
+                    "heading": "Are your products original?",
+                    "open_by_default": false
+                  },
+                  "blocks": {
+                    "faq_answer_5": {
+                      "type": "text",
+                      "settings": {
+                        "text": "<p>Yes, 100% original. We never sell copies or refurbished items as new.</p>",
+                        "type_preset": "rte",
+                        "width": "100%",
+                        "max_width": "normal",
+                        "alignment": "left",
+                        "wrap": "pretty"
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "faq_answer_5"
+                  ]
+                },
+                "faq_row_6": {
+                  "type": "_accordion-row",
+                  "settings": {
+                    "heading": "How do I order on WhatsApp?",
+                    "open_by_default": false
+                  },
+                  "blocks": {
+                    "faq_answer_6": {
+                      "type": "text",
+                      "settings": {
+                        "text": "<p>Tap the WhatsApp button on any product page. Your message is filled in with the product and price, so just hit send.</p>",
+                        "type_preset": "rte",
+                        "width": "100%",
+                        "max_width": "normal",
+                        "alignment": "left",
+                        "wrap": "pretty"
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "faq_answer_6"
+                  ]
                 }
               },
               "block_order": [
-                "faq_answer_1"
-              ]
-            },
-            "faq_row_2": {
-              "type": "_accordion-row",
-              "settings": {
-                "heading": "Delivery time and charges",
-                "open_by_default": false
-              },
-              "blocks": {
-                "faq_answer_2": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>Lahore: 1–2 working days. Other cities: 2–4 working days. Delivery charges are shown at checkout.</p>",
-                    "type_preset": "rte",
-                    "width": "100%",
-                    "max_width": "normal",
-                    "alignment": "left",
-                    "wrap": "pretty"
-                  },
-                  "blocks": {}
-                }
-              },
-              "block_order": [
-                "faq_answer_2"
-              ]
-            },
-            "faq_row_3": {
-              "type": "_accordion-row",
-              "settings": {
-                "heading": "Do products come with warranty?",
-                "open_by_default": false
-              },
-              "blocks": {
-                "faq_answer_3": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>Yes. Logitech products come with a 1-year warranty. The warranty for each product is listed on its product page.</p>",
-                    "type_preset": "rte",
-                    "width": "100%",
-                    "max_width": "normal",
-                    "alignment": "left",
-                    "wrap": "pretty"
-                  },
-                  "blocks": {}
-                }
-              },
-              "block_order": [
-                "faq_answer_3"
-              ]
-            },
-            "faq_row_4": {
-              "type": "_accordion-row",
-              "settings": {
-                "heading": "What is your replacement policy?",
-                "open_by_default": false
-              },
-              "blocks": {
-                "faq_answer_4": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>If your product arrives faulty or wrong, tell us within 7 days and we'll replace it, hassle-free.</p>",
-                    "type_preset": "rte",
-                    "width": "100%",
-                    "max_width": "normal",
-                    "alignment": "left",
-                    "wrap": "pretty"
-                  },
-                  "blocks": {}
-                }
-              },
-              "block_order": [
-                "faq_answer_4"
-              ]
-            },
-            "faq_row_5": {
-              "type": "_accordion-row",
-              "settings": {
-                "heading": "Are your products original?",
-                "open_by_default": false
-              },
-              "blocks": {
-                "faq_answer_5": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>Yes, 100% original. We never sell copies or refurbished items as new.</p>",
-                    "type_preset": "rte",
-                    "width": "100%",
-                    "max_width": "normal",
-                    "alignment": "left",
-                    "wrap": "pretty"
-                  },
-                  "blocks": {}
-                }
-              },
-              "block_order": [
-                "faq_answer_5"
-              ]
-            },
-            "faq_row_6": {
-              "type": "_accordion-row",
-              "settings": {
-                "heading": "How do I order on WhatsApp?",
-                "open_by_default": false
-              },
-              "blocks": {
-                "faq_answer_6": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>Tap the WhatsApp button on any product page. Your message is filled in with the product and price, so just hit send.</p>",
-                    "type_preset": "rte",
-                    "width": "100%",
-                    "max_width": "normal",
-                    "alignment": "left",
-                    "wrap": "pretty"
-                  },
-                  "blocks": {}
-                }
-              },
-              "block_order": [
-                "faq_answer_6"
+                "faq_row_1",
+                "faq_row_2",
+                "faq_row_3",
+                "faq_row_4",
+                "faq_row_5",
+                "faq_row_6"
               ]
             }
           },
           "block_order": [
-            "faq_row_1",
-            "faq_row_2",
-            "faq_row_3",
-            "faq_row_4",
-            "faq_row_5",
-            "faq_row_6"
+            "faq_accordion"
           ]
         }
       },
       "block_order": [
         "faq_header",
-        "faq_accordion"
+        "faq_body"
       ],
       "settings": {
         "content_direction": "column",
+        "horizontal_alignment_flex_direction_column": "center",
         "gap": 24,
         "section_width": "page-width",
-        "background_color": "#0A0A0A",
+        "background_color": "#FFFFFF",
         "padding-block-start": 56,
         "padding-block-end": 56
       },
@@ -1854,7 +1889,7 @@
         "news_heading": {
           "type": "text",
           "settings": {
-            "text": "<h3>Get deals <strong>first</strong>.</h3>",
+            "text": "<h3>Get deals first.</h3>",
             "type_preset": "h3",
             "width": "100%",
             "max_width": "normal",
@@ -1872,7 +1907,7 @@
             "max_width": "normal",
             "alignment": "center",
             "wrap": "pretty",
-            "text_color": "#A1A1A1"
+            "text_color": "#B8BCC4"
           },
           "blocks": {}
         },
@@ -1885,7 +1920,7 @@
             "input_style": "custom",
             "border_width": 1,
             "border_radius": 10,
-            "input_background_color": "#1C1C1C",
+            "input_background_color": "#FFFFFF",
             "input_text_color": "{{ settings.color_palette.foreground }}",
             "input_border_color": "{{ settings.color_palette.color2 }}",
             "style_class": "button",
@@ -1906,10 +1941,8 @@
         "horizontal_alignment_flex_direction_column": "center",
         "gap": 12,
         "section_width": "page-width",
-        "background_color": "#141414",
-        "border": "solid",
-        "border_width": 1,
-        "border_color": "{{ settings.color_palette.color2 }}",
+        "background_color": "#111315",
+        "border": "none",
         "padding-block-start": 48,
         "padding-block-end": 48
       },

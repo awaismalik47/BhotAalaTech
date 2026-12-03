@@ -22,7 +22,7 @@
             "weight": "600",
             "letter_spacing": "normal",
             "case": "none",
-            "text_color": "#0A0A0A",
+            "text_color": "#FFFFFF",
             "link": "",
             "text": "Cash on Delivery all over Pakistan 🇵🇰"
           },
@@ -36,7 +36,7 @@
             "weight": "600",
             "letter_spacing": "normal",
             "case": "none",
-            "text_color": "#0A0A0A",
+            "text_color": "#FFFFFF",
             "link": "",
             "text": "100% Original products · Warranty included"
           },
@@ -50,7 +50,7 @@
             "weight": "600",
             "letter_spacing": "normal",
             "case": "none",
-            "text_color": "#0A0A0A",
+            "text_color": "#FFFFFF",
             "link": "",
             "text": "Free delivery on orders above Rs. X"
           },
@@ -66,7 +66,7 @@
       "settings": {
         "speed": 8,
         "section_width": "page-width",
-        "background_color": "#A3FF12",
+        "background_color": "#111315",
         "divider_width": 0,
         "divider_color": "{{ settings.color_palette.color2 }}",
         "padding-block-start": 8,
@@ -104,7 +104,7 @@
             "drawer_accordion_expand_first": true,
             "drawer_dividers": true,
             "highlight_link": "Trending 🔥",
-            "background_color": "#0A0A0A",
+            "background_color": "#FFFFFF",
             "text_color": "{{ settings.color_palette.foreground }}",
             "drawer_divider_color": "{{ settings.color_palette.color2 }}"
           },
@@ -131,7 +131,7 @@
         "divider_width": 0,
         "divider_size": "page-width",
         "border_width": 1,
-        "background_color_top": "rgba(10,10,10,0.95)",
+        "background_color_top": "rgba(255,255,255,0.96)",
         "enable_transparent_header_home": false,
         "enable_transparent_header_product": false,
         "enable_transparent_header_collection": false,
@@ -140,7 +140,7 @@
         "actions_display_style": "icon",
         "bubble_style": "custom",
         "bubble_background_color": "#A3FF12",
-        "bubble_text_color": "#0A0A0A"
+        "bubble_text_color": "#111315"
       }
     }
   },
