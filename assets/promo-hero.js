@@ -92,3 +92,64 @@ class PromoHeroScroller extends Component {
 if (!customElements.get('promo-hero-scroller')) {
   customElements.define('promo-hero-scroller', PromoHeroScroller);
 }
+
+/**
+ * Colour switcher inside a promo tile. Each swatch button carries its variant's
+ * Liquid-formatted price, compare-at price, sale label, link and image, so this
+ * only swaps values in the surrounding tile; no requests are made.
+ *
+ * @typedef {object} ColourRefs
+ * @property {HTMLButtonElement[]} [swatches]
+ *
+ * @extends {Component<ColourRefs>}
+ */
+class PromoTileColours extends Component {
+  /**
+   * Apply the clicked swatch's variant to the tile.
+   * @param {MouseEvent} event
+   */
+  select(event) {
+    const button = event.target instanceof Element ? event.target.closest('.promo-tile__swatch') : null;
+    if (!(button instanceof HTMLButtonElement)) return;
+
+    for (const swatch of this.refs.swatches ?? []) {
+      swatch.setAttribute('aria-pressed', String(swatch === button));
+    }
+
+    const tile = this.closest('.promo-tile');
+    if (!(tile instanceof HTMLElement)) return;
+
+    const { url, price, compare, percent, src, srcset } = button.dataset;
+    const onSale = Boolean(compare);
+
+    const amount = tile.querySelector('.promo-tile__amount');
+    if (amount && price) amount.textContent = price;
+
+    const compareEl = tile.querySelector('.promo-tile__compare');
+    if (compareEl && compare) compareEl.textContent = compare;
+    for (const el of tile.querySelectorAll('[data-sale-only]')) {
+      if (el instanceof HTMLElement) el.hidden = !onSale;
+    }
+
+    const saleBadge = tile.querySelector('.promo-tile__badge--sale');
+    if (saleBadge instanceof HTMLElement) {
+      saleBadge.hidden = !onSale;
+      if (percent) saleBadge.textContent = percent;
+    }
+    const customBadge = tile.querySelector('.promo-tile__badge--custom');
+    if (customBadge instanceof HTMLElement) customBadge.hidden = onSale;
+
+    const link = tile.querySelector('.promo-tile__button');
+    if (link instanceof HTMLAnchorElement && url) link.href = url;
+
+    const image = tile.querySelector('img.promo-tile__image');
+    if (image instanceof HTMLImageElement && src) {
+      if (srcset) image.srcset = srcset;
+      image.src = src;
+    }
+  }
+}
+
+if (!customElements.get('promo-tile-colours')) {
+  customElements.define('promo-tile-colours', PromoTileColours);
+}

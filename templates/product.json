@@ -806,6 +806,14 @@
                 "show_buy_now": true
               },
               "blocks": {}
+            },
+            "card_savings": {
+              "type": "savings",
+              "settings": {
+                "style": "filled",
+                "show_percent": false
+              },
+              "blocks": {}
             }
           },
           "block_order": [
@@ -815,6 +823,7 @@
             "product_title_M7MJkb",
             "card_spec",
             "price_gLWgA6",
+            "card_savings",
             "card_cta"
           ]
         }
@@ -990,6 +999,14 @@
                 "show_buy_now": true
               },
               "blocks": {}
+            },
+            "card_savings": {
+              "type": "savings",
+              "settings": {
+                "style": "filled",
+                "show_percent": false
+              },
+              "blocks": {}
             }
           },
           "block_order": [
@@ -999,6 +1016,7 @@
             "product_title_M7MJkb",
             "card_spec",
             "price_gLWgA6",
+            "card_savings",
             "card_cta"
           ]
         }

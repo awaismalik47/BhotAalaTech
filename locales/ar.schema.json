@@ -166,7 +166,9 @@
         "button_background": "Button background",
         "button_text": "Button text",
         "product": "Product",
-        "product_info": "The tile shows this product's photo, name and live price, and links to it. Fill the fields below only to override them."
+        "product_info": "The tile shows this product's photo, name and live price, and links to it. Fill the fields below only to override them.",
+        "show_colours": "Show colour switcher",
+        "show_colours_info": "Shows colour dots when the product has a Color option. Each dot switches the price, link and photo (once the colour has its own image)."
       },
       "card_cta": {
         "name": "Card buttons",

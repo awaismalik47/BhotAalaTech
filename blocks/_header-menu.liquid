@@ -17,9 +17,13 @@
 -%}
 {%- if highlight_handle != blank -%}
   {% style %}
-    .menu-list__link[data-link-handle='{{ highlight_handle }}'],
-    .menu-drawer__menu-item[data-link-handle='{{ highlight_handle }}'] {
-      color: var(--brand-accent-ink);
+    /* Lime pill with dark text: lime text alone on a light header would fail contrast */
+    .menu-list__link[data-link-handle='{{ highlight_handle }}'] .menu-list__link-title,
+    .menu-drawer__menu-item[data-link-handle='{{ highlight_handle }}'] .menu-drawer__menu-item-text {
+      padding: 4px 12px;
+      border-radius: 999px;
+      background-color: var(--brand-accent);
+      color: var(--brand-on-accent);
     }
   {% endstyle %}
 {%- endif -%}

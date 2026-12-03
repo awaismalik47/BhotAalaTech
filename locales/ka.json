@@ -75,6 +75,9 @@
       "buy_now_aria": "Buy {{ title }} now",
       "choose": "Choose options",
       "choose_aria": "Choose options for {{ title }}"
+    },
+    "promo_tile": {
+      "choose_colour": "Choose {{ option }}"
     }
   },
   "accessibility": {

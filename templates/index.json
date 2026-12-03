@@ -169,10 +169,29 @@
       "type": "promo-hero",
       "name": "Promo hero",
       "blocks": {
+        "tile_catear": {
+          "type": "_promo-tile",
+          "settings": {
+            "product": "led-cat-ear-wireless-headphones",
+            "show_colours": true,
+            "image": "",
+            "eyebrow": "",
+            "heading": "",
+            "badge": "",
+            "button_label": "",
+            "link": "",
+            "background_color": "#EDE7FB",
+            "text_color": "#111315",
+            "button_background": "#111315",
+            "button_text": "#FFFFFF"
+          },
+          "blocks": {}
+        },
         "tile_gaming": {
           "type": "_promo-tile",
           "settings": {
             "product": "logitech-g402-hyperion-fury-gaming-mouse",
+            "show_colours": true,
             "image": "",
             "eyebrow": "",
             "heading": "",
@@ -186,10 +205,11 @@
           },
           "blocks": {}
         },
-        "tile_keyboards": {
+        "tile_speaker": {
           "type": "_promo-tile",
           "settings": {
-            "product": "logitech-pop-icon-keys-bluetooth-keyboard",
+            "product": "panda-po-wireless-bluetooth-speaker",
+            "show_colours": true,
             "image": "",
             "eyebrow": "",
             "heading": "",
@@ -203,10 +223,11 @@
           },
           "blocks": {}
         },
-        "tile_headsets": {
+        "tile_glasses": {
           "type": "_promo-tile",
           "settings": {
-            "product": "logitech-h340-usb-computer-headset",
+            "product": "xg89-smart-audio-glasses",
+            "show_colours": true,
             "image": "",
             "eyebrow": "",
             "heading": "",
@@ -220,10 +241,11 @@
           },
           "blocks": {}
         },
-        "tile_mice": {
+        "tile_keyboards": {
           "type": "_promo-tile",
           "settings": {
-            "product": "logitech-signature-m550-wireless-mouse",
+            "product": "logitech-pop-icon-keys-bluetooth-keyboard",
+            "show_colours": true,
             "image": "",
             "eyebrow": "",
             "heading": "",
@@ -237,10 +259,11 @@
           },
           "blocks": {}
         },
-        "tile_presenters": {
+        "tile_headsets": {
           "type": "_promo-tile",
           "settings": {
-            "product": "logitech-r800-professional-presenter",
+            "product": "logitech-h340-usb-computer-headset",
+            "show_colours": true,
             "image": "",
             "eyebrow": "",
             "heading": "",
@@ -256,17 +279,18 @@
         }
       },
       "block_order": [
+        "tile_catear",
         "tile_gaming",
+        "tile_speaker",
+        "tile_glasses",
         "tile_keyboards",
-        "tile_headsets",
-        "tile_mice",
-        "tile_presenters"
+        "tile_headsets"
       ],
       "settings": {
         "show_favourites": true,
-        "favourites_heading": "Top picks",
-        "favourites_collection": "all",
-        "favourites_link_label": "Shop all",
+        "favourites_heading": "Trending now",
+        "favourites_collection": "trending-gadgets",
+        "favourites_link_label": "Shop trending",
         "favourites_count": 3,
         "section_width": "page-width",
         "background_color": "#FFFFFF",
@@ -688,16 +712,16 @@
       "block_order": [],
       "settings": {
         "collection_list": [
+          "computer-accessories",
           "headphones-headsets",
-          "mice",
-          "keyboards",
+          "bluetooth-speakers",
+          "smart-gadgets",
           "gaming-gear",
-          "presenters",
-          "trending-gadgets"
+          "cute-gadgets-gifts"
         ],
         "layout_type": "carousel",
         "carousel_on_mobile": true,
-        "columns": 7,
+        "columns": 6,
         "icons_style": "chevron",
         "icons_shape": "circle",
         "mobile_columns": "2",
@@ -748,7 +772,7 @@
             "pl_pill": {
               "type": "text",
               "settings": {
-                "text": "<h2>Our <strong>Popular</strong> Products</h2>",
+                "text": "<h2><strong>Trending</strong> Gadgets</h2>",
                 "type_preset": "h2",
                 "width": "fit-content",
                 "max_width": "normal",
@@ -760,7 +784,7 @@
             "pl_sub": {
               "type": "text",
               "settings": {
-                "text": "<p>Original gadgets with Cash on Delivery across Pakistan.</p>",
+                "text": "<p>The gadgets everyone is ordering right now. Cash on Delivery across Pakistan.</p>",
                 "type_preset": "paragraph",
                 "width": "100%",
                 "max_width": "narrow",
@@ -774,7 +798,7 @@
               "type": "_product-list-button",
               "name": "t:names.product_list_button",
               "settings": {
-                "label": "View all products",
+                "label": "Shop all trending",
                 "style_class": "button-secondary",
                 "width": "fit-content",
                 "width_mobile": "fit-content"
@@ -874,6 +898,14 @@
               "settings": {},
               "blocks": {}
             },
+            "card_savings": {
+              "type": "savings",
+              "settings": {
+                "style": "filled",
+                "show_percent": false
+              },
+              "blocks": {}
+            },
             "card_cta": {
               "type": "card-add-to-cart",
               "settings": {
@@ -912,13 +944,14 @@
             "product_title_YXxMTj",
             "product_review",
             "price_JQzVV4",
+            "card_savings",
             "card_cta"
           ]
         }
       },
       "name": "t:names.product_list",
       "settings": {
-        "collection": "all",
+        "collection": "trending-gadgets",
         "layout_type": "carousel",
         "carousel_on_mobile": true,
         "max_products": 12,
@@ -1591,29 +1624,19 @@
             "pl_pill": {
               "type": "text",
               "settings": {
-                "text": "<p>Keyboards for every desk</p>",
-                "type_preset": "custom",
+                "text": "<h2>Best <strong>Sellers</strong></h2>",
+                "type_preset": "h2",
                 "width": "fit-content",
                 "max_width": "normal",
                 "alignment": "center",
-                "wrap": "pretty",
-                "font": "var(--font-heading--family)",
-                "font_size": "1.5rem",
-                "background": true,
-                "background_color": "#A3FF12",
-                "text_color": "#111315",
-                "corner_radius": 40,
-                "padding-block-start": 8,
-                "padding-block-end": 8,
-                "padding-inline-start": 24,
-                "padding-inline-end": 24
+                "wrap": "pretty"
               },
               "blocks": {}
             },
             "pl_sub": {
               "type": "text",
               "settings": {
-                "text": "<p>Compact, wireless, touchpad and RGB keyboards. 100% original.</p>",
+                "text": "<p>Everyday mice, keyboards and presenters. 100% original.</p>",
                 "type_preset": "paragraph",
                 "width": "100%",
                 "max_width": "narrow",
@@ -1627,7 +1650,7 @@
               "type": "_product-list-button",
               "name": "t:names.product_list_button",
               "settings": {
-                "label": "View all keyboards",
+                "label": "View all accessories",
                 "style_class": "button-secondary",
                 "width": "fit-content",
                 "width_mobile": "fit-content"
@@ -1727,6 +1750,14 @@
               "settings": {},
               "blocks": {}
             },
+            "card_savings": {
+              "type": "savings",
+              "settings": {
+                "style": "filled",
+                "show_percent": false
+              },
+              "blocks": {}
+            },
             "card_cta": {
               "type": "card-add-to-cart",
               "settings": {
@@ -1765,13 +1796,14 @@
             "product_title_YXxMTj",
             "product_review",
             "price_JQzVV4",
+            "card_savings",
             "card_cta"
           ]
         }
       },
       "name": "t:names.product_list",
       "settings": {
-        "collection": "keyboards",
+        "collection": "computer-accessories",
         "layout_type": "carousel",
         "carousel_on_mobile": true,
         "max_products": 12,
@@ -1796,9 +1828,9 @@
       "settings": {
         "collection_list": [
           "gaming-gear",
-          "headphones-headsets",
-          "presenters",
-          "trending-gadgets"
+          "cute-gadgets-gifts",
+          "smart-gadgets",
+          "headphones-headsets"
         ],
         "layout": "spotlight",
         "section_width": "page-width",

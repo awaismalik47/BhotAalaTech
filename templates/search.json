@@ -195,6 +195,14 @@
                 "show_buy_now": true
               },
               "blocks": {}
+            },
+            "card_savings": {
+              "type": "savings",
+              "settings": {
+                "style": "filled",
+                "show_percent": false
+              },
+              "blocks": {}
             }
           },
           "block_order": [
@@ -205,6 +213,7 @@
             "card_spec",
             "card_review",
             "price_fYkUgG",
+            "card_savings",
             "card_cta"
           ]
         }
