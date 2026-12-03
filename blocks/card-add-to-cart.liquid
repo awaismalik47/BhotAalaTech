@@ -31,51 +31,44 @@
 
 {%- if product != blank -%}
   <div class="card-cta" {{ block.shopify_attributes }}>
-    {%- if direct -%}
-      <product-form-component
-        data-section-id="{{ section.id }}"
-        data-product-id="{{ product.id }}"
-        on:submit="/handleSubmit"
-        class="card-cta__form"
-      >
-        <div
-          class="visually-hidden"
-          aria-live="assertive"
-          role="status"
-          aria-atomic="true"
-          ref="liveRegion"
-        ></div>
-        {%- form 'product', product, id: form_id, novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
-          <input
-            type="hidden"
-            name="id"
-            ref="variantId"
-            value="{{ variant.id }}"
-            {% if variant.available == false %}
-              disabled
-            {% endif %}
-          >
-          <input type="hidden" name="quantity" value="{{ quantity }}">
-          {%- liquid
-            if variant.available
-              assign button_text = 'products.product.add_to_cart' | t
-            else
-              assign button_text = 'products.product.sold_out' | t
-            endif
-            render 'add-to-cart-button', add_to_cart_text: button_text, class: 'card-cta__button add-to-cart-button', can_add_to_cart: variant.available, show_icon: true, product: product
-          -%}
-        {%- endform -%}
-      </product-form-component>
-
-      {%- if block.settings.show_buy_now and variant.available -%}
-        <a
-          class="card-cta__buy-now"
-          href="{{ routes.cart_url }}/{{ variant.id }}:{{ quantity }}"
-          aria-label="{{ 'bhotaala.card_cta.buy_now_aria' | t: title: product.title | escape }}"
+    {%- if direct and variant.available -%}
+      <div class="card-cta__row">
+        <product-form-component
+          data-section-id="{{ section.id }}"
+          data-product-id="{{ product.id }}"
+          on:submit="/handleSubmit"
+          class="card-cta__form"
         >
-          {{- 'bhotaala.card_cta.buy_now' | t -}}
-        </a>
-      {%- endif -%}
+          <div
+            class="visually-hidden"
+            aria-live="assertive"
+            role="status"
+            aria-atomic="true"
+            ref="liveRegion"
+          ></div>
+          {%- form 'product', product, id: form_id, novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+            <input type="hidden" name="id" ref="variantId" value="{{ variant.id }}">
+            <input type="hidden" name="quantity" value="{{ quantity }}">
+            {%- liquid
+              # Compact icon button: the label stays in the DOM for screen readers and is hidden visually
+              assign button_text = 'products.product.add_to_cart' | t
+              render 'add-to-cart-button', add_to_cart_text: button_text, class: 'card-cta__button add-to-cart-button', can_add_to_cart: true, show_icon: true, product: product
+            -%}
+          {%- endform -%}
+        </product-form-component>
+
+        {%- if block.settings.show_buy_now -%}
+          <a
+            class="card-cta__buy-now"
+            href="{{ routes.cart_url }}/{{ variant.id }}:{{ quantity }}"
+            aria-label="{{ 'bhotaala.card_cta.buy_now_aria' | t: title: product.title | escape }}"
+          >
+            {{- 'bhotaala.card_cta.buy_now' | t -}}
+          </a>
+        {%- endif -%}
+      </div>
+    {%- elsif direct -%}
+      <p class="card-cta__sold-out">{{ 'products.product.sold_out' | t }}</p>
     {%- else -%}
       <a
         class="card-cta__choose"
@@ -93,33 +86,41 @@
   .card-cta {
     position: relative;
     z-index: var(--layer-raised);
-    display: grid;
-    gap: 8px;
     margin-block-start: auto;
   }
 
-  .card-cta .card-cta__button,
-  .card-cta__buy-now,
-  .card-cta__choose {
-    display: inline-flex;
+  .card-cta__row {
+    display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 8px;
-    width: 100%;
-    min-height: 44px;
-    padding-inline: 12px;
-    border-radius: var(--style-border-radius-buttons-primary, 40px);
-    font-family: var(--font-accent--family);
-    font-weight: var(--font-accent--weight);
-    font-size: 0.875rem;
-    text-decoration: none;
-    white-space: nowrap;
+    gap: 6px;
   }
 
+  .card-cta__form {
+    flex-shrink: 0;
+  }
+
+  /* Round cart button; the text label is kept for assistive tech */
   .card-cta .card-cta__button {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    min-height: 0;
+    padding: 0;
     border: 0;
+    border-radius: 50%;
     background-color: var(--brand-accent);
     color: var(--brand-on-accent);
+    font-size: 0;
+    line-height: 0;
+  }
+
+  /* Extend the tap area to 44px without enlarging the button */
+  .card-cta .card-cta__button::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
   }
 
   .card-cta .card-cta__button .add-to-cart-icon {
@@ -129,12 +130,26 @@
 
   .card-cta__buy-now,
   .card-cta__choose {
+    display: inline-flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 40px;
+    padding-inline: 10px;
     border: 1px solid var(--color-foreground);
+    border-radius: 999px;
     background-color: var(--color-foreground);
     color: var(--color-background);
+    font-family: var(--font-accent--family);
+    font-weight: var(--font-accent--weight);
+    font-size: 0.8125rem;
+    text-decoration: none;
+    white-space: nowrap;
   }
 
   .card-cta__choose {
+    width: 100%;
     background-color: transparent;
     color: var(--color-foreground);
   }
@@ -146,6 +161,12 @@
   .card-cta__choose:hover {
     background-color: var(--color-foreground);
     color: var(--color-background);
+  }
+
+  .card-cta__sold-out {
+    margin: 0;
+    color: var(--brand-muted);
+    font-size: 0.8125rem;
   }
 
   .card-cta :is(.card-cta__button, .card-cta__buy-now, .card-cta__choose):focus-visible {
