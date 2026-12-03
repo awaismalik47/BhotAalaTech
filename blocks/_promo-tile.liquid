@@ -12,6 +12,10 @@
   assign s = block.settings
   assign product = s.product
   assign heading_id = 'PromoTile-' | append: block.id
+  assign poster = false
+  if section.settings.tile_style == 'poster'
+    assign poster = true
+  endif
 
   assign eyebrow = s.eyebrow
   assign heading = s.heading
@@ -42,7 +46,7 @@
 
     # Colour switcher: the first option named Color/Colour, or any option with swatches
     assign colour_option = blank
-    if s.show_colours and product.has_only_default_variant == false
+    if s.show_colours and poster == false and product.has_only_default_variant == false
       for option in product.options_with_values
         assign option_name = option.name | downcase
         if option_name == 'color' or option_name == 'colour' or option.values.first.swatch != blank
@@ -62,8 +66,9 @@
 -%}
 
 <article
-  class="promo-tile"
+  class="promo-tile{% if poster %} promo-tile--poster{% endif %}"
   style="
+    --promo-poster-ratio: {{ section.settings.poster_ratio | default: '5 / 8' }};
     --promo-tile-bg: {{ s.background_color }};
     --promo-tile-fg: {{ s.text_color }};
     --promo-tile-btn-bg: {{ s.button_background }};
@@ -75,6 +80,7 @@
   {{ block.shopify_attributes }}
 >
   {%- comment -%} Both badges render when a colour switcher can change the sale state; one is hidden {%- endcomment -%}
+  {%- if poster == false -%}
   {%- if on_sale or colour_option != blank -%}
     <span class="promo-tile__badge promo-tile__badge--sale" {% unless on_sale %}hidden{% endunless %}>
       {{- 'bhotaala.promises.percent_off' | t: percent: sale_percent -}}
@@ -96,9 +102,14 @@
       <h3 class="promo-tile__heading" id="{{ heading_id }}">{{ heading | escape }}</h3>
     {%- endif -%}
   </div>
+  {%- elsif heading != blank -%}
+    {%- comment -%} Poster: the artwork carries the message; the name stays for screen readers and search {%- endcomment -%}
+    <h3 class="visually-hidden" id="{{ heading_id }}">{{ heading | escape }}</h3>
+  {%- endif -%}
 
-  <div class="promo-tile__media">
+  <div class="promo-tile__media{% if s.image == blank %} promo-tile__media--photo{% endif %}">
     {%- if image != blank -%}
+      {%- assign image_alt = image.alt | default: heading -%}
       {{
         image
         | image_url: width: 900
@@ -106,7 +117,7 @@
           widths: '300, 450, 600, 900',
           sizes: '(min-width: 990px) 24vw, (min-width: 750px) 38vw, 72vw',
           loading: 'eager',
-          alt: image.alt,
+          alt: image_alt,
           class: 'promo-tile__image'
       }}
     {%- else -%}
@@ -449,6 +460,80 @@
       translate: 3px 0;
     }
   }
+  /* Poster style: the uploaded artwork is the whole tile; price and button sit under it */
+  .promo-tile--poster {
+    gap: 12px;
+    aspect-ratio: auto;
+    padding: 0;
+    overflow: visible;
+    background-color: transparent;
+    color: var(--color-foreground);
+  }
+
+  .promo-tile--poster .promo-tile__media {
+    flex: none;
+    aspect-ratio: var(--promo-poster-ratio);
+    margin: 0;
+    overflow: hidden;
+    border-radius: var(--promo-tile-radius);
+    background-color: var(--brand-surface-1);
+  }
+
+  .promo-tile--poster .promo-tile__image {
+    border-radius: 0;
+    object-fit: cover;
+    filter: none;
+  }
+
+  /* No artwork uploaded yet: show the whole product photo instead of cropping it */
+  .promo-tile--poster .promo-tile__media--photo .promo-tile__image {
+    padding: 12%;
+    object-fit: contain;
+  }
+
+  .promo-tile--poster .promo-tile__footer {
+    flex-wrap: nowrap;
+    padding-inline: 4px;
+  }
+
+  .promo-tile--poster .promo-tile__price {
+    font-size: 1.125rem;
+    min-width: 0;
+  }
+
+  .promo-tile--poster .promo-tile__compare {
+    color: rgb(var(--color-foreground-rgb) / var(--opacity-60));
+    opacity: 1;
+  }
+
+  .promo-tile--poster .promo-tile__button {
+    flex: none;
+    background-color: var(--color-foreground);
+    color: var(--color-background);
+    transition: background-color 180ms ease-out, color 180ms ease-out;
+  }
+
+  .promo-tile--poster .promo-tile__button:focus-visible {
+    outline-color: var(--brand-accent-ink);
+  }
+
+  @media (any-pointer: fine) {
+    .promo-tile--poster:hover .promo-tile__image {
+      transform: scale(1.03);
+    }
+
+    .promo-tile--poster:hover .promo-tile__button {
+      background-color: var(--brand-accent);
+      color: var(--brand-on-accent);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .promo-tile__image,
+    .promo-tile__button svg {
+      transition: none;
+    }
+  }
 {% endstylesheet %}
 
 {% schema %}
@@ -465,6 +550,7 @@
     {
       "type": "checkbox",
       "id": "show_colours",
+      "visible_if": "{{ section.settings.tile_style != 'poster' }}",
       "label": "t:bhotaala.blocks.promo_tile.show_colours",
       "info": "t:bhotaala.blocks.promo_tile.show_colours_info",
       "default": true
@@ -478,16 +564,19 @@
     {
       "type": "text",
       "id": "eyebrow",
+      "visible_if": "{{ section.settings.tile_style != 'poster' }}",
       "label": "t:bhotaala.blocks.promo_tile.eyebrow"
     },
     {
       "type": "text",
       "id": "heading",
+      "visible_if": "{{ section.settings.tile_style != 'poster' }}",
       "label": "t:bhotaala.blocks.promo_tile.heading"
     },
     {
       "type": "text",
       "id": "badge",
+      "visible_if": "{{ section.settings.tile_style != 'poster' }}",
       "label": "t:bhotaala.blocks.promo_tile.badge",
       "info": "t:bhotaala.blocks.promo_tile.badge_info"
     },
@@ -503,29 +592,34 @@
     },
     {
       "type": "header",
-      "content": "t:bhotaala.blocks.promo_tile.colors"
+      "content": "t:bhotaala.blocks.promo_tile.colors",
+      "visible_if": "{{ section.settings.tile_style != 'poster' }}"
     },
     {
       "type": "color",
       "id": "background_color",
+      "visible_if": "{{ section.settings.tile_style != 'poster' }}",
       "label": "t:bhotaala.blocks.promo_tile.background_color",
       "default": "#111315"
     },
     {
       "type": "color",
       "id": "text_color",
+      "visible_if": "{{ section.settings.tile_style != 'poster' }}",
       "label": "t:bhotaala.blocks.promo_tile.text_color",
       "default": "#FFFFFF"
     },
     {
       "type": "color",
       "id": "button_background",
+      "visible_if": "{{ section.settings.tile_style != 'poster' }}",
       "label": "t:bhotaala.blocks.promo_tile.button_background",
       "default": "#A3FF12"
     },
     {
       "type": "color",
       "id": "button_text",
+      "visible_if": "{{ section.settings.tile_style != 'poster' }}",
       "label": "t:bhotaala.blocks.promo_tile.button_text",
       "default": "#111315"
     }

@@ -459,6 +459,30 @@
   ],
   "settings": [
     {
+      "type": "select",
+      "id": "tile_style",
+      "label": "t:bhotaala.sections.promo_hero.tile_style",
+      "info": "t:bhotaala.sections.promo_hero.tile_style_info",
+      "options": [
+        { "value": "poster", "label": "t:bhotaala.sections.promo_hero.tile_style_poster" },
+        { "value": "card", "label": "t:bhotaala.sections.promo_hero.tile_style_card" }
+      ],
+      "default": "poster"
+    },
+    {
+      "type": "select",
+      "id": "poster_ratio",
+      "label": "t:bhotaala.sections.promo_hero.poster_ratio",
+      "options": [
+        { "value": "5 / 8", "label": "t:bhotaala.sections.promo_hero.poster_ratio_tall" },
+        { "value": "2 / 3", "label": "t:bhotaala.sections.promo_hero.poster_ratio_portrait" },
+        { "value": "4 / 5", "label": "t:bhotaala.sections.promo_hero.poster_ratio_short" },
+        { "value": "1 / 1", "label": "t:bhotaala.sections.promo_hero.poster_ratio_square" }
+      ],
+      "default": "5 / 8",
+      "visible_if": "{{ section.settings.tile_style == 'poster' }}"
+    },
+    {
       "type": "header",
       "content": "t:bhotaala.sections.promo_hero.favourites"
     },

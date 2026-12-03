@@ -134,7 +134,9 @@
         "section_width": "page-width",
         "background_color": "#ffffff",
         "padding-block-start": 24,
-        "padding-block-end": 32
+        "padding-block-end": 32,
+        "tile_style": "poster",
+        "poster_ratio": "5 / 8"
       }
     },
     "hero_jVaWmY": {

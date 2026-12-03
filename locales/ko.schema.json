@@ -243,7 +243,16 @@
         "favourites_collection": "Collection",
         "favourites_collection_info": "Shows the first products in this collection. Hidden when no collection is chosen.",
         "favourites_link_label": "Link label",
-        "favourites_count": "Products to show"
+        "favourites_count": "Products to show",
+        "tile_style": "Tile style",
+        "tile_style_info": "Poster shows only each tile's image, with the price and button underneath. Upload your artwork in each tile's Image setting.",
+        "tile_style_poster": "Poster (image only)",
+        "tile_style_card": "Card (coloured, with product name)",
+        "poster_ratio": "Poster shape",
+        "poster_ratio_tall": "Tall (5:8)",
+        "poster_ratio_portrait": "Portrait (2:3)",
+        "poster_ratio_short": "Short portrait (4:5)",
+        "poster_ratio_square": "Square (1:1)"
       },
       "trust_bar": {
         "name": "Trust bar",
