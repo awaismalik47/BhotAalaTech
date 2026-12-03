@@ -135,8 +135,21 @@
 
   /* Product media sits on a raised surface so cut-out images read well on the dark page */
   .product-card .card-gallery,
-  .product-media-container {
+  .product-media-container,
+  .collection-card__image {
     background-color: var(--brand-surface-1);
+  }
+
+  /* Soft spotlight so dark, transparent product shots don't sink into the surface */
+  .product-card .card-gallery,
+  .product-media-container,
+  .collection-card__image,
+  .hero .image-block {
+    background-image: radial-gradient(
+      ellipse 70% 60% at 50% 45%,
+      rgb(var(--color-foreground-rgb) / var(--opacity-10)),
+      transparent 70%
+    );
   }
 
   @media (prefers-reduced-motion: reduce) {

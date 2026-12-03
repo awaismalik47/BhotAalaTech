@@ -103,7 +103,7 @@
             "drawer_accordion": true,
             "drawer_accordion_expand_first": true,
             "drawer_dividers": true,
-            "highlight_link": "Deals",
+            "highlight_link": "Trending 🔥",
             "background_color": "#0A0A0A",
             "text_color": "{{ settings.color_palette.foreground }}",
             "drawer_divider_color": "{{ settings.color_palette.color2 }}"

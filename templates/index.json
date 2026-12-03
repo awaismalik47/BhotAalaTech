@@ -12,92 +12,125 @@
     "hero_jVaWmY": {
       "type": "hero",
       "blocks": {
-        "hero_eyebrow": {
-          "type": "text",
-          "settings": {
-            "text": "<p>100% Original · Cash on Delivery</p>",
-            "type_preset": "custom",
-            "width": "fit-content",
-            "max_width": "normal",
-            "alignment": "left",
-            "wrap": "pretty",
-            "font": "var(--font-subheading--family)",
-            "font_size": "0.75rem",
-            "letter_spacing": "loose",
-            "case": "uppercase"
-          },
-          "blocks": {}
-        },
-        "text_YLPk4p": {
-          "type": "text",
-          "settings": {
-            "text": "<h1>Upgrade your <strong>setup</strong>.</h1>",
-            "type_preset": "h1",
-            "width": "fit-content",
-            "max_width": "normal",
-            "alignment": "left",
-            "wrap": "pretty"
-          },
-          "blocks": {},
-          "name": "t:names.heading"
-        },
-        "hero_subline": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Original Logitech gear. Cash on Delivery across Pakistan.</p>",
-            "type_preset": "paragraph",
-            "width": "fit-content",
-            "max_width": "narrow",
-            "alignment": "left",
-            "wrap": "pretty"
-          },
-          "blocks": {}
-        },
-        "hero_buttons": {
+        "hero_copy": {
           "type": "group",
           "settings": {
-            "content_direction": "row",
-            "gap": 12,
-            "width": "fit-content",
+            "content_direction": "column",
+            "gap": 20,
+            "width": "custom",
             "width_mobile": "fill",
             "height": "fit",
-            "vertical_on_mobile": false
+            "custom_width": 50
           },
           "blocks": {
-            "button_H9gpTf": {
-              "type": "button",
+            "hero_eyebrow": {
+              "type": "text",
               "settings": {
-                "label": "Shop Now",
-                "link": "shopify://collections/all",
-                "style_class": "button",
+                "text": "<p>100% Original · Cash on Delivery</p>",
+                "type_preset": "custom",
                 "width": "fit-content",
-                "width_mobile": "fit-content"
+                "max_width": "normal",
+                "alignment": "left",
+                "wrap": "pretty",
+                "font": "var(--font-subheading--family)",
+                "font_size": "0.75rem",
+                "letter_spacing": "loose",
+                "case": "uppercase",
+                "text_color": "#A3FF12"
               },
               "blocks": {}
             },
-            "hero_button_secondary": {
-              "type": "button",
+            "text_YLPk4p": {
+              "type": "text",
               "settings": {
-                "label": "Best Sellers",
-                "link": "shopify://collections/all",
-                "style_class": "button-secondary",
+                "text": "<h1>Upgrade your <strong>setup</strong>.</h1>",
+                "type_preset": "h1",
                 "width": "fit-content",
-                "width_mobile": "fit-content"
+                "max_width": "normal",
+                "alignment": "left",
+                "wrap": "pretty"
+              },
+              "blocks": {},
+              "name": "t:names.heading"
+            },
+            "hero_subline": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Original Logitech mice, keyboards, headsets and presenters. Order online or on WhatsApp and pay cash when it arrives.</p>",
+                "type_preset": "paragraph",
+                "width": "fit-content",
+                "max_width": "narrow",
+                "alignment": "left",
+                "wrap": "pretty",
+                "text_color": "#A1A1A1"
               },
               "blocks": {}
+            },
+            "hero_buttons": {
+              "type": "group",
+              "settings": {
+                "content_direction": "row",
+                "gap": 12,
+                "width": "fit-content",
+                "width_mobile": "fill",
+                "height": "fit",
+                "vertical_on_mobile": false
+              },
+              "blocks": {
+                "button_H9gpTf": {
+                  "type": "button",
+                  "settings": {
+                    "label": "Shop Now",
+                    "link": "shopify://collections/all",
+                    "style_class": "button",
+                    "width": "fit-content",
+                    "width_mobile": "fit-content"
+                  },
+                  "blocks": {}
+                },
+                "hero_button_secondary": {
+                  "type": "button",
+                  "settings": {
+                    "label": "Gaming Gear",
+                    "link": "shopify://collections/gaming-gear",
+                    "style_class": "button-secondary",
+                    "width": "fit-content",
+                    "width_mobile": "fit-content"
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "button_H9gpTf",
+                "hero_button_secondary"
+              ]
             }
           },
           "block_order": [
-            "button_H9gpTf",
-            "hero_button_secondary"
+            "hero_eyebrow",
+            "text_YLPk4p",
+            "hero_subline",
+            "hero_buttons"
           ]
+        },
+        "hero_image": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/g213-gallery-1-nb.png",
+            "image_ratio": "adapt",
+            "width": "custom",
+            "custom_width": 48,
+            "width_mobile": "fill",
+            "height": "fit",
+            "border": "none",
+            "border_radius": 0
+          },
+          "blocks": {}
         }
       },
       "block_order": [
-        "hero_eyebrow",
-        "text_YLPk4p",
-        "hero_subline",
-        "hero_buttons"
+        "hero_copy",
+        "hero_image"
       ],
       "settings": {
         "media_type_1": "image",
@@ -107,26 +140,27 @@
         "media_type_1_mobile": "image",
         "media_type_2_mobile": "image",
         "open_in_new_tab": false,
-        "content_direction": "column",
+        "content_direction": "row",
         "vertical_on_mobile": true,
         "horizontal_alignment": "space-between",
-        "vertical_alignment": "flex-end",
+        "vertical_alignment": "center",
         "align_baseline": true,
         "horizontal_alignment_flex_direction_column": "flex-start",
         "vertical_alignment_flex_direction_column": "flex-end",
-        "gap": 16,
+        "gap": 24,
         "section_width": "page-width",
-        "section_height": "medium",
+        "section_height": "auto",
         "section_height_custom": 50,
         "background_color": "#0A0A0A",
-        "toggle_overlay": true,
+        "toggle_overlay": false,
         "overlay_color": "rgba(10,10,10,0.85)",
         "overlay_style": "gradient",
         "gradient_direction": "to top",
         "blurred_reflection": false,
         "reflection_opacity": 75,
         "padding-block-start": 48,
-        "padding-block-end": 48
+        "padding-block-end": 40,
+        "image_1": ""
       },
       "name": "t:names.hero"
     },
@@ -136,13 +170,15 @@
         "trust_cod": {
           "type": "group",
           "settings": {
-            "content_direction": "column",
+            "content_direction": "row",
             "gap": 12,
             "width": "custom",
-            "width_mobile": "custom",
+            "width_mobile": "fill",
             "height": "fit",
+            "vertical_on_mobile": false,
+            "horizontal_alignment": "flex-start",
+            "vertical_alignment": "flex-start",
             "custom_width": 25,
-            "custom_width_mobile": 47,
             "background_color": "{{ settings.color_palette.color1 }}",
             "border": "solid",
             "border_width": 1,
@@ -229,13 +265,15 @@
         "trust_warranty": {
           "type": "group",
           "settings": {
-            "content_direction": "column",
+            "content_direction": "row",
             "gap": 12,
             "width": "custom",
-            "width_mobile": "custom",
+            "width_mobile": "fill",
             "height": "fit",
+            "vertical_on_mobile": false,
+            "horizontal_alignment": "flex-start",
+            "vertical_alignment": "flex-start",
             "custom_width": 25,
-            "custom_width_mobile": 47,
             "background_color": "{{ settings.color_palette.color1 }}",
             "border": "solid",
             "border_width": 1,
@@ -281,7 +319,7 @@
                 "trust_warranty_desc": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>Local warranty on every product</p>",
+                    "text": "<p>1-year warranty on Logitech products</p>",
                     "type_preset": "custom",
                     "width": "100%",
                     "max_width": "normal",
@@ -307,13 +345,15 @@
         "trust_delivery": {
           "type": "group",
           "settings": {
-            "content_direction": "column",
+            "content_direction": "row",
             "gap": 12,
             "width": "custom",
-            "width_mobile": "custom",
+            "width_mobile": "fill",
             "height": "fit",
+            "vertical_on_mobile": false,
+            "horizontal_alignment": "flex-start",
+            "vertical_alignment": "flex-start",
             "custom_width": 25,
-            "custom_width_mobile": 47,
             "background_color": "{{ settings.color_palette.color1 }}",
             "border": "solid",
             "border_width": 1,
@@ -385,13 +425,15 @@
         "trust_replacement": {
           "type": "group",
           "settings": {
-            "content_direction": "column",
+            "content_direction": "row",
             "gap": 12,
             "width": "custom",
-            "width_mobile": "custom",
+            "width_mobile": "fill",
             "height": "fit",
+            "vertical_on_mobile": false,
+            "horizontal_alignment": "flex-start",
+            "vertical_alignment": "flex-start",
             "custom_width": 25,
-            "custom_width_mobile": 47,
             "background_color": "{{ settings.color_palette.color1 }}",
             "border": "solid",
             "border_width": 1,
@@ -469,7 +511,7 @@
       ],
       "settings": {
         "content_direction": "row",
-        "vertical_on_mobile": false,
+        "vertical_on_mobile": true,
         "horizontal_alignment": "space-between",
         "vertical_alignment": "flex-start",
         "gap": 12,
@@ -576,7 +618,14 @@
         "cat_header"
       ],
       "settings": {
-        "collection_list": [],
+        "collection_list": [
+          "mice",
+          "keyboards",
+          "headphones-headsets",
+          "gaming-gear",
+          "presenters",
+          "logitech"
+        ],
         "layout_type": "grid",
         "carousel_on_mobile": true,
         "columns": 6,
@@ -628,41 +677,57 @@
             "padding-inline-end": 0
           },
           "blocks": {
-            "pl_eyebrow": {
-              "type": "text",
+            "pl_title_group": {
+              "type": "group",
               "settings": {
-                "text": "<p>Most loved</p>",
-                "type_preset": "custom",
-                "width": "100%",
-                "max_width": "normal",
-                "alignment": "left",
-                "wrap": "pretty",
-                "font": "var(--font-subheading--family)",
-                "font_size": "0.75rem",
-                "letter_spacing": "loose",
-                "case": "uppercase"
-              },
-              "blocks": {}
-            },
-            "product_list_text_YFtzcL": {
-              "type": "text",
-              "settings": {
-                "text": "<h2>Best Sellers</h2>",
-                "type_preset": "h2",
+                "content_direction": "column",
+                "gap": 8,
                 "width": "fit-content",
-                "max_width": "normal",
-                "alignment": "left",
-                "wrap": "pretty"
+                "width_mobile": "fit-content",
+                "height": "fit"
               },
-              "blocks": {},
-              "name": "t:names.collection_title"
+              "blocks": {
+                "pl_eyebrow": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Mice</p>",
+                    "type_preset": "custom",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "wrap": "pretty",
+                    "font": "var(--font-subheading--family)",
+                    "font_size": "0.75rem",
+                    "letter_spacing": "loose",
+                    "case": "uppercase"
+                  },
+                  "blocks": {}
+                },
+                "product_list_text_YFtzcL": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<h2>Point. Click. <strong>Done.</strong></h2>",
+                    "type_preset": "h2",
+                    "width": "fit-content",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "wrap": "pretty"
+                  },
+                  "blocks": {},
+                  "name": "t:names.collection_title"
+                }
+              },
+              "block_order": [
+                "pl_eyebrow",
+                "product_list_text_YFtzcL"
+              ]
             },
             "product_list_button_MWeP9V": {
               "type": "_product-list-button",
               "name": "t:names.product_list_button",
               "settings": {
-                "label": "View all",
-                "style_class": "button-unstyled",
+                "label": "View all mice",
+                "style_class": "button-secondary",
                 "width": "fit-content",
                 "width_mobile": "fit-content"
               },
@@ -670,8 +735,7 @@
             }
           },
           "block_order": [
-            "pl_eyebrow",
-            "product_list_text_YFtzcL",
+            "pl_title_group",
             "product_list_button_MWeP9V"
           ]
         },
@@ -779,9 +843,9 @@
       },
       "name": "t:names.product_list",
       "settings": {
-        "collection": "all",
+        "collection": "mice",
         "layout_type": "grid",
-        "carousel_on_mobile": false,
+        "carousel_on_mobile": true,
         "max_products": 8,
         "columns": 4,
         "mobile_columns": "2",
@@ -801,7 +865,7 @@
     "deal_of_week": {
       "type": "featured-product-information",
       "settings": {
-        "product": "",
+        "product": "logitech-g213-prodigy-rgb-gaming-keyboard",
         "content_width": "content-center-aligned",
         "desktop_media_position": "left",
         "equal_columns": true,
@@ -840,7 +904,7 @@
             "deal_eyebrow": {
               "type": "text",
               "settings": {
-                "text": "<p>Deal of the week</p>",
+                "text": "<p>Featured</p>",
                 "type_preset": "custom",
                 "width": "100%",
                 "max_width": "normal",
@@ -943,7 +1007,7 @@
         }
       },
       "block_order": [],
-      "name": "Deal of the week"
+      "name": "Featured product"
     },
     "new_arrivals": {
       "type": "product-list",
@@ -980,41 +1044,57 @@
             "padding-inline-end": 0
           },
           "blocks": {
-            "pl_eyebrow": {
-              "type": "text",
+            "pl_title_group": {
+              "type": "group",
               "settings": {
-                "text": "<p>Just landed</p>",
-                "type_preset": "custom",
-                "width": "100%",
-                "max_width": "normal",
-                "alignment": "left",
-                "wrap": "pretty",
-                "font": "var(--font-subheading--family)",
-                "font_size": "0.75rem",
-                "letter_spacing": "loose",
-                "case": "uppercase"
-              },
-              "blocks": {}
-            },
-            "product_list_text_YFtzcL": {
-              "type": "text",
-              "settings": {
-                "text": "<h2>New Arrivals</h2>",
-                "type_preset": "h2",
+                "content_direction": "column",
+                "gap": 8,
                 "width": "fit-content",
-                "max_width": "normal",
-                "alignment": "left",
-                "wrap": "pretty"
+                "width_mobile": "fit-content",
+                "height": "fit"
               },
-              "blocks": {},
-              "name": "t:names.collection_title"
+              "blocks": {
+                "pl_eyebrow": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Keyboards</p>",
+                    "type_preset": "custom",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "wrap": "pretty",
+                    "font": "var(--font-subheading--family)",
+                    "font_size": "0.75rem",
+                    "letter_spacing": "loose",
+                    "case": "uppercase"
+                  },
+                  "blocks": {}
+                },
+                "product_list_text_YFtzcL": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<h2>Type in <strong>style</strong>.</h2>",
+                    "type_preset": "h2",
+                    "width": "fit-content",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "wrap": "pretty"
+                  },
+                  "blocks": {},
+                  "name": "t:names.collection_title"
+                }
+              },
+              "block_order": [
+                "pl_eyebrow",
+                "product_list_text_YFtzcL"
+              ]
             },
             "product_list_button_MWeP9V": {
               "type": "_product-list-button",
               "name": "t:names.product_list_button",
               "settings": {
-                "label": "View all",
-                "style_class": "button-unstyled",
+                "label": "View all keyboards",
+                "style_class": "button-secondary",
                 "width": "fit-content",
                 "width_mobile": "fit-content"
               },
@@ -1022,8 +1102,7 @@
             }
           },
           "block_order": [
-            "pl_eyebrow",
-            "product_list_text_YFtzcL",
+            "pl_title_group",
             "product_list_button_MWeP9V"
           ]
         },
@@ -1131,9 +1210,9 @@
       },
       "name": "t:names.product_list",
       "settings": {
-        "collection": "all",
+        "collection": "keyboards",
         "layout_type": "grid",
-        "carousel_on_mobile": false,
+        "carousel_on_mobile": true,
         "max_products": 8,
         "columns": 4,
         "mobile_columns": "2",
@@ -1152,9 +1231,14 @@
     },
     "shop_by_series": {
       "type": "collection-links",
-      "name": "Shop by series",
+      "name": "Shop by use",
       "settings": {
-        "collection_list": [],
+        "collection_list": [
+          "gaming-gear",
+          "headphones-headsets",
+          "presenters",
+          "trending-gadgets"
+        ],
         "layout": "spotlight",
         "section_width": "page-width",
         "alignment": "left",
@@ -1213,6 +1297,7 @@
           "static": true,
           "settings": {
             "media_type": "image",
+            "image": "shopify://shop_images/g203-mouse-black-lifestyle-gallery-2.jpg",
             "image_position": "cover"
           },
           "blocks": {}
@@ -1257,7 +1342,7 @@
             "why_text": {
               "type": "text",
               "settings": {
-                "text": "<p>We only sell genuine Logitech and top-brand gear, backed by local warranty. No copies, no grey-market surprises.</p>",
+                "text": "<p>We sell genuine Logitech gear with a 1-year warranty. No copies, no grey-market surprises.</p>",
                 "type_preset": "paragraph",
                 "width": "100%",
                 "max_width": "narrow",
@@ -1652,7 +1737,7 @@
                 "faq_answer_3": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>Yes. Every product comes with local warranty. The warranty period is listed on each product page.</p>",
+                    "text": "<p>Yes. Logitech products come with a 1-year warranty. The warranty for each product is listed on its product page.</p>",
                     "type_preset": "rte",
                     "width": "100%",
                     "max_width": "normal",
