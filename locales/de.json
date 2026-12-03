@@ -59,6 +59,14 @@
     "breadcrumb": {
       "label": "Breadcrumb",
       "home": "Home"
+    },
+    "promo_hero": {
+      "tiles_label": "Featured categories",
+      "previous": "Previous",
+      "next": "Next",
+      "from_price": "From {{ price }}",
+      "sale_price": "Sale price",
+      "regular_price": "Regular price"
     }
   },
   "blocks": {

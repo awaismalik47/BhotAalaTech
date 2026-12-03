@@ -162,7 +162,112 @@
         "padding-block-end": 40,
         "image_1": ""
       },
-      "name": "t:names.hero"
+      "name": "t:names.hero",
+      "disabled": true
+    },
+    "promo_hero": {
+      "type": "promo-hero",
+      "name": "Promo hero",
+      "blocks": {
+        "tile_gaming": {
+          "type": "_promo-tile",
+          "settings": {
+            "image": "shopify://shop_images/gallery-5.png",
+            "eyebrow": "Gaming gear",
+            "heading": "Level up your game",
+            "badge": "100% Original",
+            "button_label": "Shop now",
+            "link": "shopify://collections/gaming-gear",
+            "background_color": "#111315",
+            "text_color": "#FFFFFF",
+            "button_background": "#A3FF12",
+            "button_text": "#111315"
+          },
+          "blocks": {}
+        },
+        "tile_keyboards": {
+          "type": "_promo-tile",
+          "settings": {
+            "image": "shopify://shop_images/pop-icon-keys-top-angle-rose-off-white-gallery-1-us.png",
+            "eyebrow": "Keyboards",
+            "heading": "Type in colour",
+            "badge": "",
+            "button_label": "Shop now",
+            "link": "shopify://collections/keyboards",
+            "background_color": "#A3FF12",
+            "text_color": "#111315",
+            "button_background": "#111315",
+            "button_text": "#FFFFFF"
+          },
+          "blocks": {}
+        },
+        "tile_headsets": {
+          "type": "_promo-tile",
+          "settings": {
+            "image": "shopify://shop_images/h340-headset-mic-gallery-01.png",
+            "eyebrow": "Headsets",
+            "heading": "Clear calls, all day",
+            "badge": "",
+            "button_label": "Shop now",
+            "link": "shopify://collections/headphones-headsets",
+            "background_color": "#0F3D3E",
+            "text_color": "#FFFFFF",
+            "button_background": "#A3FF12",
+            "button_text": "#111315"
+          },
+          "blocks": {}
+        },
+        "tile_mice": {
+          "type": "_promo-tile",
+          "settings": {
+            "image": "shopify://shop_images/m550-large-graphite-top-angle-gallery-1.png",
+            "eyebrow": "Mice",
+            "heading": "Quiet clicks, all day",
+            "badge": "",
+            "button_label": "Shop now",
+            "link": "shopify://collections/mice",
+            "background_color": "#1B3A12",
+            "text_color": "#FFFFFF",
+            "button_background": "#A3FF12",
+            "button_text": "#111315"
+          },
+          "blocks": {}
+        },
+        "tile_presenters": {
+          "type": "_promo-tile",
+          "settings": {
+            "image": "shopify://shop_images/r800-gallery-2.png",
+            "eyebrow": "Presenters",
+            "heading": "Present like a pro",
+            "badge": "",
+            "button_label": "Shop now",
+            "link": "shopify://collections/presenters",
+            "background_color": "#E9EDF1",
+            "text_color": "#111315",
+            "button_background": "#111315",
+            "button_text": "#FFFFFF"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "tile_gaming",
+        "tile_keyboards",
+        "tile_headsets",
+        "tile_mice",
+        "tile_presenters"
+      ],
+      "settings": {
+        "show_favourites": true,
+        "favourites_heading": "Top picks",
+        "favourites_collection": "logitech",
+        "favourites_link_label": "Shop all",
+        "favourites_count": 3,
+        "section_width": "page-width",
+        "background_color": "#FFFFFF",
+        "padding-block-start": 24,
+        "padding-block-end": 32
+      }
     },
     "trust_strip": {
       "type": "section",
@@ -1950,6 +2055,7 @@
     }
   },
   "order": [
+    "promo_hero",
     "hero_jVaWmY",
     "trust_strip",
     "shop_by_category",

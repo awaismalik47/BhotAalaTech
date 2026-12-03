@@ -1,0 +1,566 @@
+{% comment %}
+  Section contract.
+  Homepage hero: a horizontal carousel of tall promo tiles (theme blocks) beside a
+  "Customer favourites" column that lists the first products of a chosen collection.
+  The favourites column hides when no collection is picked or it has no products.
+  @example
+  <!-- Add "Promo hero" to the homepage, add promo tiles, then pick a favourites collection -->
+{% endcomment %}
+
+{%- liquid
+  if section.settings.background_color != blank
+    render 'contrast-override', background_color: section.settings.background_color, section_id: section.id
+  endif
+
+  assign favourites = section.settings.favourites_collection
+  assign show_favourites = false
+  if section.settings.show_favourites and favourites != blank and favourites.products_count > 0
+    assign show_favourites = true
+  endif
+  assign favourites_heading_id = 'PromoHeroFavourites-' | append: section.id
+-%}
+
+{%- capture tiles -%}
+  {%- content_for 'blocks' -%}
+{%- endcapture -%}
+
+<div
+  class="section-background{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}"
+></div>
+<div
+  class="section section--{{ section.settings.section_width }} spacing-style{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}"
+  style="{% render 'spacing-style', settings: section.settings %}"
+>
+  <div class="promo-hero{% if show_favourites %} promo-hero--with-favourites{% endif %}">
+    <promo-hero-scroller class="promo-hero__tiles">
+      <div
+        class="promo-hero__track"
+        ref="track"
+        role="region"
+        aria-label="{{ 'bhotaala.promo_hero.tiles_label' | t }}"
+        tabindex="0"
+      >
+        {{ tiles }}
+      </div>
+      <button
+        type="button"
+        class="promo-hero__arrow promo-hero__arrow--previous"
+        ref="previous"
+        on:click="/previous"
+        aria-label="{{ 'bhotaala.promo_hero.previous' | t }}"
+        disabled
+      >
+        <svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true">
+          {%- render 'icon', icon: 'arrow' -%}
+        </svg>
+      </button>
+      <button
+        type="button"
+        class="promo-hero__arrow promo-hero__arrow--next"
+        ref="next"
+        on:click="/next"
+        aria-label="{{ 'bhotaala.promo_hero.next' | t }}"
+      >
+        <svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true">
+          {%- render 'icon', icon: 'arrow' -%}
+        </svg>
+      </button>
+    </promo-hero-scroller>
+
+    {%- if show_favourites -%}
+      <aside class="promo-hero__favourites" aria-labelledby="{{ favourites_heading_id }}">
+        <div class="promo-hero__favourites-header">
+          <h2 class="promo-hero__favourites-heading" id="{{ favourites_heading_id }}">
+            {{- section.settings.favourites_heading | escape -}}
+          </h2>
+          {%- if section.settings.favourites_link_label != blank -%}
+            <a class="promo-hero__favourites-link" href="{{ favourites.url }}">
+              {{- section.settings.favourites_link_label | escape -}}
+              <svg viewBox="0 0 20 20" width="14" height="14" fill="currentColor" aria-hidden="true">
+                {%- render 'icon', icon: 'arrow' -%}
+              </svg>
+            </a>
+          {%- endif -%}
+        </div>
+
+        <ul class="promo-hero__favourites-list" role="list">
+          {%- for product in favourites.products limit: section.settings.favourites_count -%}
+            <li class="promo-fav">
+              <div class="promo-fav__media">
+                {%- if product.featured_image != blank -%}
+                  {{
+                    product.featured_image
+                    | image_url: width: 360
+                    | image_tag:
+                      widths: '120, 240, 360',
+                      sizes: '120px',
+                      loading: 'eager',
+                      alt: product.featured_image.alt,
+                      class: 'promo-fav__image'
+                  }}
+                {%- else -%}
+                  {{ 'product-1' | placeholder_svg_tag: 'promo-fav__image' }}
+                {%- endif -%}
+              </div>
+              <div class="promo-fav__info">
+                <a class="promo-fav__title" href="{{ product.url }}">{{ product.title | escape }}</a>
+                {%- if product.type != blank -%}
+                  <p class="promo-fav__type">{{ product.type | escape }}</p>
+                {%- endif -%}
+                <div class="promo-fav__footer">
+                  <p class="promo-fav__price">
+                    {%- if product.compare_at_price > product.price -%}
+                      <span class="visually-hidden">{{ 'bhotaala.promo_hero.sale_price' | t }}</span>
+                    {%- endif -%}
+                    {%- if product.price_varies -%}
+                      {%- assign from_price = product.price_min | money -%}
+                      {{ 'bhotaala.promo_hero.from_price' | t: price: from_price }}
+                    {%- else -%}
+                      {{ product.price | money }}
+                    {%- endif -%}
+                    {%- if product.compare_at_price > product.price -%}
+                      <span class="visually-hidden">{{ 'bhotaala.promo_hero.regular_price' | t }}</span>
+                      <s class="promo-fav__compare">{{ product.compare_at_price | money }}</s>
+                    {%- endif -%}
+                  </p>
+                  <span class="promo-fav__arrow" aria-hidden="true">
+                    <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor">
+                      {%- render 'icon', icon: 'arrow' -%}
+                    </svg>
+                  </span>
+                </div>
+              </div>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </aside>
+    {%- endif -%}
+  </div>
+</div>
+
+<script src="{{ 'promo-hero.js' | asset_url }}" type="module" fetchpriority="low"></script>
+
+{% stylesheet %}
+  .promo-hero {
+    --promo-hero-gap: 12px;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  @media screen and (min-width: 990px) {
+    .promo-hero--with-favourites {
+      grid-template-columns: minmax(0, 2.4fr) minmax(300px, 1fr);
+      gap: 16px;
+    }
+  }
+
+  .promo-hero__tiles {
+    position: relative;
+    display: block;
+    min-width: 0;
+  }
+
+  .promo-hero__track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 72%;
+    gap: var(--promo-hero-gap);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    border-radius: 16px;
+  }
+
+  .promo-hero__track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .promo-hero__track:focus-visible {
+    outline: 2px solid var(--brand-accent-ink);
+    outline-offset: 4px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .promo-hero__track {
+      grid-auto-columns: calc((100% - 2 * var(--promo-hero-gap)) / 2.5);
+    }
+  }
+
+  .promo-hero__arrow {
+    position: absolute;
+    inset-block-start: 50%;
+    z-index: 3;
+    display: none;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background-color: var(--color-foreground);
+    color: var(--color-background);
+    box-shadow: 0 6px 18px rgb(0 0 0 / 0.25);
+    cursor: pointer;
+    translate: 0 -50%;
+    transition: opacity 160ms ease-out;
+  }
+
+  .promo-hero__arrow--previous {
+    inset-inline-start: 12px;
+  }
+
+  .promo-hero__arrow--next {
+    inset-inline-end: 12px;
+  }
+
+  .promo-hero__arrow--previous svg {
+    scale: -1 1;
+  }
+
+  .promo-hero__arrow--previous svg:dir(rtl) {
+    scale: 1 1;
+  }
+
+  .promo-hero__arrow--next svg:dir(rtl) {
+    scale: -1 1;
+  }
+
+  .promo-hero__arrow:disabled {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .promo-hero__arrow:focus-visible {
+    outline: 2px solid var(--brand-accent-ink);
+    outline-offset: 3px;
+  }
+
+  @media (any-pointer: fine) {
+    promo-hero-scroller[data-overflowing] .promo-hero__arrow {
+      display: grid;
+    }
+  }
+
+  .promo-hero__favourites {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .promo-hero__favourites-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .promo-hero__favourites-heading {
+    margin: 0;
+    color: inherit;
+    font-family: var(--font-subheading--family);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .promo-hero__favourites-header::after {
+    content: '';
+    flex: 1;
+    order: 1;
+    height: 1px;
+    background-color: var(--brand-border);
+  }
+
+  .promo-hero__favourites-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    order: 2;
+    min-height: 44px;
+    color: var(--brand-accent-ink);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .promo-hero__favourites-link svg:dir(rtl) {
+    scale: -1 1;
+  }
+
+  .promo-hero__favourites-list {
+    display: grid;
+    flex: 1;
+    grid-auto-rows: 1fr;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .promo-fav {
+    position: relative;
+    display: grid;
+    grid-template-columns: clamp(88px, 32%, 128px) minmax(0, 1fr);
+    gap: 14px;
+    padding: 10px;
+    border: 1px solid var(--brand-border);
+    border-radius: 10px;
+    background-color: var(--color-background);
+    transition:
+      box-shadow 180ms ease-out,
+      border-color 180ms ease-out;
+  }
+
+  .promo-fav:hover {
+    border-color: rgb(var(--color-foreground-rgb) / var(--opacity-20));
+    box-shadow: 0 10px 24px -14px rgb(var(--color-foreground-rgb) / var(--opacity-40));
+  }
+
+  .promo-fav__media {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 8px;
+    background-color: var(--brand-surface-1);
+  }
+
+  .promo-fav__image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .promo-fav__info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .promo-fav__title {
+    display: -webkit-box;
+    overflow: hidden;
+    color: inherit;
+    font-family: var(--font-heading--family);
+    font-size: 0.9375rem;
+    line-height: 1.3;
+    text-decoration: none;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  /* Whole card opens the product */
+  .promo-fav__title::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 10px;
+  }
+
+  .promo-fav__title:focus-visible {
+    outline: none;
+  }
+
+  .promo-fav:has(.promo-fav__title:focus-visible) {
+    outline: 2px solid var(--brand-accent-ink);
+    outline-offset: 2px;
+  }
+
+  .promo-fav__type {
+    margin: 0;
+    color: var(--brand-muted);
+    font-size: 0.625rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .promo-fav__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-block-start: auto;
+  }
+
+  .promo-fav__price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 8px;
+    margin: 0;
+    font-family: var(--font-heading--family);
+    font-size: 1.125rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .promo-fav__compare {
+    color: var(--brand-muted);
+    font-size: 0.8125rem;
+  }
+
+  .promo-fav__arrow {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: var(--brand-accent);
+    color: var(--brand-on-accent);
+    transition: transform 180ms ease-out;
+  }
+
+  .promo-fav__arrow svg:dir(rtl) {
+    scale: -1 1;
+  }
+
+  .promo-fav:hover .promo-fav__arrow {
+    transform: translateX(3px);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:bhotaala.sections.promo_hero.name",
+  "class": "promo-hero-section",
+  "blocks": [
+    {
+      "type": "_promo-tile"
+    }
+  ],
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:bhotaala.sections.promo_hero.favourites"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_favourites",
+      "label": "t:bhotaala.sections.promo_hero.show_favourites",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "favourites_heading",
+      "label": "t:bhotaala.sections.promo_hero.favourites_heading",
+      "default": "Customer favourites",
+      "visible_if": "{{ section.settings.show_favourites }}"
+    },
+    {
+      "type": "collection",
+      "id": "favourites_collection",
+      "label": "t:bhotaala.sections.promo_hero.favourites_collection",
+      "info": "t:bhotaala.sections.promo_hero.favourites_collection_info"
+    },
+    {
+      "type": "text",
+      "id": "favourites_link_label",
+      "label": "t:bhotaala.sections.promo_hero.favourites_link_label",
+      "default": "Shop all",
+      "visible_if": "{{ section.settings.show_favourites }}"
+    },
+    {
+      "type": "range",
+      "id": "favourites_count",
+      "label": "t:bhotaala.sections.promo_hero.favourites_count",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "default": 3,
+      "visible_if": "{{ section.settings.show_favourites }}"
+    },
+    {
+      "type": "header",
+      "content": "t:content.layout"
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "t:settings.width",
+      "options": [
+        {
+          "value": "page-width",
+          "label": "t:options.page"
+        },
+        {
+          "value": "full-width",
+          "label": "t:options.full"
+        }
+      ],
+      "default": "page-width"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "t:settings.background_color"
+    },
+    {
+      "type": "header",
+      "content": "t:content.padding"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 32
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:bhotaala.sections.promo_hero.name",
+      "blocks": {
+        "tile_1": {
+          "type": "_promo-tile",
+          "settings": {
+            "eyebrow": "Gaming",
+            "heading": "Level up your game",
+            "button_label": "Shop now"
+          }
+        },
+        "tile_2": {
+          "type": "_promo-tile",
+          "settings": {
+            "eyebrow": "Keyboards",
+            "heading": "Type in colour",
+            "button_label": "Shop now",
+            "background_color": "#A3FF12",
+            "text_color": "#111315",
+            "button_background": "#111315",
+            "button_text": "#FFFFFF"
+          }
+        },
+        "tile_3": {
+          "type": "_promo-tile",
+          "settings": {
+            "eyebrow": "Headsets",
+            "heading": "Clear calls, all day",
+            "button_label": "Shop now",
+            "background_color": "#0F3D3E"
+          }
+        }
+      },
+      "block_order": ["tile_1", "tile_2", "tile_3"]
+    }
+  ]
+}
+{% endschema %}

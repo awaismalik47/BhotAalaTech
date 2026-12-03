@@ -147,6 +147,22 @@
         "style": "Style",
         "style_default": "Default",
         "style_caption": "Small caption"
+      },
+      "promo_tile": {
+        "name": "Promo tile",
+        "image": "Image",
+        "image_info": "Product cut-outs (transparent PNG) look best. Shown in full, never cropped.",
+        "eyebrow": "Eyebrow",
+        "heading": "Heading",
+        "badge": "Badge",
+        "badge_info": "Short sticker text, e.g. New. Leave empty to hide.",
+        "button_label": "Button label",
+        "link": "Link",
+        "colors": "Colours",
+        "background_color": "Background",
+        "text_color": "Text",
+        "button_background": "Button background",
+        "button_text": "Button text"
       }
     },
     "sections": {
@@ -160,6 +176,16 @@
       },
       "carousel": {
         "hide_without_images": "Hide section until images are added"
+      },
+      "promo_hero": {
+        "name": "Promo hero",
+        "favourites": "Customer favourites column",
+        "show_favourites": "Show customer favourites",
+        "favourites_heading": "Heading",
+        "favourites_collection": "Collection",
+        "favourites_collection_info": "Shows the first products in this collection. Hidden when no collection is chosen.",
+        "favourites_link_label": "Link label",
+        "favourites_count": "Products to show"
       }
     }
   },
