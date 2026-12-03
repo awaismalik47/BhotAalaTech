@@ -269,368 +269,65 @@
         "padding-block-end": 32
       }
     },
-    "trust_strip": {
-      "type": "section",
+    "trust_bar": {
+      "type": "trust-bar",
+      "name": "Trust bar",
       "blocks": {
-        "trust_bar": {
-          "type": "group",
+        "trust_cod": {
+          "type": "_trust-item",
           "settings": {
-            "content_direction": "row",
-            "gap": 12,
-            "width": "fill",
-            "width_mobile": "fill",
-            "height": "fit",
-            "vertical_on_mobile": true,
-            "horizontal_alignment": "space-between",
-            "vertical_alignment": "center",
-            "background_color": "#111315",
-            "border_radius": 16,
-            "padding-block-start": 16,
-            "padding-block-end": 16,
-            "padding-inline-start": 20,
-            "padding-inline-end": 20
+            "icon": "price_tag",
+            "title": "Cash on Delivery",
+            "text": "Pay when you receive"
           },
-          "blocks": {
-            "trust_cod": {
-              "type": "group",
-              "settings": {
-                "content_direction": "row",
-                "gap": 12,
-                "width": "custom",
-                "width_mobile": "fill",
-                "height": "fit",
-                "vertical_on_mobile": false,
-                "horizontal_alignment": "flex-start",
-                "vertical_alignment": "center",
-                "custom_width": 25,
-                "padding-block-start": 8,
-                "padding-block-end": 8,
-                "padding-inline-start": 8,
-                "padding-inline-end": 8
-              },
-              "blocks": {
-                "trust_cod_icon": {
-                  "type": "icon",
-                  "settings": {
-                    "icon": "price_tag",
-                    "width": 32,
-                    "icon_color": "#A3FF12"
-                  },
-                  "blocks": {}
-                },
-                "trust_cod_text": {
-                  "type": "group",
-                  "settings": {
-                    "content_direction": "column",
-                    "gap": 2,
-                    "width": "fill",
-                    "width_mobile": "fill",
-                    "height": "fit"
-                  },
-                  "blocks": {
-                    "trust_cod_title": {
-                      "type": "text",
-                      "settings": {
-                        "text": "<p><strong>Cash on Delivery</strong></p>",
-                        "type_preset": "paragraph",
-                        "width": "100%",
-                        "max_width": "normal",
-                        "alignment": "left",
-                        "wrap": "pretty",
-                        "text_color": "#FFFFFF"
-                      },
-                      "blocks": {}
-                    },
-                    "trust_cod_desc": {
-                      "type": "text",
-                      "settings": {
-                        "text": "<p>Pay when you receive</p>",
-                        "type_preset": "custom",
-                        "width": "100%",
-                        "max_width": "normal",
-                        "alignment": "left",
-                        "wrap": "pretty",
-                        "font_size": "0.875rem",
-                        "text_color": "#B8BCC4"
-                      },
-                      "blocks": {}
-                    },
-                    "trust_cod_urdu": {
-                      "type": "text",
-                      "settings": {
-                        "text": "<p>Parcel milne par payment karein</p>",
-                        "type_preset": "custom",
-                        "width": "100%",
-                        "max_width": "normal",
-                        "alignment": "left",
-                        "wrap": "pretty",
-                        "font_size": "0.75rem",
-                        "text_color": "#B8BCC4"
-                      },
-                      "blocks": {}
-                    }
-                  },
-                  "block_order": [
-                    "trust_cod_title",
-                    "trust_cod_desc",
-                    "trust_cod_urdu"
-                  ]
-                }
-              },
-              "block_order": [
-                "trust_cod_icon",
-                "trust_cod_text"
-              ]
-            },
-            "trust_warranty": {
-              "type": "group",
-              "settings": {
-                "content_direction": "row",
-                "gap": 12,
-                "width": "custom",
-                "width_mobile": "fill",
-                "height": "fit",
-                "vertical_on_mobile": false,
-                "horizontal_alignment": "flex-start",
-                "vertical_alignment": "center",
-                "custom_width": 25,
-                "padding-block-start": 8,
-                "padding-block-end": 8,
-                "padding-inline-start": 8,
-                "padding-inline-end": 8
-              },
-              "blocks": {
-                "trust_warranty_icon": {
-                  "type": "icon",
-                  "settings": {
-                    "icon": "check_box",
-                    "width": 32,
-                    "icon_color": "#A3FF12"
-                  },
-                  "blocks": {}
-                },
-                "trust_warranty_text": {
-                  "type": "group",
-                  "settings": {
-                    "content_direction": "column",
-                    "gap": 2,
-                    "width": "fill",
-                    "width_mobile": "fill",
-                    "height": "fit"
-                  },
-                  "blocks": {
-                    "trust_warranty_title": {
-                      "type": "text",
-                      "settings": {
-                        "text": "<p><strong>Warranty</strong></p>",
-                        "type_preset": "paragraph",
-                        "width": "100%",
-                        "max_width": "normal",
-                        "alignment": "left",
-                        "wrap": "pretty",
-                        "text_color": "#FFFFFF"
-                      },
-                      "blocks": {}
-                    },
-                    "trust_warranty_desc": {
-                      "type": "text",
-                      "settings": {
-                        "text": "<p>1-year warranty on selected products</p>",
-                        "type_preset": "custom",
-                        "width": "100%",
-                        "max_width": "normal",
-                        "alignment": "left",
-                        "wrap": "pretty",
-                        "font_size": "0.875rem",
-                        "text_color": "#B8BCC4"
-                      },
-                      "blocks": {}
-                    }
-                  },
-                  "block_order": [
-                    "trust_warranty_title",
-                    "trust_warranty_desc"
-                  ]
-                }
-              },
-              "block_order": [
-                "trust_warranty_icon",
-                "trust_warranty_text"
-              ]
-            },
-            "trust_delivery": {
-              "type": "group",
-              "settings": {
-                "content_direction": "row",
-                "gap": 12,
-                "width": "custom",
-                "width_mobile": "fill",
-                "height": "fit",
-                "vertical_on_mobile": false,
-                "horizontal_alignment": "flex-start",
-                "vertical_alignment": "center",
-                "custom_width": 25,
-                "padding-block-start": 8,
-                "padding-block-end": 8,
-                "padding-inline-start": 8,
-                "padding-inline-end": 8
-              },
-              "blocks": {
-                "trust_delivery_icon": {
-                  "type": "icon",
-                  "settings": {
-                    "icon": "truck",
-                    "width": 32,
-                    "icon_color": "#A3FF12"
-                  },
-                  "blocks": {}
-                },
-                "trust_delivery_text": {
-                  "type": "group",
-                  "settings": {
-                    "content_direction": "column",
-                    "gap": 2,
-                    "width": "fill",
-                    "width_mobile": "fill",
-                    "height": "fit"
-                  },
-                  "blocks": {
-                    "trust_delivery_title": {
-                      "type": "text",
-                      "settings": {
-                        "text": "<p><strong>Fast Delivery</strong></p>",
-                        "type_preset": "paragraph",
-                        "width": "100%",
-                        "max_width": "normal",
-                        "alignment": "left",
-                        "wrap": "pretty",
-                        "text_color": "#FFFFFF"
-                      },
-                      "blocks": {}
-                    },
-                    "trust_delivery_desc": {
-                      "type": "text",
-                      "settings": {
-                        "text": "<p>Lahore 1–2 days · Other cities 2–4 days</p>",
-                        "type_preset": "custom",
-                        "width": "100%",
-                        "max_width": "normal",
-                        "alignment": "left",
-                        "wrap": "pretty",
-                        "font_size": "0.875rem",
-                        "text_color": "#B8BCC4"
-                      },
-                      "blocks": {}
-                    }
-                  },
-                  "block_order": [
-                    "trust_delivery_title",
-                    "trust_delivery_desc"
-                  ]
-                }
-              },
-              "block_order": [
-                "trust_delivery_icon",
-                "trust_delivery_text"
-              ]
-            },
-            "trust_replacement": {
-              "type": "group",
-              "settings": {
-                "content_direction": "row",
-                "gap": 12,
-                "width": "custom",
-                "width_mobile": "fill",
-                "height": "fit",
-                "vertical_on_mobile": false,
-                "horizontal_alignment": "flex-start",
-                "vertical_alignment": "center",
-                "custom_width": 25,
-                "padding-block-start": 8,
-                "padding-block-end": 8,
-                "padding-inline-start": 8,
-                "padding-inline-end": 8
-              },
-              "blocks": {
-                "trust_replacement_icon": {
-                  "type": "icon",
-                  "settings": {
-                    "icon": "return",
-                    "width": 32,
-                    "icon_color": "#A3FF12"
-                  },
-                  "blocks": {}
-                },
-                "trust_replacement_text": {
-                  "type": "group",
-                  "settings": {
-                    "content_direction": "column",
-                    "gap": 2,
-                    "width": "fill",
-                    "width_mobile": "fill",
-                    "height": "fit"
-                  },
-                  "blocks": {
-                    "trust_replacement_title": {
-                      "type": "text",
-                      "settings": {
-                        "text": "<p><strong>7-Day Replacement</strong></p>",
-                        "type_preset": "paragraph",
-                        "width": "100%",
-                        "max_width": "normal",
-                        "alignment": "left",
-                        "wrap": "pretty",
-                        "text_color": "#FFFFFF"
-                      },
-                      "blocks": {}
-                    },
-                    "trust_replacement_desc": {
-                      "type": "text",
-                      "settings": {
-                        "text": "<p>Hassle-free if anything's wrong</p>",
-                        "type_preset": "custom",
-                        "width": "100%",
-                        "max_width": "normal",
-                        "alignment": "left",
-                        "wrap": "pretty",
-                        "font_size": "0.875rem",
-                        "text_color": "#B8BCC4"
-                      },
-                      "blocks": {}
-                    }
-                  },
-                  "block_order": [
-                    "trust_replacement_title",
-                    "trust_replacement_desc"
-                  ]
-                }
-              },
-              "block_order": [
-                "trust_replacement_icon",
-                "trust_replacement_text"
-              ]
-            }
+          "blocks": {}
+        },
+        "trust_warranty": {
+          "type": "_trust-item",
+          "settings": {
+            "icon": "check_box",
+            "title": "Warranty",
+            "text": "1-year warranty on selected products"
           },
-          "block_order": [
-            "trust_cod",
-            "trust_warranty",
-            "trust_delivery",
-            "trust_replacement"
-          ]
+          "blocks": {}
+        },
+        "trust_delivery": {
+          "type": "_trust-item",
+          "settings": {
+            "icon": "truck",
+            "title": "Fast Delivery",
+            "text": "Lahore 1–2 days · Other cities 2–4 days"
+          },
+          "blocks": {}
+        },
+        "trust_replacement": {
+          "type": "_trust-item",
+          "settings": {
+            "icon": "return",
+            "title": "7-Day Replacement",
+            "text": "Hassle-free if anything's wrong"
+          },
+          "blocks": {}
         }
       },
       "block_order": [
-        "trust_bar"
+        "trust_cod",
+        "trust_warranty",
+        "trust_delivery",
+        "trust_replacement"
       ],
       "settings": {
-        "content_direction": "column",
-        "gap": 0,
+        "mobile_direction": "normal",
+        "mobile_speed": 28,
+        "bar_color": "#111315",
+        "icon_color": "#A3FF12",
+        "title_color": "#FFFFFF",
+        "text_color": "#B8BCC4",
         "section_width": "page-width",
         "background_color": "#FFFFFF",
         "padding-block-start": 8,
         "padding-block-end": 8
-      },
-      "name": "Trust bar"
+      }
     },
     "gadget_banner": {
       "type": "section",
@@ -2811,7 +2508,7 @@
   "order": [
     "promo_hero",
     "hero_jVaWmY",
-    "trust_strip",
+    "trust_bar",
     "gadget_banner",
     "shop_by_category",
     "product_list_fa6P9H",

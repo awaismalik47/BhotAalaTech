@@ -1,0 +1,96 @@
+{%- doc -%}
+  One promise in the trust bar: an icon, a short title and a supporting line.
+  Settings are read from `block.settings`.
+
+  @example
+  {% content_for 'blocks' %}
+{%- enddoc -%}
+
+<li class="trust-item" {{ block.shopify_attributes }}>
+  <span class="trust-item__icon" aria-hidden="true">
+    <svg viewBox="0 0 20 20" width="28" height="28" fill="currentColor">
+      {%- render 'icon', icon: block.settings.icon -%}
+    </svg>
+  </span>
+  <span class="trust-item__text">
+    {%- if block.settings.title != blank -%}
+      <span class="trust-item__title">{{ block.settings.title | escape }}</span>
+    {%- endif -%}
+    {%- if block.settings.text != blank -%}
+      <span class="trust-item__line">{{ block.settings.text | escape }}</span>
+    {%- endif -%}
+  </span>
+</li>
+
+{% stylesheet %}
+  .trust-item {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .trust-item__icon {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    color: var(--trust-bar-icon);
+  }
+
+  .trust-item__text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .trust-item__title {
+    color: var(--trust-bar-title);
+    font-family: var(--font-accent--family);
+    font-weight: var(--font-accent--weight);
+    font-size: 0.9375rem;
+    line-height: 1.2;
+  }
+
+  .trust-item__line {
+    color: var(--trust-bar-text);
+    font-size: 0.8125rem;
+    line-height: 1.3;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:bhotaala.blocks.trust_item.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "select",
+      "id": "icon",
+      "label": "t:bhotaala.blocks.trust_item.icon",
+      "options": [
+        { "value": "price_tag", "label": "t:bhotaala.blocks.trust_item.icon_price_tag" },
+        { "value": "check_box", "label": "t:bhotaala.blocks.trust_item.icon_check" },
+        { "value": "truck", "label": "t:bhotaala.blocks.trust_item.icon_truck" },
+        { "value": "return", "label": "t:bhotaala.blocks.trust_item.icon_return" },
+        { "value": "lock", "label": "t:bhotaala.blocks.trust_item.icon_lock" },
+        { "value": "star", "label": "t:bhotaala.blocks.trust_item.icon_star" },
+        { "value": "chat_bubble", "label": "t:bhotaala.blocks.trust_item.icon_chat" },
+        { "value": "box", "label": "t:bhotaala.blocks.trust_item.icon_box" }
+      ],
+      "default": "check_box"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:bhotaala.blocks.trust_item.title"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "t:bhotaala.blocks.trust_item.text"
+    }
+  ]
+}
+{% endschema %}

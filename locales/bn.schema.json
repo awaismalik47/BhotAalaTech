@@ -175,6 +175,20 @@
         "name": "Card badge",
         "tags": "Tags to show",
         "tags_info": "One per line, first match wins. Write Tag or Tag=Label, e.g. Wireless Mouse=Wireless. A product metafield custom.badge overrides this."
+      },
+      "trust_item": {
+        "name": "Promise",
+        "icon": "Icon",
+        "icon_price_tag": "Price tag",
+        "icon_check": "Check mark",
+        "icon_truck": "Delivery truck",
+        "icon_return": "Return arrow",
+        "icon_lock": "Lock",
+        "icon_star": "Star",
+        "icon_chat": "Chat bubble",
+        "icon_box": "Box",
+        "title": "Title",
+        "text": "Supporting text"
       }
     },
     "sections": {
@@ -198,6 +212,20 @@
         "favourites_collection_info": "Shows the first products in this collection. Hidden when no collection is chosen.",
         "favourites_link_label": "Link label",
         "favourites_count": "Products to show"
+      },
+      "trust_bar": {
+        "name": "Trust bar",
+        "mobile": "Mobile slider",
+        "mobile_direction": "Slide direction",
+        "direction_left": "Right to left",
+        "direction_right": "Left to right",
+        "mobile_speed": "Time for one full loop",
+        "mobile_speed_info": "Lower is faster. Visitors who turn off motion get a swipeable row instead.",
+        "colors": "Colours",
+        "bar_color": "Bar",
+        "icon_color": "Icons",
+        "title_color": "Titles",
+        "text_color": "Supporting text"
       }
     }
   },

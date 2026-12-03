@@ -1,0 +1,275 @@
+{% comment %}
+  Section contract.
+  Store promises (Cash on Delivery, warranty, delivery, replacement) in a dark rounded bar.
+  Desktop shows every item in one row. Below 750px the items glide in an endless loop in
+  the chosen direction and pause while touched; a second, aria-hidden copy makes the loop
+  seamless. With reduced motion the strip is a plain swipeable row instead.
+  @example
+  <!-- Add "Trust bar" to the homepage and add one block per promise -->
+{% endcomment %}
+
+{%- liquid
+  if section.settings.background_color != blank
+    render 'contrast-override', background_color: section.settings.background_color, section_id: section.id
+  endif
+-%}
+
+{%- capture items -%}
+  {%- content_for 'blocks' -%}
+{%- endcapture -%}
+
+<div
+  class="section-background{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}"
+></div>
+<div
+  class="section section--{{ section.settings.section_width }} spacing-style{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}"
+  style="{% render 'spacing-style', settings: section.settings %}"
+>
+  <div
+    class="trust-bar trust-bar--{{ section.settings.mobile_direction }}"
+    style="
+      --trust-bar-bg: {{ section.settings.bar_color }};
+      --trust-bar-icon: {{ section.settings.icon_color }};
+      --trust-bar-title: {{ section.settings.title_color }};
+      --trust-bar-text: {{ section.settings.text_color }};
+      --trust-bar-duration: {{ section.settings.mobile_speed }}s;
+    "
+  >
+    <div class="trust-bar__track">
+      <ul class="trust-bar__list" role="list">
+        {{ items }}
+      </ul>
+      <ul class="trust-bar__list trust-bar__list--clone" role="list" aria-hidden="true" inert>
+        {{ items }}
+      </ul>
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .trust-bar {
+    overflow: hidden;
+    border-radius: 16px;
+    background-color: var(--trust-bar-bg);
+  }
+
+  .trust-bar__list {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Desktop: one static row with hairline dividers */
+  @media screen and (min-width: 750px) {
+    .trust-bar {
+      padding: 16px 20px;
+    }
+
+    .trust-bar__list {
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .trust-bar__list > .trust-item + .trust-item {
+      padding-inline-start: 16px;
+      border-inline-start: 1px solid rgb(255 255 255 / 0.14);
+    }
+
+    .trust-bar__list--clone {
+      display: none;
+    }
+  }
+
+  /* Mobile: endless glide. Both lists are identical, so moving the track by half its width loops seamlessly */
+  @media screen and (max-width: 749px) {
+    .trust-bar {
+      padding-block: 14px;
+    }
+
+    .trust-bar__track {
+      display: flex;
+      width: max-content;
+      animation: trust-bar-glide var(--trust-bar-duration, 28s) linear infinite;
+    }
+
+    .trust-bar--reverse .trust-bar__track {
+      animation-direction: reverse;
+    }
+
+    .trust-bar:is(:hover, :active, :focus-within) .trust-bar__track {
+      animation-play-state: paused;
+    }
+
+    .trust-bar__list {
+      gap: 32px;
+      padding-inline-end: 32px;
+    }
+
+    .trust-bar__list:first-child {
+      padding-inline-start: 16px;
+    }
+  }
+
+  @keyframes trust-bar-glide {
+    from {
+      transform: translateX(0);
+    }
+
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  [dir='rtl'] .trust-bar__track {
+    animation-name: trust-bar-glide-rtl;
+  }
+
+  @keyframes trust-bar-glide-rtl {
+    from {
+      transform: translateX(0);
+    }
+
+    to {
+      transform: translateX(50%);
+    }
+  }
+
+  /* No motion: a plain swipeable row, without the duplicate copy */
+  @media screen and (max-width: 749px) and (prefers-reduced-motion: reduce) {
+    .trust-bar {
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .trust-bar__track {
+      animation: none;
+    }
+
+    .trust-bar__list--clone {
+      display: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:bhotaala.sections.trust_bar.name",
+  "class": "trust-bar-section",
+  "blocks": [
+    {
+      "type": "_trust-item"
+    }
+  ],
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:bhotaala.sections.trust_bar.mobile"
+    },
+    {
+      "type": "select",
+      "id": "mobile_direction",
+      "label": "t:bhotaala.sections.trust_bar.mobile_direction",
+      "options": [
+        { "value": "normal", "label": "t:bhotaala.sections.trust_bar.direction_left" },
+        { "value": "reverse", "label": "t:bhotaala.sections.trust_bar.direction_right" }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "range",
+      "id": "mobile_speed",
+      "label": "t:bhotaala.sections.trust_bar.mobile_speed",
+      "info": "t:bhotaala.sections.trust_bar.mobile_speed_info",
+      "min": 10,
+      "max": 60,
+      "step": 2,
+      "unit": "s",
+      "default": 28
+    },
+    {
+      "type": "header",
+      "content": "t:bhotaala.sections.trust_bar.colors"
+    },
+    {
+      "type": "color",
+      "id": "bar_color",
+      "label": "t:bhotaala.sections.trust_bar.bar_color",
+      "default": "#111315"
+    },
+    {
+      "type": "color",
+      "id": "icon_color",
+      "label": "t:bhotaala.sections.trust_bar.icon_color",
+      "default": "#A3FF12"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "t:bhotaala.sections.trust_bar.title_color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "t:bhotaala.sections.trust_bar.text_color",
+      "default": "#B8BCC4"
+    },
+    {
+      "type": "header",
+      "content": "t:content.layout"
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "t:settings.width",
+      "options": [
+        { "value": "page-width", "label": "t:options.page" },
+        { "value": "full-width", "label": "t:options.full" }
+      ],
+      "default": "page-width"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "t:settings.background_color"
+    },
+    {
+      "type": "header",
+      "content": "t:content.padding"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 8
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:bhotaala.sections.trust_bar.name",
+      "blocks": {
+        "cod": { "type": "_trust-item", "settings": { "icon": "price_tag", "title": "Cash on Delivery", "text": "Pay when you receive" } },
+        "warranty": { "type": "_trust-item", "settings": { "icon": "check_box", "title": "Warranty", "text": "On selected products" } },
+        "delivery": { "type": "_trust-item", "settings": { "icon": "truck", "title": "Fast Delivery", "text": "Across Pakistan" } },
+        "replacement": { "type": "_trust-item", "settings": { "icon": "return", "title": "7-Day Replacement", "text": "Hassle-free" } }
+      },
+      "block_order": ["cod", "warranty", "delivery", "replacement"]
+    }
+  ]
+}
+{% endschema %}
