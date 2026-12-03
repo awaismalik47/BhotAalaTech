@@ -108,19 +108,28 @@
                   <p class="promo-fav__type">{{ product.type | escape }}</p>
                 {%- endif -%}
                 <div class="promo-fav__footer">
-                  <p class="promo-fav__price">
-                    {%- if product.compare_at_price > product.price -%}
+                  {%- liquid
+                    assign fav_variant = product.selected_or_first_available_variant
+                    assign fav_on_sale = false
+                    if fav_variant.compare_at_price > fav_variant.price
+                      assign fav_on_sale = true
+                      assign fav_percent = fav_variant.compare_at_price | minus: fav_variant.price | times: 100.0 | divided_by: fav_variant.compare_at_price | round
+                    endif
+                  -%}
+                  <p class="promo-fav__price{% if fav_on_sale %} promo-fav__price--sale{% endif %}">
+                    {%- if fav_on_sale -%}
                       <span class="visually-hidden">{{ 'bhotaala.promo_hero.sale_price' | t }}</span>
                     {%- endif -%}
-                    {%- if product.price_varies -%}
+                    {%- if product.price_varies and fav_on_sale == false -%}
                       {%- assign from_price = product.price_min | money -%}
-                      {{ 'bhotaala.promo_hero.from_price' | t: price: from_price }}
+                      <span class="promo-fav__amount">{{ 'bhotaala.promo_hero.from_price' | t: price: from_price }}</span>
                     {%- else -%}
-                      {{ product.price | money }}
+                      <span class="promo-fav__amount">{{ fav_variant.price | money }}</span>
                     {%- endif -%}
-                    {%- if product.compare_at_price > product.price -%}
+                    {%- if fav_on_sale -%}
                       <span class="visually-hidden">{{ 'bhotaala.promo_hero.regular_price' | t }}</span>
-                      <s class="promo-fav__compare">{{ product.compare_at_price | money }}</s>
+                      <s class="promo-fav__compare">{{ fav_variant.compare_at_price | money }}</s>
+                      <span class="promo-fav__off">{{ 'bhotaala.promises.percent_off' | t: percent: fav_percent }}</span>
                     {%- endif -%}
                   </p>
                   <span class="promo-fav__arrow" aria-hidden="true">
@@ -402,6 +411,20 @@
   .promo-fav__compare {
     color: var(--brand-muted);
     font-size: 0.8125rem;
+  }
+
+  .promo-fav__price--sale .promo-fav__amount {
+    color: var(--brand-accent-ink);
+  }
+
+  .promo-fav__off {
+    padding: 1px 8px;
+    border-radius: 999px;
+    background-color: #c81e1e;
+    color: #ffffff;
+    font-family: var(--font-accent--family);
+    font-weight: var(--font-accent--weight);
+    font-size: 0.6875rem;
   }
 
   .promo-fav__arrow {

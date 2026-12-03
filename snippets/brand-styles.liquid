@@ -170,19 +170,50 @@
     );
   }
 
-  /* Category cards: product cut-out inside a soft accent circle */
+  /* Category cards: white tile with a soft shadow, product cut-out on a pastel circle */
+  .collection-card {
+    box-shadow: 0 6px 18px -8px rgb(var(--color-foreground-rgb) / var(--opacity-20));
+    transition:
+      box-shadow 180ms ease-out,
+      translate 180ms ease-out;
+  }
+
+  @media (any-pointer: fine) {
+    .collection-card:hover {
+      translate: 0 -2px;
+      box-shadow: 0 12px 26px -10px rgb(var(--color-foreground-rgb) / var(--opacity-30));
+    }
+  }
+
   .collection-card .collection-card__image {
-    margin: 12px 12px 0;
-    background-image: radial-gradient(
-      circle at 50% 45%,
-      rgb(var(--brand-accent-rgb) / 0.22),
-      rgb(var(--brand-accent-rgb) / 0.06) 70%
-    );
+    --category-tint: #eafbcb;
+
+    width: 74%;
+    margin: 14px auto 0;
+    overflow: visible;
+    border-radius: 50%;
+    background-color: var(--category-tint);
   }
 
   .collection-card .collection-card__image img {
     object-fit: contain;
-    padding: 12%;
+    scale: 1.18;
+    filter: drop-shadow(0 8px 10px rgb(0 0 0 / 0.18));
+  }
+
+  .resource-list__slide:nth-child(8n + 2) .collection-card__image { --category-tint: #ede7fb; }
+  .resource-list__slide:nth-child(8n + 3) .collection-card__image { --category-tint: #e3f0fb; }
+  .resource-list__slide:nth-child(8n + 4) .collection-card__image { --category-tint: #fdebdc; }
+  .resource-list__slide:nth-child(8n + 5) .collection-card__image { --category-tint: #fbe4ee; }
+  .resource-list__slide:nth-child(8n + 6) .collection-card__image { --category-tint: #ddf5ea; }
+  .resource-list__slide:nth-child(8n + 7) .collection-card__image { --category-tint: #f6f0dc; }
+  .resource-list__slide:nth-child(8n + 8) .collection-card__image { --category-tint: #eceff3; }
+
+  /* Carousel arrows: always-visible white discs, as in the brand reference */
+  .resource-list__carousel .slideshow-control--shape-circle {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    box-shadow: 0 4px 14px rgb(var(--color-foreground-rgb) / var(--opacity-20));
   }
 
   @media (prefers-reduced-motion: reduce) {

@@ -56,7 +56,7 @@
             "hero_subline": {
               "type": "text",
               "settings": {
-                "text": "<p>Original Logitech mice, keyboards, headsets and presenters. Order online or on WhatsApp and pay cash when it arrives.</p>",
+                "text": "<p>Original mice, keyboards, audio and smart gadgets. Order online or on WhatsApp and pay cash when it arrives.</p>",
                 "type_preset": "paragraph",
                 "width": "fit-content",
                 "max_width": "narrow",
@@ -260,7 +260,7 @@
       "settings": {
         "show_favourites": true,
         "favourites_heading": "Top picks",
-        "favourites_collection": "logitech",
+        "favourites_collection": "all",
         "favourites_link_label": "Shop all",
         "favourites_count": 3,
         "section_width": "page-width",
@@ -945,9 +945,7 @@
             "vertical_alignment": "flex-start",
             "collection_card_gap": 10,
             "background_color": "#FFFFFF",
-            "border": "solid",
-            "border_width": 1,
-            "border_color": "{{ settings.color_palette.color2 }}",
+            "border": "none",
             "border_radius": 16
           },
           "blocks": {
@@ -993,24 +991,23 @@
           "keyboards",
           "gaming-gear",
           "presenters",
-          "logitech",
           "trending-gadgets"
         ],
         "layout_type": "carousel",
         "carousel_on_mobile": true,
-        "columns": 6,
+        "columns": 7,
         "icons_style": "chevron",
         "icons_shape": "circle",
         "mobile_columns": "2",
         "mobile_card_size": "44cqw",
-        "columns_gap": 12,
+        "columns_gap": 14,
         "rows_gap": 12,
-        "max_collections": 6,
+        "max_collections": 8,
         "section_width": "page-width",
         "gap": 0,
-        "background_color": "#FFFFFF",
-        "padding-block-start": 24,
-        "padding-block-end": 24
+        "background_color": "#F4F6FA",
+        "padding-block-start": 28,
+        "padding-block-end": 28
       },
       "name": "Shop by category"
     },
@@ -1219,7 +1216,7 @@
       },
       "name": "t:names.product_list",
       "settings": {
-        "collection": "logitech",
+        "collection": "all",
         "layout_type": "carousel",
         "carousel_on_mobile": true,
         "max_products": 12,
@@ -1914,7 +1911,7 @@
             "pl_sub": {
               "type": "text",
               "settings": {
-                "text": "<p>Compact, wireless, touchpad and RGB keyboards, all original Logitech.</p>",
+                "text": "<p>Compact, wireless, touchpad and RGB keyboards. 100% original.</p>",
                 "type_preset": "paragraph",
                 "width": "100%",
                 "max_width": "narrow",
@@ -2205,7 +2202,7 @@
             "why_text": {
               "type": "text",
               "settings": {
-                "text": "<p>We sell genuine Logitech gear with a 1-year warranty. No copies, no grey-market surprises.</p>",
+                "text": "<p>We only sell genuine, brand-original tech, with warranty on selected products. No copies, no grey-market surprises.</p>",
                 "type_preset": "paragraph",
                 "width": "100%",
                 "max_width": "narrow",
@@ -2628,7 +2625,7 @@
                     "faq_answer_3": {
                       "type": "text",
                       "settings": {
-                        "text": "<p>Yes. Logitech products come with a 1-year warranty. The warranty for each product is listed on its product page.</p>",
+                        "text": "<p>Yes, on selected products. The warranty for each product is listed on its product page.</p>",
                         "type_preset": "rte",
                         "width": "100%",
                         "max_width": "normal",

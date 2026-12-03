@@ -48,6 +48,19 @@
   {%- liquid
     assign days = settings.replacement_days | default: 7
 
+    # Total saved against compare-at prices and any discounts, across all lines
+    assign cart_savings = 0
+    for item in cart.items
+      assign base_price = item.original_price
+      if item.variant.compare_at_price > base_price
+        assign base_price = item.variant.compare_at_price
+      endif
+      if base_price > item.final_price
+        assign line_saving = base_price | minus: item.final_price | times: item.quantity
+        assign cart_savings = cart_savings | plus: line_saving
+      endif
+    endfor
+
     assign intro = settings.whatsapp_cart_message
     if intro == blank
       assign intro = 'bhotaala.whatsapp.cart_message' | t
@@ -72,6 +85,10 @@
     endcapture
   -%}
   <div class="cart-extras__footer">
+    {%- if cart_savings > 0 -%}
+      {%- assign cart_savings_money = cart_savings | money -%}
+      <p class="cart-extras__savings">{{ 'bhotaala.promises.cart_savings' | t: amount: cart_savings_money }}</p>
+    {%- endif -%}
     <p class="cart-extras__trust">{{ 'bhotaala.promises.cart_trust' | t: days: days }}</p>
     {%- if wa_url != blank -%}
       <a class="cart-extras__whatsapp" href="{{ wa_url }}" target="_blank" rel="noopener">
@@ -123,6 +140,18 @@
     padding-block-start: 12px;
     text-align: center;
     font-size: 0.8125rem;
+  }
+
+  .cart-extras__savings {
+    margin: 0;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background-color: rgb(var(--brand-accent-rgb) / 0.25);
+    color: var(--brand-accent-ink);
+    font-family: var(--font-accent--family);
+    font-weight: var(--font-accent--weight);
+    font-size: 0.875rem;
+    text-align: center;
   }
 
   .cart-extras__trust {
