@@ -67,7 +67,8 @@
       "next": "Next",
       "from_price": "From {{ price }}",
       "sale_price": "Sale price",
-      "regular_price": "Regular price"
+      "regular_price": "Regular price",
+      "shop_now": "Shop now"
     },
     "card_cta": {
       "buy_now": "Buy it now",

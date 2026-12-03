@@ -153,18 +153,20 @@
       "promo_tile": {
         "name": "Promo tile",
         "image": "Image",
-        "image_info": "Product cut-outs (transparent PNG) look best. Shown in full, never cropped.",
+        "image_info": "Optional. Replaces the product photo. Cut-outs (transparent PNG) look best.",
         "eyebrow": "Eyebrow",
         "heading": "Heading",
         "badge": "Badge",
         "badge_info": "Short sticker text, e.g. New. Leave empty to hide.",
         "button_label": "Button label",
-        "link": "Link",
+        "link": "Link override",
         "colors": "Colours",
         "background_color": "Background",
         "text_color": "Text",
         "button_background": "Button background",
-        "button_text": "Button text"
+        "button_text": "Button text",
+        "product": "Product",
+        "product_info": "The tile shows this product's photo, name and live price, and links to it. Fill the fields below only to override them."
       },
       "card_cta": {
         "name": "Card buttons",

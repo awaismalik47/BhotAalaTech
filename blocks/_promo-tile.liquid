@@ -1,7 +1,8 @@
 {%- doc -%}
-  Tall promo tile for the promo hero carousel: a coloured card with an eyebrow, a headline,
-  a product image and a pill link. The whole tile is clickable through the pill link.
-  Colours, copy, image and link come from `block.settings`.
+  Tall product tile for the promo hero carousel: a coloured card with an eyebrow, the product
+  name, its photo, its live price and a pill link to the product. The whole tile is clickable.
+  The product comes from the block's product setting; the eyebrow, headline, image and link
+  settings override the product's own values when filled. Colours come from `block.settings`.
 
   @example
   {% content_for 'blocks' %}
@@ -9,7 +10,40 @@
 
 {%- liquid
   assign s = block.settings
+  assign product = s.product
   assign heading_id = 'PromoTile-' | append: block.id
+
+  assign eyebrow = s.eyebrow
+  assign heading = s.heading
+  assign image = s.image
+  assign link = s.link
+
+  if product != blank
+    if eyebrow == blank
+      assign eyebrow = product.type | default: product.vendor
+    endif
+    if heading == blank
+      assign heading = product.title
+    endif
+    if image == blank
+      assign image = product.featured_image
+    endif
+    if link == blank
+      assign link = product.url
+    endif
+
+    assign variant = product.selected_or_first_available_variant
+    assign on_sale = false
+    if variant.compare_at_price > variant.price
+      assign on_sale = true
+      assign sale_percent = variant.compare_at_price | minus: variant.price | times: 100.0 | divided_by: variant.compare_at_price | round
+    endif
+  endif
+
+  assign button_label = s.button_label
+  if button_label == blank
+    assign button_label = 'bhotaala.promo_hero.shop_now' | t
+  endif
 -%}
 
 <article
@@ -20,34 +54,38 @@
     --promo-tile-btn-bg: {{ s.button_background }};
     --promo-tile-btn-fg: {{ s.button_text }};
   "
-  {% if s.heading != blank %}
+  {% if heading != blank %}
     aria-labelledby="{{ heading_id }}"
   {% endif %}
   {{ block.shopify_attributes }}
 >
-  {%- if s.badge != blank -%}
+  {%- if on_sale -%}
+    <span class="promo-tile__badge promo-tile__badge--sale">
+      {{- 'bhotaala.promises.percent_off' | t: percent: sale_percent -}}
+    </span>
+  {%- elsif s.badge != blank -%}
     <span class="promo-tile__badge">{{ s.badge | escape }}</span>
   {%- endif -%}
 
   <div class="promo-tile__copy">
-    {%- if s.eyebrow != blank -%}
-      <p class="promo-tile__eyebrow">{{ s.eyebrow | escape }}</p>
+    {%- if eyebrow != blank -%}
+      <p class="promo-tile__eyebrow">{{ eyebrow | escape }}</p>
     {%- endif -%}
-    {%- if s.heading != blank -%}
-      <h3 class="promo-tile__heading" id="{{ heading_id }}">{{ s.heading | escape }}</h3>
+    {%- if heading != blank -%}
+      <h3 class="promo-tile__heading" id="{{ heading_id }}">{{ heading | escape }}</h3>
     {%- endif -%}
   </div>
 
   <div class="promo-tile__media">
-    {%- if s.image != blank -%}
+    {%- if image != blank -%}
       {{
-        s.image
+        image
         | image_url: width: 900
         | image_tag:
           widths: '300, 450, 600, 900',
           sizes: '(min-width: 990px) 24vw, (min-width: 750px) 38vw, 72vw',
           loading: 'eager',
-          alt: s.image.alt,
+          alt: image.alt,
           class: 'promo-tile__image'
       }}
     {%- else -%}
@@ -55,14 +93,29 @@
     {%- endif -%}
   </div>
 
-  {%- if s.link != blank and s.button_label != blank -%}
-    <a class="promo-tile__button" href="{{ s.link }}">
-      {{- s.button_label | escape -}}
-      <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true">
-        {%- render 'icon', icon: 'arrow' -%}
-      </svg>
-    </a>
-  {%- endif -%}
+  <div class="promo-tile__footer">
+    {%- if product != blank -%}
+      <p class="promo-tile__price">
+        {%- if on_sale -%}
+          <span class="visually-hidden">{{ 'bhotaala.promo_hero.sale_price' | t }}</span>
+        {%- endif -%}
+        <span class="promo-tile__amount">{{ variant.price | money }}</span>
+        {%- if on_sale -%}
+          <span class="visually-hidden">{{ 'bhotaala.promo_hero.regular_price' | t }}</span>
+          <s class="promo-tile__compare">{{ variant.compare_at_price | money }}</s>
+        {%- endif -%}
+      </p>
+    {%- endif -%}
+
+    {%- if link != blank -%}
+      <a class="promo-tile__button" href="{{ link }}">
+        {{- button_label | escape -}}
+        <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true">
+          {%- render 'icon', icon: 'arrow' -%}
+        </svg>
+      </a>
+    {%- endif -%}
+  </div>
 </article>
 
 {% stylesheet %}
@@ -131,11 +184,15 @@
     color: inherit;
     font-family: var(--font-accent--family);
     font-weight: var(--font-accent--weight);
-    font-size: clamp(1.75rem, 2.4vw, 2.5rem);
-    line-height: 1;
+    display: -webkit-box;
+    overflow: hidden;
+    font-size: clamp(1.25rem, 1.7vw, 1.625rem);
+    line-height: 1.1;
     letter-spacing: -0.01em;
     text-wrap: balance;
     overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
   }
 
   .promo-tile__media {
@@ -158,6 +215,39 @@
   .promo-tile__image--placeholder {
     opacity: 0.4;
     filter: none;
+  }
+
+  .promo-tile__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .promo-tile__price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 8px;
+    margin: 0;
+    font-family: var(--font-accent--family);
+    font-weight: var(--font-accent--weight);
+    font-size: 1.25rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .promo-tile__compare {
+    font-size: 0.875rem;
+    font-weight: 400;
+    opacity: 0.7;
+  }
+
+  .promo-tile__badge--sale {
+    background-color: #c81e1e;
+    color: #ffffff;
+    font-size: 0.75rem;
+    rotate: 0deg;
   }
 
   .promo-tile__button {
@@ -214,6 +304,12 @@
   "name": "t:bhotaala.blocks.promo_tile.name",
   "tag": null,
   "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "t:bhotaala.blocks.promo_tile.product",
+      "info": "t:bhotaala.blocks.promo_tile.product_info"
+    },
     {
       "type": "image_picker",
       "id": "image",
