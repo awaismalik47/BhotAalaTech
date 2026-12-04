@@ -1,0 +1,104 @@
+{%- doc -%}
+  One tile in the Feature tiles row: an icon, a short title and an optional second line.
+  Renders nothing without a title.
+
+  @example
+  {% content_for 'blocks' %}
+{%- enddoc -%}
+
+{%- if block.settings.title != blank -%}
+  <li class="feature-tile" {{ block.shopify_attributes }}>
+    <svg class="feature-tile__icon" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      {%- render 'feature-icon', icon: block.settings.icon -%}
+    </svg>
+    <span class="feature-tile__title">{{ block.settings.title | escape }}</span>
+    {%- if block.settings.text != blank -%}
+      <span class="feature-tile__text">{{ block.settings.text | escape }}</span>
+    {%- endif -%}
+  </li>
+{%- endif -%}
+
+{% stylesheet %}
+  .feature-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    min-width: 0;
+    padding: 14px 8px;
+    text-align: center;
+  }
+
+  /* Dividers between tiles */
+  .feature-tile + .feature-tile {
+    border-inline-start: 1px solid rgb(var(--color-foreground-rgb) / var(--opacity-10));
+  }
+
+  .feature-tile__icon {
+    margin-block-end: 8px;
+    color: var(--brand-accent-ink);
+  }
+
+  .feature-tile__title {
+    font-weight: 700;
+    font-size: 0.8125rem;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    overflow-wrap: break-word;
+  }
+
+  .feature-tile__text {
+    color: rgb(var(--color-foreground-rgb) / var(--opacity-70));
+    font-size: 0.75rem;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    overflow-wrap: break-word;
+  }
+
+  /* Phones: two per row; the divider moves to the second column only, plus a top rule */
+  @container (max-width: 459px) {
+    .feature-tile:nth-child(odd) {
+      border-inline-start: 0;
+    }
+
+    .feature-tile:nth-child(n + 3) {
+      border-block-start: 1px solid rgb(var(--color-foreground-rgb) / var(--opacity-10));
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:bhotaala.blocks.feature_tile.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "select",
+      "id": "icon",
+      "label": "t:bhotaala.blocks.feature_tile.icon",
+      "options": [
+        { "value": "bulb", "label": "t:bhotaala.blocks.feature_tile.icon_bulb" },
+        { "value": "shield", "label": "t:bhotaala.blocks.feature_tile.icon_shield" },
+        { "value": "play", "label": "t:bhotaala.blocks.feature_tile.icon_play" },
+        { "value": "keyboard", "label": "t:bhotaala.blocks.feature_tile.icon_keyboard" },
+        { "value": "bolt", "label": "t:bhotaala.blocks.feature_tile.icon_bolt" },
+        { "value": "headphones", "label": "t:bhotaala.blocks.feature_tile.icon_headphones" },
+        { "value": "battery", "label": "t:bhotaala.blocks.feature_tile.icon_battery" },
+        { "value": "bluetooth", "label": "t:bhotaala.blocks.feature_tile.icon_bluetooth" },
+        { "value": "badge", "label": "t:bhotaala.blocks.feature_tile.icon_badge" }
+      ],
+      "default": "bulb"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:bhotaala.blocks.feature_tile.title"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "t:bhotaala.blocks.feature_tile.text"
+    }
+  ]
+}
+{% endschema %}

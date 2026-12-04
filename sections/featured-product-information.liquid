@@ -25,7 +25,12 @@
 {% render 'deferred-media-product-model-styles' %}
 {% render 'deferred-media-video-styles' %}
 
-<featured-product-information id="{{ section.id }}">
+<featured-product-information
+  id="{{ section.id }}"
+  {% if section.settings.style == 'spotlight' %}
+    class="featured-spotlight"
+  {% endif %}
+>
   <h2 class="visually-hidden">{{ 'accessibility.featured_product' | t }}</h2>
   {% render 'product-information-content',
     product: section.settings.product,
@@ -36,6 +41,126 @@
     additional_blocks: additional_blocks
   %}
 </featured-product-information>
+
+{% stylesheet %}
+  /* ---------- Spotlight style: dark stage, lime glow, large thumbnails, bold buy row ---------- */
+
+  /* Photo stage: a lime glow and a lit platform behind the photo; "lighten" lets the glow show
+     through photos shot on black while the product itself stays as photographed */
+  .featured-spotlight .product-information__media .product-media-container {
+    isolation: isolate;
+    border-radius: 0;
+    background-color: transparent;
+    background:
+      radial-gradient(ellipse 60% 22% at 50% 88%, rgb(var(--brand-accent-rgb) / 0.4), transparent 70%),
+      transparent;
+  }
+
+  .featured-spotlight .product-media-container::after {
+    content: '';
+    position: absolute;
+    inset-inline: 6%;
+    inset-block-end: 6%;
+    z-index: -1;
+    height: 12%;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at 50% 30%, #23262b, #0b0c0d 70%);
+    box-shadow:
+      0 4px 0 0 rgb(var(--brand-accent-rgb) / 0.9),
+      0 10px 40px 4px rgb(var(--brand-accent-rgb) / 0.45);
+  }
+
+  .featured-spotlight .product-media__image {
+    mix-blend-mode: lighten;
+  }
+
+  /* Thumbnails: larger, rounded, lime ring on the selected one */
+  .featured-spotlight .slideshow-controls__thumbnails {
+    gap: 14px;
+  }
+
+  .featured-spotlight .slideshow-controls__thumbnails .slideshow-control {
+    width: clamp(64px, 11vw, 168px);
+    overflow: hidden;
+    border: 1px solid rgb(255 255 255 / 0.14);
+    border-radius: 12px;
+    background-color: #0b0c0d;
+  }
+
+  .featured-spotlight .slideshow-controls__thumbnails .slideshow-control img {
+    border-radius: 11px;
+  }
+
+  .featured-spotlight .slideshow-controls__thumbnails .slideshow-control[aria-selected='true'] {
+    border-color: var(--brand-accent);
+    outline: 2px solid var(--brand-accent);
+    outline-offset: 0;
+  }
+
+  .featured-spotlight .slideshow-control--style-arrow,
+  .featured-spotlight .slideshow-controls__arrows .slideshow-control {
+    border-radius: 50%;
+    background-color: rgb(255 255 255 / 0.08);
+    color: #fff;
+  }
+
+  /* Title and price */
+  .featured-spotlight a[ref='productTitleLink'] :is(p, .text-block) {
+    font-weight: 700;
+    font-size: clamp(2rem, 1.4rem + 2.2vw, 3.25rem);
+    line-height: 1.06;
+    letter-spacing: -0.01em;
+  }
+
+  .featured-spotlight product-price {
+    font-weight: 700;
+    font-size: clamp(1.875rem, 1.5rem + 1.4vw, 2.75rem);
+  }
+
+  /* Buy row: pill quantity, lime Add to cart, outlined Buy it now */
+  .featured-spotlight .quantity-selector {
+    --color-input-text: #fff;
+    --color-input-background: transparent;
+    min-height: 56px;
+    border: 1px solid rgb(255 255 255 / 0.25);
+    border-radius: 999px;
+    background-color: transparent;
+    color: #fff;
+  }
+
+  .featured-spotlight .add-to-cart-button {
+    min-height: 56px;
+    border-radius: 999px;
+    font-size: 1.0625rem;
+  }
+
+  .featured-spotlight .product-details .shopify-payment-button__button--unbranded {
+    min-height: 56px;
+    border: 1px solid rgb(255 255 255 / 0.4);
+    border-radius: 999px;
+    background-color: transparent;
+    color: #fff;
+  }
+
+  .featured-spotlight .product-details .shopify-payment-button__button--unbranded:hover:not([disabled]) {
+    background-color: #fff;
+    color: #111315;
+  }
+
+  /* Feature tiles on the dark stage */
+  .featured-spotlight .feature-tiles {
+    border-color: rgb(255 255 255 / 0.12);
+    background-color: rgb(255 255 255 / 0.03);
+  }
+
+  .featured-spotlight .feature-tile + .feature-tile {
+    border-color: rgb(255 255 255 / 0.12);
+  }
+
+  .featured-spotlight .feature-tile__icon {
+    color: var(--brand-accent);
+  }
+{% endstylesheet %}
 
 {% schema %}
 {
@@ -56,6 +181,17 @@
       "type": "product",
       "id": "product",
       "label": "t:settings.product"
+    },
+    {
+      "type": "select",
+      "id": "style",
+      "label": "t:bhotaala.sections.featured_product.style",
+      "info": "t:bhotaala.sections.featured_product.style_info",
+      "options": [
+        { "value": "standard", "label": "t:bhotaala.sections.featured_product.style_standard" },
+        { "value": "spotlight", "label": "t:bhotaala.sections.featured_product.style_spotlight" }
+      ],
+      "default": "standard"
     },
     {
       "type": "header",

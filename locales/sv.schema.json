@@ -266,6 +266,29 @@
         "image_mobile": "Mobile image",
         "image_mobile_info": "Optional, shown on phones. Falls back to the desktop image.",
         "link": "Link"
+      },
+      "feature_tiles": {
+        "name": "Feature tiles",
+        "info": "Add one tile per feature. Keep titles short, e.g. \"RGB\" with \"Lightsync\" below."
+      },
+      "feature_tile": {
+        "name": "Feature tile",
+        "icon": "Icon",
+        "icon_bulb": "Light bulb",
+        "icon_shield": "Shield",
+        "icon_play": "Play",
+        "icon_keyboard": "Keyboard",
+        "icon_bolt": "Lightning",
+        "icon_headphones": "Headphones",
+        "icon_battery": "Battery",
+        "icon_bluetooth": "Bluetooth",
+        "icon_badge": "Badge",
+        "title": "Title",
+        "text": "Second line"
+      },
+      "product_title": {
+        "highlight": "Highlight word",
+        "highlight_info": "A word from the product title to show in a colour gradient, e.g. RGB. Must match the title exactly."
       }
     },
     "sections": {
@@ -367,6 +390,12 @@
         "show_images": "Show a small photo on each chip",
         "show_images_info": "Uses the collection image, or its first product's photo when there is none.",
         "show_on_desktop": "Show on desktop too"
+      },
+      "featured_product": {
+        "style": "Style",
+        "style_info": "Spotlight: dark stage with a lime glow under the photo, large thumbnails and bold buttons. Pair it with a dark section background.",
+        "style_standard": "Standard",
+        "style_spotlight": "Spotlight"
       }
     }
   },

@@ -1,0 +1,70 @@
+{%- doc -%}
+  Row of feature tiles (icon, title, short line), e.g. "RGB / Lightsync" or "Spill-resistant /
+  Design", in a rounded panel with dividers. Four across on wider screens, two on phones.
+  Each tile is a child block so merchants can add, remove and reorder them; the text can be
+  connected to product metafields.
+
+  @example
+  {% content_for 'block', type: 'feature-tiles', id: 'feature-tiles' %}
+{%- enddoc -%}
+
+{%- capture tiles -%}
+  {%- content_for 'blocks' -%}
+{%- endcapture -%}
+
+{%- if tiles != blank -%}
+  <div class="feature-tiles-wrap" {{ block.shopify_attributes }}>
+    <ul class="feature-tiles" role="list">
+      {{ tiles }}
+    </ul>
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .feature-tiles-wrap {
+    width: 100%;
+    container-type: inline-size;
+  }
+
+  .feature-tiles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    margin: 0;
+    padding: 6px;
+    border: 1px solid rgb(var(--color-foreground-rgb) / var(--opacity-10));
+    border-radius: 18px;
+    background-color: rgb(var(--color-foreground-rgb) / 0.03);
+    list-style: none;
+  }
+
+  @container (min-width: 460px) {
+    .feature-tiles {
+      grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+      grid-auto-flow: column;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:bhotaala.blocks.feature_tiles.name",
+  "tag": null,
+  "blocks": [{ "type": "_feature-tile" }],
+  "settings": [
+    { "type": "paragraph", "content": "t:bhotaala.blocks.feature_tiles.info" }
+  ],
+  "presets": [
+    {
+      "name": "t:bhotaala.blocks.feature_tiles.name",
+      "category": "t:categories.product",
+      "blocks": {
+        "tile_1": { "type": "_feature-tile", "settings": { "icon": "bulb" } },
+        "tile_2": { "type": "_feature-tile", "settings": { "icon": "shield" } },
+        "tile_3": { "type": "_feature-tile", "settings": { "icon": "play" } }
+      },
+      "block_order": ["tile_1", "tile_2", "tile_3"]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,29 @@
+{%- doc -%}
+  Path data for the Feature tile icons, drawn on a 24×24 stroke grid. Render inside an <svg>
+  that sets the viewBox, stroke and size.
+
+  @param {string} icon - bulb, shield, play, keyboard, bolt, headphones, battery, bluetooth, badge
+
+  @example
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">{% render 'feature-icon', icon: 'bulb' %}</svg>
+{%- enddoc -%}
+{%- case icon -%}
+  {%- when 'shield' -%}
+    <path d="M12 3 5 6v5c0 4.4 3 8.3 7 9.5 4-1.2 7-5.1 7-9.5V6z"/><path d="M12 8.5c1.6 2 2.4 3.3 2.4 4.3a2.4 2.4 0 0 1-4.8 0c0-1 .8-2.3 2.4-4.3z"/>
+  {%- when 'play' -%}
+    <circle cx="12" cy="12" r="9"/><path d="m10 8.5 5 3.5-5 3.5z"/>
+  {%- when 'keyboard' -%}
+    <rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 9.5h.01M9 9.5h.01M12 9.5h.01M15 9.5h.01M18 9.5h.01M6 12.5h.01M9 12.5h.01M12 12.5h.01M15 12.5h.01M18 12.5h.01M8 15.5h8"/>
+  {%- when 'bolt' -%}
+    <path d="M13 2.5 5 13.5h6l-1 8 8-11h-6z"/>
+  {%- when 'headphones' -%}
+    <path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/>
+  {%- when 'battery' -%}
+    <rect x="2.5" y="7.5" width="17" height="9" rx="2"/><path d="M21.5 10.5v3M6 10.5v3M9.5 10.5v3"/>
+  {%- when 'bluetooth' -%}
+    <path d="m7 7 10 10-5 4V3l5 4L7 17"/>
+  {%- when 'badge' -%}
+    <circle cx="12" cy="9" r="6"/><path d="m9.5 9 1.7 1.7L14.5 7.5M8.5 14 7 21l5-2.5 5 2.5-1.5-7"/>
+  {%- else -%}
+    <path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/><path d="M12 1v.01M4.2 4.2l.7.7M19.8 4.2l-.7.7"/>
+{%- endcase -%}

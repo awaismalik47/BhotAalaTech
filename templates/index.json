@@ -916,11 +916,11 @@
             "video_loop": false,
             "hide_variants": true,
             "icons_style": "arrow",
-            "slideshow_controls_style": "counter",
+            "slideshow_controls_style": "thumbnails",
             "slideshow_mobile_controls_style": "dots",
             "thumbnail_position": "bottom",
-            "thumbnail_width": 44,
-            "thumbnail_radius": 0,
+            "thumbnail_width": 72,
+            "thumbnail_radius": 12,
             "padding-block-start": 0,
             "padding-block-end": 0,
             "padding-inline-start": 0,
@@ -958,25 +958,25 @@
             "deal_eyebrow": {
               "type": "text",
               "settings": {
-                "text": "<p>Featured</p>",
-                "width": "100%",
+                "text": "<p>✦ Featured</p>",
+                "width": "fit-content",
                 "max_width": "normal",
                 "alignment": "left",
                 "type_preset": "custom",
                 "font": "var(--font-subheading--family)",
-                "font_size": "0.75rem",
+                "font_size": "0.875rem",
                 "line_height": "normal",
                 "letter_spacing": "loose",
                 "case": "uppercase",
                 "wrap": "pretty",
                 "text_color": "#a3ff12",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
+                "background": true,
+                "background_color": "#a3ff121f",
+                "corner_radius": 40,
+                "padding-block-start": 6,
+                "padding-block-end": 6,
+                "padding-inline-start": 14,
+                "padding-inline-end": 14
               },
               "blocks": {}
             },
@@ -1000,7 +1000,8 @@
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
-                "padding-inline-end": 0
+                "padding-inline-end": 0,
+                "highlight": "RGB"
               },
               "blocks": {}
             },
@@ -1029,8 +1030,9 @@
             "deal_savings": {
               "type": "savings",
               "settings": {
-                "style": "filled",
-                "show_percent": true
+                "style": "deal",
+                "show_percent": true,
+                "deal_label": "Special offer"
               },
               "blocks": {}
             },
@@ -1104,27 +1106,85 @@
               },
               "block_order": []
             },
-            "deal_whatsapp": {
-              "type": "whatsapp-order",
+            "deal_desc": {
+              "type": "text",
               "settings": {
-                "label": "",
-                "message": "",
-                "number": "",
-                "style": "secondary",
-                "show_icon": true,
-                "full_width": true
+                "text": "<p>LIGHTSYNC RGB lighting, a spill-resistant design and dedicated media controls, built for long gaming sessions.</p>",
+                "width": "100%",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "custom",
+                "font": "var(--font-body--family)",
+                "font_size": "1.0625rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "text_color": "#b8bcc4",
+                "background": false,
+                "background_color": "#a3ff121f",
+                "corner_radius": 40,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
               },
               "blocks": {}
+            },
+            "deal_features": {
+              "type": "feature-tiles",
+              "settings": {},
+              "blocks": {
+                "feature_rgb": {
+                  "type": "_feature-tile",
+                  "settings": {
+                    "icon": "bulb",
+                    "title": "RGB",
+                    "text": "Lightsync"
+                  }
+                },
+                "feature_spill": {
+                  "type": "_feature-tile",
+                  "settings": {
+                    "icon": "shield",
+                    "title": "Spill-resistant",
+                    "text": "Design"
+                  }
+                },
+                "feature_media": {
+                  "type": "_feature-tile",
+                  "settings": {
+                    "icon": "play",
+                    "title": "Dedicated",
+                    "text": "Media keys"
+                  }
+                },
+                "feature_keys": {
+                  "type": "_feature-tile",
+                  "settings": {
+                    "icon": "keyboard",
+                    "title": "Mech-Dome",
+                    "text": "Gaming keys"
+                  }
+                }
+              },
+              "block_order": [
+                "feature_rgb",
+                "feature_spill",
+                "feature_media",
+                "feature_keys"
+              ]
             }
           },
           "block_order": [
             "deal_eyebrow",
             "deal_title",
+            "deal_desc",
             "deal_price",
             "deal_savings",
             "deal_countdown",
             "deal_buy",
-            "deal_whatsapp"
+            "deal_features"
           ]
         }
       },
@@ -1138,7 +1198,8 @@
         "gap": 40,
         "background_color": "#111315",
         "padding-block-start": 64,
-        "padding-block-end": 64
+        "padding-block-end": 64,
+        "style": "spotlight"
       }
     },
     "new_arrivals": {
