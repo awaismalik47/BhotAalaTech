@@ -1,0 +1,123 @@
+{%- doc -%}
+  One artwork card for the Image cards section: a desktop image, an optional mobile image
+  (shown below 750px) and a link around the whole card. The text is part of the artwork, so
+  the alt text comes from the image's alt in Files. Without an image it renders nothing,
+  except a placeholder in the theme editor.
+
+  @example
+  {% content_for 'blocks' %}
+{%- enddoc -%}
+
+{%- liquid
+  assign desktop = block.settings.image
+  assign mobile = block.settings.image_mobile
+  assign link = block.settings.link
+  assign loading = 'lazy'
+  if section.index <= 2
+    assign loading = 'eager'
+  endif
+-%}
+
+{%- if desktop != blank or mobile != blank -%}
+  {%- liquid
+    if desktop == blank
+      assign desktop = mobile
+    endif
+  -%}
+  <div class="image-card" {{ block.shopify_attributes }}>
+    {%- if link != blank -%}<a class="image-card__link" href="{{ link }}">{%- endif -%}
+    <picture class="image-card__picture">
+      {%- if mobile != blank and mobile != desktop -%}
+        <source
+          media="(max-width: 749px)"
+          srcset="{{ mobile | image_url: width: 600 }} 600w, {{ mobile | image_url: width: 900 }} 900w, {{ mobile | image_url: width: 1200 }} 1200w"
+          sizes="100vw"
+          width="{{ mobile.width }}"
+          height="{{ mobile.height }}"
+        >
+      {%- endif -%}
+      {{
+        desktop
+        | image_url: width: 1200
+        | image_tag:
+          widths: '400, 600, 800, 1000, 1200',
+          sizes: '(min-width: 990px) 33vw, (min-width: 750px) 50vw, 100vw',
+          loading: loading,
+          alt: desktop.alt,
+          class: 'image-card__image'
+      }}
+    </picture>
+    {%- if link != blank -%}</a>{%- endif -%}
+  </div>
+{%- elsif request.design_mode -%}
+  <div class="image-card image-card--empty" {{ block.shopify_attributes }}>
+    {{ 'image' | placeholder_svg_tag: 'image-card__image image-card__image--placeholder' }}
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .image-card {
+    min-width: 0;
+  }
+
+  .image-card__link {
+    display: block;
+    border-radius: var(--image-cards-radius);
+  }
+
+  .image-card__link:focus-visible {
+    outline: 2px solid var(--brand-accent-ink);
+    outline-offset: 3px;
+  }
+
+  .image-card__picture {
+    display: block;
+    overflow: hidden;
+    border-radius: var(--image-cards-radius);
+  }
+
+  .image-card__image {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform 300ms ease-out;
+  }
+
+  .image-card__image--placeholder {
+    aspect-ratio: 2 / 1;
+    border-radius: var(--image-cards-radius);
+    background-color: var(--brand-surface-1);
+  }
+
+  @media (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .image-card__link:hover .image-card__image {
+      transform: scale(1.02);
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:bhotaala.blocks.image_card.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:bhotaala.blocks.image_card.image",
+      "info": "t:bhotaala.blocks.image_card.image_info"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "t:bhotaala.blocks.image_card.image_mobile",
+      "info": "t:bhotaala.blocks.image_card.image_mobile_info"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "t:bhotaala.blocks.image_card.link"
+    }
+  ]
+}
+{% endschema %}

@@ -221,6 +221,14 @@
         "source": "Show",
         "source_type": "Product type",
         "source_vendor": "Vendor"
+      },
+      "image_card": {
+        "name": "Image card",
+        "image": "Desktop image",
+        "image_info": "1200 × 600 px (2:1). Square corners; the theme rounds them. Set the alt text in Content → Files.",
+        "image_mobile": "Mobile image",
+        "image_mobile_info": "Optional, shown on phones. Falls back to the desktop image.",
+        "link": "Link"
       }
     },
     "sections": {
@@ -296,6 +304,15 @@
         "image_mobile_info": "Optional tall artwork for phones, e.g. 1122 × 1402 px. Falls back to the desktop image.",
         "link": "Link",
         "radius": "Corner radius"
+      },
+      "image_cards": {
+        "name": "Image cards",
+        "info": "Each card shows only your artwork. Add one card per image and pick its desktop image, mobile image and link.",
+        "columns": "Cards per row on desktop",
+        "mobile_layout": "Phone layout",
+        "mobile_stack": "Stacked",
+        "mobile_swipe": "Swipe row",
+        "gap": "Gap between cards"
       }
     }
   },

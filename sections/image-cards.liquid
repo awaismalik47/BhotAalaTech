@@ -1,0 +1,175 @@
+{% comment %}
+  Section contract.
+  Row of artwork cards (e.g. "Shop smart", "Products under 1000", "Special offers"). Each card
+  is a theme block with a desktop image, an optional mobile image and a link; all text lives in
+  the artwork. Cards sit side by side on desktop and stack, or swipe, on phones.
+  @example
+  <!-- Add "Image cards" to the homepage, then add one card per artwork -->
+{% endcomment %}
+
+{%- capture cards -%}
+  {%- content_for 'blocks' -%}
+{%- endcapture -%}
+
+{%- if cards != blank -%}
+  <div
+    class="section section--{{ section.settings.section_width }} spacing-style"
+    style="{% render 'spacing-style', settings: section.settings %}"
+  >
+    <div
+      class="image-cards image-cards--mobile-{{ section.settings.mobile_layout }}"
+      style="--image-cards-columns: {{ section.settings.columns }}; --image-cards-gap: {{ section.settings.gap }}px; --image-cards-radius: {{ section.settings.radius }}px;"
+    >
+      {{ cards }}
+    </div>
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .image-cards {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--image-cards-gap);
+  }
+
+  /* Phones: swipe row with the next card peeking */
+  @media screen and (max-width: 749px) {
+    .image-cards--mobile-swipe {
+      grid-auto-flow: column;
+      grid-auto-columns: 86%;
+      grid-template-columns: none;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+
+    .image-cards--mobile-swipe::-webkit-scrollbar {
+      display: none;
+    }
+
+    .image-cards--mobile-swipe > * {
+      scroll-snap-align: start;
+    }
+  }
+
+  @media screen and (min-width: 750px) {
+    .image-cards {
+      grid-template-columns: repeat(min(var(--image-cards-columns), 2), minmax(0, 1fr));
+    }
+  }
+
+  @media screen and (min-width: 990px) {
+    .image-cards {
+      grid-template-columns: repeat(var(--image-cards-columns), minmax(0, 1fr));
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:bhotaala.sections.image_cards.name",
+  "class": "image-cards-section",
+  "max_blocks": 6,
+  "blocks": [
+    {
+      "type": "_image-card"
+    }
+  ],
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:bhotaala.sections.image_cards.info"
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "t:bhotaala.sections.image_cards.columns",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "select",
+      "id": "mobile_layout",
+      "label": "t:bhotaala.sections.image_cards.mobile_layout",
+      "options": [
+        { "value": "stack", "label": "t:bhotaala.sections.image_cards.mobile_stack" },
+        { "value": "swipe", "label": "t:bhotaala.sections.image_cards.mobile_swipe" }
+      ],
+      "default": "stack"
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "t:bhotaala.sections.image_cards.gap",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "radius",
+      "label": "t:bhotaala.sections.image_banner.radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "t:content.layout"
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "t:settings.width",
+      "options": [
+        { "value": "page-width", "label": "t:options.page" },
+        { "value": "full-width", "label": "t:options.full" }
+      ],
+      "default": "page-width"
+    },
+    {
+      "type": "header",
+      "content": "t:content.padding"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:bhotaala.sections.image_cards.name",
+      "category": "t:categories.banners",
+      "blocks": {
+        "card_1": { "type": "_image-card" },
+        "card_2": { "type": "_image-card" },
+        "card_3": { "type": "_image-card" }
+      },
+      "block_order": ["card_1", "card_2", "card_3"]
+    }
+  ]
+}
+{% endschema %}
