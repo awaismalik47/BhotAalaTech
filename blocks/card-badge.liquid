@@ -1,8 +1,9 @@
 {%- doc -%}
-  Coloured label pinned to the top corner of a product card, e.g. "Wireless" or "Gaming".
-  Uses the product's `custom.badge` metafield when set; otherwise the first product tag that
-  matches the block's tag list. Each list entry is `Tag` or `Tag=Label`. Renders nothing when
-  no tag matches, so labels only appear on products that are really tagged.
+  Pill row above a product card's photo, so no label covers the image. On the left: a coloured
+  label, e.g. "Wireless" or "Gaming", from the product's `custom.badge` metafield or the first
+  product tag that matches the block's tag list (`Tag` or `Tag=Label` per line). On the right:
+  the sale percentage, or "Sold out". The row keeps its height when empty so card photos line
+  up across a grid row. The gallery's own corner badges are skipped on cards that have this row.
 
   @example
   {% content_for 'block', type: 'card-badge', id: 'card-badge' %}
@@ -12,6 +13,8 @@
   assign product = closest.product
   assign label = blank
   assign tone = 0
+  assign on_sale = false
+  assign sale_percent = 0
 
   if product != blank
     assign label = product.metafields.custom.badge.value
@@ -27,24 +30,47 @@
         endif
       endfor
     endif
+
+    assign card_variant = product.selected_or_first_available_variant
+    if card_variant.compare_at_price > card_variant.price
+      assign on_sale = true
+      assign sale_percent = card_variant.compare_at_price | minus: card_variant.price | times: 100.0 | divided_by: card_variant.compare_at_price | round
+    endif
   endif
 -%}
 
-{%- if label != blank -%}
-  <span class="card-badge card-badge--tone-{{ tone }}" {{ block.shopify_attributes }}>{{ label | escape }}</span>
+{%- if product != blank -%}
+  <div class="card-badges" {{ block.shopify_attributes }}>
+    {%- if label != blank -%}
+      <span class="card-badge card-badge--tone-{{ tone }}">{{ label | escape }}</span>
+    {%- endif -%}
+    {%- if product.available == false -%}
+      <span class="card-badge card-badge--status card-badge--sold-out">{{ 'content.product_badge_sold_out' | t }}</span>
+    {%- elsif on_sale -%}
+      <span class="card-badge card-badge--status card-badge--sale">
+        <span class="visually-hidden">{{ 'content.product_badge_sale' | t }}</span>
+        {{- 'bhotaala.promises.percent_off' | t: percent: sale_percent -}}
+      </span>
+    {%- endif -%}
+  </div>
 {%- endif -%}
 
 {% stylesheet %}
-  .product-card__content:has(> .card-badge) {
-    position: relative;
+  .card-badges {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    min-height: 22px;
+  }
+
+  /* The row replaces the gallery's corner badges, so nothing sits on the photo */
+  .product-card:has(.card-badges) .card-gallery .product-badges {
+    display: none;
   }
 
   .card-badge {
-    position: absolute;
-    inset-block-start: 14px;
-    inset-inline-start: 14px;
-    z-index: var(--layer-raised);
-    max-width: calc(100% - 28px);
+    min-width: 0;
     padding: 3px 10px;
     overflow: hidden;
     border-radius: 999px;
@@ -54,7 +80,21 @@
     line-height: 1.4;
     text-overflow: ellipsis;
     white-space: nowrap;
-    pointer-events: none;
+  }
+
+  .card-badge--status {
+    flex: none;
+    margin-inline-start: auto;
+  }
+
+  .card-badge--sale {
+    background-color: #c81e1e;
+    color: #ffffff;
+  }
+
+  .card-badge--sold-out {
+    background-color: #5c6370;
+    color: #ffffff;
   }
 
   /* Five tones, each with at least 4.5:1 text contrast */

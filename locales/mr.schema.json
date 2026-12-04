@@ -294,7 +294,8 @@
         "info": "Title, description and image come from the collection. Add the optional label, tagline and banner image in the collection's metafields in admin.",
         "show_description": "Show description",
         "show_button": "Show button",
-        "button_label": "Button label"
+        "button_label": "Button label",
+        "show_on_mobile": "Show on mobile"
       },
       "image_banner": {
         "name": "Image banner",

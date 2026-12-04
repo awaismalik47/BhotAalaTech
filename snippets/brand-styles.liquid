@@ -227,6 +227,28 @@
   .resource-list__slide:nth-child(8n + 7) .collection-card__image { --category-tint: #f6f0dc; --category-shape: 36%; --category-turn: -10deg; }
   .resource-list__slide:nth-child(8n + 8) .collection-card__image { --category-tint: #eceff3; --category-shape: 40% 60% 54% 46% / 60% 46% 54% 40%; }
 
+  /* Sale and regular price stay on one line: sale price large, old price small */
+  product-price [ref='priceContainer'] {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: baseline;
+    gap: 0 0.4em;
+    min-width: 0;
+    white-space: nowrap;
+  }
+
+  product-price .compare-at-price {
+    font-size: 0.68em;
+    font-weight: 400;
+    color: rgb(var(--color-foreground-rgb) / var(--opacity-60));
+  }
+
+  @media screen and (max-width: 749px) {
+    .product-card product-price {
+      font-size: 1rem;
+    }
+  }
+
   /* Carousel arrows: always-visible white discs, as in the brand reference */
   .resource-list__carousel .slideshow-control--shape-circle {
     background-color: var(--color-background);

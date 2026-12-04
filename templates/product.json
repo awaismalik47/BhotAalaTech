@@ -295,18 +295,6 @@
               },
               "blocks": {}
             },
-            "pdp_whatsapp": {
-              "type": "whatsapp-order",
-              "settings": {
-                "label": "",
-                "message": "",
-                "number": "",
-                "style": "dark",
-                "show_icon": true,
-                "full_width": true
-              },
-              "blocks": {}
-            },
             "pdp_highlights": {
               "type": "product-highlights",
               "settings": {},
@@ -320,7 +308,6 @@
             "variant_picker_R3rGDr",
             "pdp_inventory",
             "buy_buttons_eYQEYi",
-            "pdp_whatsapp",
             "pdp_trust"
           ]
         }
