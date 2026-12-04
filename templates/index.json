@@ -422,22 +422,12 @@
             "text": "Lahore 1–2 days · Other cities 2–4 days"
           },
           "blocks": {}
-        },
-        "trust_replacement": {
-          "type": "_trust-item",
-          "settings": {
-            "icon": "return",
-            "title": "7-Day Replacement",
-            "text": "Hassle-free if anything's wrong"
-          },
-          "blocks": {}
         }
       },
       "block_order": [
         "trust_cod",
         "trust_warranty",
-        "trust_delivery",
-        "trust_replacement"
+        "trust_delivery"
       ],
       "name": "Trust bar",
       "settings": {
@@ -2014,7 +2004,7 @@
                 "faq_row_4": {
                   "type": "_accordion-row",
                   "settings": {
-                    "heading": "What is your replacement policy?",
+                    "heading": "What is your return policy?",
                     "open_by_default": false,
                     "hide_when_empty": false,
                     "icon": "none",
@@ -2024,7 +2014,7 @@
                     "faq_answer_4": {
                       "type": "text",
                       "settings": {
-                        "text": "<p>If your product arrives faulty or wrong, tell us within 7 days and we'll replace it, hassle-free.</p>",
+                        "text": "<p>You can return a product within 3 days of delivery. Warranty depends on the product, so check the warranty shown on its product page. Full details are in our <a href=\"/policies/privacy-policy\" title=\"Privacy policy\">policy</a>.</p>",
                         "width": "100%",
                         "max_width": "normal",
                         "alignment": "left",

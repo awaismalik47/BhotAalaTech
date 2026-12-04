@@ -70,7 +70,8 @@
         "warranty_default": "Default warranty",
         "warranty_default_info": "Shown when a product has no custom.warranty metafield, e.g. \"1 Year warranty\".",
         "replacement_days": "Replacement window (days)",
-        "show_open_parcel": "Offer \"Open parcel before you pay\""
+        "show_open_parcel": "Offer \"Open parcel before you pay\"",
+        "replacement_days_info": "Shows a replacement promise on product pages and in the cart. Set to 0 to hide it."
       },
       "accordion_row": {
         "hide_when_empty": "Hide row when it has no content",

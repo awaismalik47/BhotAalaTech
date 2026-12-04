@@ -909,8 +909,8 @@
         "tab_warranty": {
           "type": "_product-tab",
           "settings": {
-            "heading": "Warranty & Replacement",
-            "content": "<p>Every product comes with local warranty. If your item arrives faulty or wrong, contact us within 7 days for a hassle-free replacement.</p>"
+            "heading": "Warranty & Returns",
+            "content": "<p>Warranty depends on the product, so check the warranty shown on this page. You can return a product within 3 days of delivery. Full details are in our <a href=\"/policies/privacy-policy\" title=\"Privacy policy\">policy</a>.</p>"
           },
           "blocks": {}
         }

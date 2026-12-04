@@ -46,7 +46,7 @@
   {%- capture nl %}
 {% endcapture -%}
   {%- liquid
-    assign days = settings.replacement_days | default: 7
+    assign days = settings.replacement_days
 
     # Total saved against compare-at prices and any discounts, across all lines
     assign cart_savings = 0
@@ -89,7 +89,13 @@
       {%- assign cart_savings_money = cart_savings | money -%}
       <p class="cart-extras__savings">{{ 'bhotaala.promises.cart_savings' | t: amount: cart_savings_money }}</p>
     {%- endif -%}
-    <p class="cart-extras__trust">{{ 'bhotaala.promises.cart_trust' | t: days: days }}</p>
+    <p class="cart-extras__trust">
+      {%- if days > 0 -%}
+        {{ 'bhotaala.promises.cart_trust' | t: days: days }}
+      {%- else -%}
+        {{ 'bhotaala.promises.cod' | t }}
+      {%- endif -%}
+    </p>
     {%- if wa_url != blank -%}
       <a class="cart-extras__whatsapp" href="{{ wa_url }}" target="_blank" rel="noopener">
         <span class="svg-wrapper">{{ 'icon-whatsapp.svg' | inline_asset_content }}</span>

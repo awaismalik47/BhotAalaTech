@@ -22,7 +22,7 @@
     assign warranty_label = 'bhotaala.promises.warranty' | t
   endif
 
-  assign replacement_days = settings.replacement_days | default: 7
+  assign replacement_days = settings.replacement_days
   assign replacement_label = 'bhotaala.promises.replacement' | t: days: replacement_days
 
   assign delivery_label = settings.delivery_estimate
