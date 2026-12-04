@@ -1,101 +1,181 @@
 {%- doc -%}
-  One clip in the "See it in Action" section: a short product video with a numbered label.
-  The video usually comes from a product metafield (connected as a dynamic source), so each
-  product shows its own clips. Renders nothing when the product has no video for this tile.
-  Settings are read from `block.settings`.
+  One step of the "See it in Action" showcase (what's in the box, set up, how to use).
+  Media: the step video, else the step image, else (when the section allows it) one of the
+  product's own photos. Text: the step text, else the description section whose heading
+  matches one of the step's keywords (e.g. "What's in the box"). Video, image and text are
+  usually connected to product metafields, so every product shows its own steps.
+
+  Renders two marked parts (tab and panel) that the section stitches together;
+  `__N__` is replaced by the step number. Renders nothing when the step has no media and no text.
 
   @example
   {% content_for 'blocks' %}
 {%- enddoc -%}
 
 {%- liquid
-  assign video = block.settings.video
-  assign label = block.settings.label
-  assign caption_id = 'ActionVideo-' | append: block.id
+  assign s = block.settings
+  assign product = closest.product
+  assign step_id = 'ActionStep-' | append: section.id | append: '-' | append: block.id
+
+  assign video = s.video
+  assign image = s.image
+  if video == blank and image == blank and section.settings.use_product_photos
+    assign photo_index = s.photo_position | minus: 1
+    assign image = product.media[photo_index].preview_image
+  endif
+  # Video sources, lightest first. Liquid lists the adaptive HLS stream and the 1080p MP4;
+  # Shopify also encodes a 720p MP4 with the same name pattern, tried before the 1080p file.
+  # The browser plays the first source it supports and moves on if one fails to load.
+  assign video_hls = blank
+  assign video_mp4 = blank
+  assign video_mp4_light = blank
+  if video != blank
+    assign video_hls = video.sources | where: 'mime_type', 'application/x-mpegURL' | first
+    assign video_mp4 = video.sources | where: 'mime_type', 'video/mp4' | first
+    if video_mp4.url contains '.HD-1080p-7.2Mbps-'
+      assign video_mp4_light = video_mp4.url | replace: '.HD-1080p-7.2Mbps-', '.HD-720p-4.5Mbps-'
+    endif
+  endif
+
+  # Text: step text, else the description section whose heading matches a keyword
+  assign text = s.text
+  if text == blank and s.description_keywords != blank
+    assign keywords = s.description_keywords | downcase | split: ','
+    assign parts = product.description | split: '<h3'
+    for part in parts
+      if forloop.first
+        continue
+      endif
+      assign heading_html = part | split: '</h3>' | first
+      assign heading_lower = heading_html | split: '>' | last | strip_html | strip | downcase
+      for keyword in keywords
+        assign keyword_clean = keyword | strip
+        if keyword_clean != blank and heading_lower contains keyword_clean
+          assign text = part | remove_first: heading_html | remove_first: '</h3>'
+          break
+        endif
+      endfor
+      if text != blank
+        break
+      endif
+    endfor
+  endif
+
+  assign title = s.title | default: s.label
+  assign image_alt = image.alt | default: title
 -%}
 
-{%- if video != blank -%}
-  <li class="action-video" {{ block.shopify_attributes }}>
-    <figure class="action-video__figure" {% if label != blank %}aria-labelledby="{{ caption_id }}"{% endif %}>
-      <div class="action-video__media">
-        {{
-          video
-          | video_tag:
-            image_size: '720x',
-            controls: true,
-            muted: true,
-            playsinline: true,
-            loop: true,
-            preload: 'none',
-            class: 'action-video__video'
-        }}
+{%- capture icon_svg -%}
+  <svg class="action-steps__icon" viewBox="0 0 20 20" width="20" height="20" fill="currentColor" aria-hidden="true">
+    {%- if s.icon == 'play' -%}
+      <path d="M6.5 4.2a.9.9 0 0 1 1.36-.78l8 5.06a.9.9 0 0 1 0 1.52l-8 5.06a.9.9 0 0 1-1.36-.76z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+    {%- else -%}
+      {%- render 'icon', icon: s.icon -%}
+    {%- endif -%}
+  </svg>
+{%- endcapture -%}
+
+{%- liquid
+  # A step only counts when it has its own data (video, image or text, usually from product
+  # metafields). Product-photo and description fallbacks only fill in around that data.
+  assign has_own_data = false
+  if s.video != blank or s.image != blank or s.text != blank
+    assign has_own_data = true
+  endif
+  assign media_shape = ''
+  if video != blank and video.aspect_ratio < 1
+    assign media_shape = ' action-steps__media--portrait'
+  elsif video == blank and image != blank and image.aspect_ratio < 1
+    assign media_shape = ' action-steps__media--portrait'
+  endif
+-%}
+
+{%- if has_own_data -%}
+  <!--as:tab-->
+  <button
+    type="button"
+    role="tab"
+    class="action-steps__tab"
+    id="{{ step_id }}-tab"
+    aria-controls="{{ step_id }}"
+    aria-selected="false"
+    tabindex="-1"
+  >
+    {{ icon_svg }}
+    <span class="action-steps__tab-label"><span class="action-steps__tab-num">__N__.</span> {{ s.label | escape }}</span>
+  </button>
+  <!--/as:tab-->
+
+  <!--as:panel-->
+  <div
+    class="action-steps__panel{% if video == blank and image == blank %} action-steps__panel--text-only{% endif %}{% if media_shape != blank %} action-steps__panel--portrait{% endif %}"
+    role="tabpanel"
+    id="{{ step_id }}"
+    aria-labelledby="{{ step_id }}-tab"
+    tabindex="0"
+    {{ block.shopify_attributes }}
+  >
+    {%- if video != blank or image != blank -%}
+      <div class="action-steps__media{{ media_shape }}">
+        {%- if video != blank -%}
+          {%- comment -%} Muted loop; plays when the step is shown and the section is on screen (action-steps.js) {%- endcomment -%}
+          <video
+            class="action-steps__video"
+            controls
+            muted
+            loop
+            playsinline
+            preload="none"
+            poster="{{ video.preview_image | image_url: width: 1200 }}"
+            aria-label="{{ title | escape }}"
+          >
+            {%- if video_hls != blank -%}
+              <source src="{{ video_hls.url }}" type="application/x-mpegURL">
+            {%- endif -%}
+            {%- if video_mp4_light != blank -%}
+              <source src="{{ video_mp4_light }}" type="video/mp4">
+            {%- endif -%}
+            {%- if video_mp4 != blank -%}
+              <source src="{{ video_mp4.url }}" type="video/mp4">
+            {%- endif -%}
+          </video>
+        {%- else -%}
+          {{
+            image
+            | image_url: width: 1400
+            | image_tag:
+              widths: '480, 720, 960, 1200, 1400',
+              sizes: '(min-width: 1200px) 720px, (min-width: 990px) 58vw, 92vw',
+              loading: 'lazy',
+              alt: image_alt,
+              class: 'action-steps__image'
+          }}
+        {%- endif -%}
       </div>
-      {%- if label != blank -%}
-        <figcaption class="action-video__label" id="{{ caption_id }}">
-          <span class="action-video__step" aria-hidden="true"></span>
-          {{- label | escape -}}
-        </figcaption>
+    {%- endif -%}
+
+    <div class="action-steps__body">
+      <h3 class="action-steps__title">
+        <span class="action-steps__check" aria-hidden="true">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 10.5 3.2 3L15 6.5"/></svg>
+        </span>
+        <span class="visually-hidden">{{ 'bhotaala.action_steps.step' | t: number: '__N__' }}:</span>
+        {{ title | escape }}
+      </h3>
+      {%- if text != blank -%}
+        <div class="action-steps__text">{{ text }}</div>
       {%- endif -%}
-    </figure>
-  </li>
+      <button type="button" class="action-steps__next" data-action-next hidden>
+        {{- 'bhotaala.action_steps.next' | t -}}
+        <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true">
+          {%- render 'icon', icon: 'arrow' -%}
+        </svg>
+      </button>
+    </div>
+  </div>
+  <!--/as:panel-->
+
 {%- endif -%}
-
-{% stylesheet %}
-  .action-video {
-    min-width: 0;
-    counter-increment: action-video;
-    scroll-snap-align: start;
-  }
-
-  .action-video__figure {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    margin: 0;
-  }
-
-  .action-video__media {
-    overflow: hidden;
-    aspect-ratio: var(--action-video-ratio, 9 / 16);
-    border-radius: 16px;
-    background-color: var(--color-foreground);
-  }
-
-  .action-video__video {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .action-video__label {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-family: var(--font-accent--family);
-    font-weight: var(--font-accent--weight);
-    font-size: 1rem;
-    line-height: 1.25;
-    overflow-wrap: anywhere;
-  }
-
-  /* Step number from the clip's position, so skipped clips never leave a gap */
-  .action-video__step {
-    display: grid;
-    flex-shrink: 0;
-    place-items: center;
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    background-color: var(--brand-accent);
-    color: var(--brand-on-accent);
-    font-size: 0.8125rem;
-  }
-
-  .action-video__step::before {
-    content: counter(action-video);
-  }
-{% endstylesheet %}
 
 {% schema %}
 {
@@ -108,10 +188,56 @@
       "label": "t:bhotaala.blocks.action_video.label"
     },
     {
+      "type": "select",
+      "id": "icon",
+      "label": "t:bhotaala.blocks.action_video.icon",
+      "options": [
+        { "value": "box", "label": "t:bhotaala.blocks.action_video.icon_box" },
+        { "value": "stopwatch", "label": "t:bhotaala.blocks.action_video.icon_stopwatch" },
+        { "value": "play", "label": "t:bhotaala.blocks.action_video.icon_play" },
+        { "value": "lightning_bolt", "label": "t:bhotaala.blocks.action_video.icon_bolt" },
+        { "value": "check_box", "label": "t:bhotaala.blocks.action_video.icon_check" },
+        { "value": "star", "label": "t:bhotaala.blocks.action_video.icon_star" }
+      ],
+      "default": "box"
+    },
+    {
       "type": "video",
       "id": "video",
       "label": "t:bhotaala.blocks.action_video.video",
       "info": "t:bhotaala.blocks.action_video.video_info"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:bhotaala.blocks.action_video.image",
+      "info": "t:bhotaala.blocks.action_video.image_info"
+    },
+    {
+      "type": "range",
+      "id": "photo_position",
+      "label": "t:bhotaala.blocks.action_video.photo_position",
+      "info": "t:bhotaala.blocks.action_video.photo_position_info",
+      "min": 1,
+      "max": 8,
+      "step": 1,
+      "default": 1
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:bhotaala.blocks.action_video.title"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:bhotaala.blocks.action_video.text"
+    },
+    {
+      "type": "text",
+      "id": "description_keywords",
+      "label": "t:bhotaala.blocks.action_video.description_keywords",
+      "info": "t:bhotaala.blocks.action_video.description_keywords_info"
     }
   ]
 }

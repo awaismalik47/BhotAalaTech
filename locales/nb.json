@@ -84,6 +84,11 @@
     },
     "product_tabs": {
       "label": "Product details"
+    },
+    "action_steps": {
+      "next": "Next step",
+      "step": "Step {{ number }}",
+      "thumbs_label": "Steps"
     }
   },
   "blocks": {

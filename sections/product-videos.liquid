@@ -1,94 +1,480 @@
 {% comment %}
   Section contract.
-  "See it in Action" row on the product page: up to three short clips (what is in the box,
-  set-up, how to use). Each clip block is usually connected to a product video metafield, so
-  every product shows its own videos. Clips without a video are skipped, and the whole section
-  renders nothing when the product has none. Swipeable row on mobile, three columns on desktop.
+  "See it in Action" on the product page: a 3-step showcase (what's in the box, set up, how to
+  use). Step tabs on top, the active step's photo or video with its title, text and a
+  "Next step" button in a card. Each step is a block whose
+  video, image and text are usually connected to product metafields; missing images can fall
+  back to the product's own photos, and missing text to the matching description section.
+  The block output is split server-side into tabs and panels, so the markup does
+  not depend on JavaScript; without it every step is shown in order.
   @example
-  <!-- Product template → "See it in Action", each clip's Video connected to a product metafield -->
+  <!-- Product template → "See it in Action", below the product details -->
 {% endcomment %}
 
-{%- capture clips -%}
+{%- capture steps -%}
   {%- content_for 'blocks' -%}
 {%- endcapture -%}
 
 {%- liquid
-  # Clips render empty when their video is missing; keep the editor showing the section so it can be set up
-  assign has_clips = false
-  if clips contains 'action-video__video'
-    assign has_clips = true
-  endif
-  assign heading_id = 'ProductVideos-' | append: section.id
+  assign root_id = 'ActionSteps-' | append: section.id
+  assign tabs = ''
+  assign panels = ''
+  assign step_count = 0
 
-  if section.settings.background_color != blank
-    render 'contrast-override', background_color: section.settings.background_color, section_id: section.id
-  endif
+  assign chunks = steps | split: '<!--as:tab-->'
+  for chunk in chunks
+    unless chunk contains '<!--/as:tab-->'
+      continue
+    endunless
+    assign step_count = step_count | plus: 1
+    assign number = step_count | append: ''
+
+    assign tab = chunk | split: '<!--/as:tab-->' | first
+    assign panel = chunk | split: '<!--as:panel-->' | last | split: '<!--/as:panel-->' | first
+
+    if step_count == 1
+      assign tab = tab | replace_first: 'aria-selected="false"', 'aria-selected="true"' | replace_first: 'tabindex="-1"', 'tabindex="0"'
+    endif
+
+    assign tabs = tabs | append: tab | replace: '__N__', number
+    assign panels = panels | append: panel | replace: '__N__', number
+  endfor
 -%}
 
-{%- if has_clips or request.design_mode -%}
-  <div
-    class="section-background{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}"
-  ></div>
-  <section
-    class="section section--page-width spacing-style product-videos{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}"
-    style="{% render 'spacing-style', settings: section.settings %} --action-video-ratio: {{ section.settings.aspect_ratio }};"
-    {% if section.settings.heading != blank %}
-      aria-labelledby="{{ heading_id }}"
-    {% endif %}
-  >
-    {%- if section.settings.heading != blank -%}
-      <h2 class="product-videos__heading h3" id="{{ heading_id }}">{{ section.settings.heading | escape }}</h2>
-    {%- endif -%}
+{%- comment -%} Only products whose steps have real data (metafields) show the section {%- endcomment -%}
+{%- if step_count > 0 or request.design_mode -%}
+  <div class="section section--page-width spacing-style" style="{% render 'spacing-style', settings: section.settings %}">
+    <action-steps class="action-steps" aria-labelledby="{{ root_id }}-heading">
+      <header class="action-steps__header">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="action-steps__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+        <h2 class="action-steps__heading" id="{{ root_id }}-heading">
+          {{- section.settings.heading | escape }}
+          {% if section.settings.heading_highlight != blank -%}
+            <span class="action-steps__highlight">{{ section.settings.heading_highlight | escape }}</span>
+          {%- endif -%}
+        </h2>
+      </header>
 
-    {%- if has_clips -%}
-      <ol class="product-videos__list" role="list">
-        {{ clips }}
-      </ol>
-    {%- else -%}
-      <p class="product-videos__empty">{{ 'bhotaala.product_videos.editor_empty' | t }}</p>
-    {%- endif -%}
-  </section>
+      {%- if step_count > 0 -%}
+        <div class="action-steps__tabs" role="tablist" aria-labelledby="{{ root_id }}-heading" ref="tablist">
+          {{ tabs }}
+        </div>
+
+        <div class="action-steps__card">
+          {{ panels }}
+        </div>
+
+      {%- else -%}
+        <p class="action-steps__empty">{{ 'bhotaala.product_videos.editor_empty' | t }}</p>
+      {%- endif -%}
+    </action-steps>
+  </div>
+  <script src="{{ 'action-steps.js' | asset_url }}" type="module" fetchpriority="low"></script>
 {%- endif -%}
 
 {% stylesheet %}
-  .product-videos {
+  .action-steps {
+    --steps-lime: var(--brand-accent);
+    --steps-ink: #111315;
+    --steps-green: var(--brand-accent-ink);
+
+    position: relative;
+    isolation: isolate;
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    align-items: center;
+    gap: 22px;
+    padding: 32px 16px 28px;
+    overflow: hidden;
+    border-radius: 28px;
+    background:
+      radial-gradient(60% 55% at 0% 0%, rgb(var(--brand-accent-rgb) / 0.28), transparent 70%),
+      radial-gradient(45% 50% at 100% 0%, rgb(var(--brand-accent-rgb) / 0.2), transparent 70%),
+      radial-gradient(40% 45% at 100% 100%, rgb(var(--brand-accent-rgb) / 0.26), transparent 70%),
+      linear-gradient(180deg, #f7fbee, #f2f7e8);
   }
 
-  .product-videos__heading {
-    margin: 0;
+  /* Soft wave shapes in the corners, as in the reference */
+  .action-steps::before,
+  .action-steps::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    border-radius: 50%;
+    background: rgb(var(--brand-accent-rgb) / 0.18);
+    filter: blur(2px);
   }
 
-  /* Swipeable row; each clip peeks so the row reads as scrollable */
-  .product-videos__list {
-    display: grid;
-    grid-auto-columns: min(68vw, 280px);
-    grid-auto-flow: column;
-    gap: 14px;
+  .action-steps::before {
+    inset-block-start: -120px;
+    inset-inline-end: -80px;
+    width: 340px;
+    height: 220px;
+    rotate: -14deg;
+  }
+
+  .action-steps::after {
+    inset-block-end: -110px;
+    inset-inline-start: -90px;
+    width: 320px;
+    height: 200px;
+    rotate: 12deg;
+  }
+
+  .action-steps__header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+  }
+
+  .action-steps__eyebrow {
+    position: relative;
     margin: 0;
-    padding: 0;
-    counter-reset: action-video;
+    padding: 5px 18px;
+    border-radius: 999px;
+    background-color: rgb(var(--brand-accent-rgb) / 0.45);
+    color: var(--steps-ink);
+    font-family: var(--font-accent--family);
+    font-weight: var(--font-accent--weight);
+    font-size: 0.9375rem;
+  }
+
+  .action-steps__heading {
+    margin: 0;
+    color: var(--steps-ink);
+    font-family: var(--font-accent--family);
+    font-weight: var(--font-accent--weight);
+    font-size: clamp(1.5rem, 3.4vw, 2.5rem);
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  .action-steps__highlight {
+    position: relative;
+    color: var(--steps-green);
+    white-space: nowrap;
+  }
+
+  .action-steps__highlight::after {
+    content: '';
+    position: absolute;
+    inset-inline: 38% -2%;
+    inset-block-end: -6px;
+    height: 5px;
+    border-radius: 999px;
+    background-color: var(--steps-lime);
+    rotate: -2deg;
+  }
+
+  /* Step tabs: one track, the active step is a lime pill */
+  .action-steps__tabs {
+    display: none;
+    gap: 4px;
+    max-width: 100%;
+    padding: 5px;
     overflow-x: auto;
-    list-style: none;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: thin;
+    border: 1px solid rgb(var(--brand-accent-rgb) / 0.5);
+    border-radius: 999px;
+    background-color: rgb(255 255 255 / 0.8);
+    scrollbar-width: none;
   }
 
-  @media screen and (min-width: 990px) {
-    .product-videos__list {
+  .action-steps__tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .action-steps[data-enhanced] .action-steps__tabs {
+    display: flex;
+  }
+
+  /* Phones: three equal buttons, icon above a two-line label, nothing scrolls sideways */
+  @media screen and (max-width: 749px) {
+    .action-steps[data-enhanced] .action-steps__tabs {
+      display: grid;
       grid-auto-columns: minmax(0, 1fr);
-      gap: 20px;
-      max-width: 1040px;
-      overflow: visible;
+      grid-auto-flow: column;
+      width: 100%;
+      border-radius: 22px;
+    }
+
+    .action-steps__tab {
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+      min-width: 0;
+      min-height: 64px;
+      padding: 8px 4px;
+      border-radius: 18px;
+      font-size: 0.75rem;
+      line-height: 1.2;
+      text-align: center;
+      white-space: normal;
+    }
+
+    .action-steps__tab-label {
+      display: block;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+      text-wrap: balance;
+    }
+
+    .action-steps__tab-num {
+      display: none;
     }
   }
 
-  .product-videos__empty {
+  .action-steps__tab {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 8px 20px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: rgb(var(--color-foreground-rgb) / var(--opacity-80));
+    font-family: var(--font-accent--family);
+    font-weight: var(--font-accent--weight);
+    font-size: 0.9375rem;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 180ms ease-out, color 180ms ease-out, box-shadow 180ms ease-out;
+  }
+
+  .action-steps__tab .action-steps__icon {
+    color: var(--steps-green);
+  }
+
+  .action-steps__tab[aria-selected='true'] {
+    background-color: var(--steps-lime);
+    color: var(--steps-ink);
+    box-shadow: 0 8px 18px -8px rgb(var(--brand-accent-rgb) / 1);
+  }
+
+  .action-steps__tab[aria-selected='true'] .action-steps__icon {
+    color: var(--steps-ink);
+  }
+
+  .action-steps__tab:focus-visible {
+    outline: 2px solid var(--steps-ink);
+    outline-offset: 2px;
+  }
+
+  /* The active step in a white card */
+  .action-steps__card {
+    display: grid;
+    gap: 16px;
+    width: 100%;
+    max-width: 1180px;
+    padding: 12px;
+    border: 1px solid rgb(255 255 255 / 0.9);
+    border-radius: 24px;
+    background-color: rgb(255 255 255 / 0.88);
+    box-shadow: 0 24px 50px -30px rgb(17 19 21 / 0.35);
+  }
+
+  .action-steps__panel {
+    display: grid;
+    gap: 16px;
+  }
+
+  .action-steps__panel[hidden] {
+    display: none;
+  }
+
+  .action-steps__panel:focus-visible {
+    outline: 2px solid var(--steps-green);
+    outline-offset: 4px;
+    border-radius: 16px;
+  }
+
+  .action-steps__media {
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    border-radius: 18px;
+    background-color: #eef3e4;
+  }
+
+  /* Tall phone videos: a portrait frame instead of cropping them into a wide one */
+  .action-steps__media--portrait {
+    aspect-ratio: 4 / 5;
+    max-height: 70svh;
+    margin-inline: auto;
+    width: 100%;
+  }
+
+  .action-steps__image,
+  .action-steps__video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .action-steps__body {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 6px 8px 8px;
+  }
+
+  .action-steps__title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    color: var(--steps-ink);
+    font-family: var(--font-accent--family);
+    font-weight: var(--font-accent--weight);
+    font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+    line-height: 1.2;
+  }
+
+  .action-steps__check {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background-color: var(--steps-lime);
+    color: var(--steps-ink);
+  }
+
+  .action-steps__text {
+    color: rgb(var(--color-foreground-rgb) / var(--opacity-80));
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+
+  .action-steps__text > :first-child {
+    margin-block-start: 0;
+  }
+
+  .action-steps__text > :last-child {
+    margin-block-end: 0;
+  }
+
+  .action-steps__text ul {
+    display: grid;
+    gap: 10px;
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .action-steps__text li {
+    position: relative;
+    padding-inline-start: 34px;
+    color: var(--steps-ink);
+  }
+
+  /* Lime check bullets */
+  .action-steps__text li::before {
+    content: '';
+    position: absolute;
+    inset-block-start: 0.05em;
+    inset-inline-start: 0;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23111315' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5.5 10.5 3 3 6-7'/%3E%3C/svg%3E") center / 14px no-repeat,
+      var(--steps-lime);
+  }
+
+  .action-steps__next {
+    display: inline-flex;
+    align-self: flex-end;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+    margin-block-start: auto;
+    padding-inline: 24px;
+    border: 0;
+    border-radius: 999px;
+    background-color: var(--steps-ink);
+    color: #ffffff;
+    font-family: var(--font-accent--family);
+    font-weight: var(--font-accent--weight);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 180ms ease-out, color 180ms ease-out;
+  }
+
+  .action-steps__next svg {
+    color: var(--steps-lime);
+  }
+
+  .action-steps__next:hover {
+    background-color: var(--steps-lime);
+    color: var(--steps-ink);
+  }
+
+  .action-steps__next:hover svg {
+    color: var(--steps-ink);
+  }
+
+  .action-steps__next:focus-visible {
+    outline: 2px solid var(--steps-green);
+    outline-offset: 3px;
+  }
+
+  .action-steps__next svg:dir(rtl) {
+    scale: -1 1;
+  }
+
+  .action-steps__empty {
     margin: 0;
     color: var(--brand-muted);
+  }
+
+  /* Tablet and desktop: media beside the text */
+  @media screen and (min-width: 750px) {
+    .action-steps {
+      padding: 40px 32px 32px;
+    }
+  }
+
+  @media screen and (min-width: 990px) {
+    .action-steps__panel {
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      align-items: stretch;
+      gap: 28px;
+    }
+
+    .action-steps__panel--portrait {
+      grid-template-columns: minmax(0, 0.75fr) minmax(0, 1fr);
+    }
+
+    .action-steps__media--portrait {
+      max-height: 560px;
+    }
+
+    .action-steps__panel--text-only {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .action-steps__body {
+      justify-content: center;
+      padding: 24px 20px 12px 0;
+    }
+
+    .action-steps__body:dir(rtl) {
+      padding: 24px 0 12px 20px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .action-steps__tab,
+    .action-steps__next {
+      transition: none;
+    }
   }
 {% endstylesheet %}
 
@@ -99,7 +485,7 @@
   "enabled_on": {
     "templates": ["product"]
   },
-  "max_blocks": 3,
+  "max_blocks": 4,
   "blocks": [
     {
       "type": "_action-video"
@@ -108,25 +494,28 @@
   "settings": [
     {
       "type": "text",
-      "id": "heading",
-      "label": "t:bhotaala.sections.product_videos.heading",
+      "id": "eyebrow",
+      "label": "t:bhotaala.sections.product_videos.eyebrow",
       "default": "See it in Action"
     },
     {
-      "type": "select",
-      "id": "aspect_ratio",
-      "label": "t:bhotaala.sections.product_videos.aspect_ratio",
-      "options": [
-        { "value": "9 / 16", "label": "t:bhotaala.sections.product_videos.ratio_portrait" },
-        { "value": "1 / 1", "label": "t:bhotaala.sections.product_videos.ratio_square" },
-        { "value": "16 / 9", "label": "t:bhotaala.sections.product_videos.ratio_landscape" }
-      ],
-      "default": "9 / 16"
+      "type": "text",
+      "id": "heading",
+      "label": "t:bhotaala.sections.product_videos.heading",
+      "default": "Easy to Use in"
     },
     {
-      "type": "color",
-      "id": "background_color",
-      "label": "t:settings.background_color"
+      "type": "text",
+      "id": "heading_highlight",
+      "label": "t:bhotaala.sections.product_videos.heading_highlight",
+      "default": "3 Simple Steps"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_product_photos",
+      "label": "t:bhotaala.sections.product_videos.use_product_photos",
+      "info": "t:bhotaala.sections.product_videos.use_product_photos_info",
+      "default": false
     },
     {
       "type": "header",
@@ -157,9 +546,18 @@
     {
       "name": "t:bhotaala.sections.product_videos.name",
       "blocks": {
-        "in_box": { "type": "_action-video", "settings": { "label": "What is in the box" } },
-        "setup": { "type": "_action-video", "settings": { "label": "Set up in a minute" } },
-        "how_to": { "type": "_action-video", "settings": { "label": "How to use" } }
+        "in_box": {
+          "type": "_action-video",
+          "settings": { "label": "What's in the Box", "title": "What's in the Box?", "icon": "box", "photo_position": 1, "description_keywords": "box" }
+        },
+        "setup": {
+          "type": "_action-video",
+          "settings": { "label": "Set Up in a Minute", "title": "Set Up in a Minute", "icon": "stopwatch", "photo_position": 2, "description_keywords": "set up, setup, getting started" }
+        },
+        "how_to": {
+          "type": "_action-video",
+          "settings": { "label": "How to Use", "title": "How to Use", "icon": "play", "photo_position": 3, "description_keywords": "how to use, how to, usage" }
+        }
       },
       "block_order": ["in_box", "setup", "how_to"]
     }

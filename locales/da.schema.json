@@ -200,7 +200,22 @@
         "name": "Action clip",
         "label": "Label",
         "video": "Video",
-        "video_info": "Connect this to a product video metafield (the database icon) so each product shows its own clip. Clips without a video are hidden."
+        "video_info": "Connect this to a product video metafield (the database icon) so each product shows its own clip. Clips without a video are hidden.",
+        "icon": "Icon",
+        "icon_box": "Box",
+        "icon_stopwatch": "Stopwatch",
+        "icon_play": "Play",
+        "icon_bolt": "Lightning bolt",
+        "icon_check": "Check",
+        "icon_star": "Star",
+        "image": "Image",
+        "image_info": "Used when there is no video. Connect to a product metafield (Step 1/2/3 image).",
+        "photo_position": "Fallback product photo",
+        "photo_position_info": "Which product photo to show when the step has no video or image (1 = main photo).",
+        "title": "Title",
+        "text": "Text",
+        "description_keywords": "Description heading keywords",
+        "description_keywords_info": "When Text is empty, shows the description section whose heading contains one of these words (comma separated)."
       },
       "payment_methods": {
         "name": "Payment methods",
@@ -282,7 +297,11 @@
         "aspect_ratio": "Video shape",
         "ratio_portrait": "Portrait (9:16)",
         "ratio_square": "Square",
-        "ratio_landscape": "Landscape (16:9)"
+        "ratio_landscape": "Landscape (16:9)",
+        "eyebrow": "Label",
+        "heading_highlight": "Highlighted words",
+        "use_product_photos": "Use product photos for steps without media",
+        "use_product_photos_info": "Steps with no video or image show one of the product's own photos."
       },
       "product_tabs": {
         "name": "Product tabs",
