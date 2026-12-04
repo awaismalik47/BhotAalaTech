@@ -870,7 +870,9 @@
         "card_offers": {
           "type": "_image-card",
           "settings": {
-            "link": "shopify://collections/trending-gadgets"
+            "link": "shopify://collections/trending-gadgets",
+            "image": "shopify://shop_images/Special_Offers_Discounts.png",
+            "image_mobile": "shopify://shop_images/Special_Offers_Discounts_Mobile.png"
           }
         }
       },
