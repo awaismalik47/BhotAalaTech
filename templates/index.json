@@ -422,12 +422,22 @@
             "text": "Lahore 1–2 days · Other cities 2–4 days"
           },
           "blocks": {}
+        },
+        "trust_open_parcel": {
+          "type": "_trust-item",
+          "settings": {
+            "icon": "box",
+            "title": "Open Parcel, Then Pay",
+            "text": "Check your order before you pay the rider"
+          },
+          "blocks": {}
         }
       },
       "block_order": [
         "trust_cod",
         "trust_warranty",
-        "trust_delivery"
+        "trust_delivery",
+        "trust_open_parcel"
       ],
       "name": "Trust bar",
       "settings": {

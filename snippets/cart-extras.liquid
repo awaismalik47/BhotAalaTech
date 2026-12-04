@@ -92,6 +92,8 @@
     <p class="cart-extras__trust">
       {%- if days > 0 -%}
         {{ 'bhotaala.promises.cart_trust' | t: days: days }}
+      {%- elsif settings.show_open_parcel -%}
+        {{ 'bhotaala.promises.cart_trust_open_parcel' | t }}
       {%- else -%}
         {{ 'bhotaala.promises.cod' | t }}
       {%- endif -%}

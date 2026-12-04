@@ -282,7 +282,7 @@
                 "show_original": true,
                 "show_warranty": true,
                 "show_replacement": true,
-                "show_open_parcel": false,
+                "show_open_parcel": true,
                 "show_delivery": false
               },
               "blocks": {}

@@ -154,7 +154,7 @@
     "whatsapp_text_color": "#0A0A0A",
     "free_delivery_threshold": 0,
     "replacement_days": 0,
-    "show_open_parcel": false,
+    "show_open_parcel": true,
     "brand_accent_text_color": "#3F6212",
     "whatsapp_number": "923274029736",
     "store_phone": "0327 4029736"

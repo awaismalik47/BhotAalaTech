@@ -33,7 +33,8 @@
       "free_delivery_unlocked": "You've unlocked free delivery!",
       "free_delivery_progress": "Free delivery progress",
       "percent_off": "-{{ percent }}%",
-      "cart_savings": "You are saving {{ amount }} on this order"
+      "cart_savings": "You are saving {{ amount }} on this order",
+      "cart_trust_open_parcel": "Cash on Delivery · Open parcel before you pay"
     },
     "header": {
       "whatsapp_label": "Order on WhatsApp",
