@@ -1,6 +1,7 @@
 {%- doc -%}
   "Save Rs. X" pill for the selected variant: compare-at price minus price, formatted with
-  `money`. Renders only when the saving is positive; refreshes when the variant changes.
+  `money`. The "Deal" style shows a red "43% off" pill with an optional label beside it
+  instead. Renders only when the saving is positive; refreshes when the variant changes.
 {%- enddoc -%}
 
 {%- liquid
@@ -20,7 +21,12 @@
     {% if saving <= 0 %}hidden{% endif %}
     {{ block.shopify_attributes }}
   >
-    {%- if saving > 0 -%}
+    {%- if saving > 0 and block.settings.style == 'deal' -%}
+      <span class="savings__deal-pill">{{ 'bhotaala.promises.percent_off_text' | t: percent: percent }}</span>
+      {%- if block.settings.deal_label != blank -%}
+        <span class="savings__deal-label">{{ block.settings.deal_label | escape }}</span>
+      {%- endif -%}
+    {%- elsif saving > 0 -%}
       <span class="savings__pill">
         {{- 'bhotaala.promises.save' | t: amount: saving_money -}}
         {%- if block.settings.show_percent %}
@@ -46,8 +52,17 @@
       "default": "filled",
       "options": [
         { "value": "filled", "label": "t:bhotaala.blocks.savings.style_filled" },
-        { "value": "outline", "label": "t:bhotaala.blocks.savings.style_outline" }
+        { "value": "outline", "label": "t:bhotaala.blocks.savings.style_outline" },
+        { "value": "deal", "label": "t:bhotaala.blocks.savings.style_deal" }
       ]
+    },
+    {
+      "type": "text",
+      "id": "deal_label",
+      "label": "t:bhotaala.blocks.savings.deal_label",
+      "info": "t:bhotaala.blocks.savings.deal_label_info",
+      "default": "Special offer",
+      "visible_if": "{{ block.settings.style == 'deal' }}"
     },
     { "type": "checkbox", "id": "show_percent", "label": "t:bhotaala.blocks.savings.show_percent", "default": false }
   ],

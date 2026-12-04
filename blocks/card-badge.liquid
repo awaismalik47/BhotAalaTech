@@ -2,7 +2,8 @@
   Pill row above a product card's photo, so no label covers the image. On the left: a coloured
   label, e.g. "Wireless" or "Gaming", from the product's `custom.badge` metafield or the first
   product tag that matches the block's tag list (`Tag` or `Tag=Label` per line). On the right:
-  the sale percentage, or "Sold out". The row keeps its height when empty so card photos line
+  the sale percentage (unless turned off, e.g. when the Savings block shows it), or "Sold out".
+  The row keeps its height when empty so card photos line
   up across a grid row. The gallery's own corner badges are skipped on cards that have this row.
 
   @example
@@ -46,7 +47,7 @@
     {%- endif -%}
     {%- if product.available == false -%}
       <span class="card-badge card-badge--status card-badge--sold-out">{{ 'content.product_badge_sold_out' | t }}</span>
-    {%- elsif on_sale -%}
+    {%- elsif on_sale and block.settings.show_sale -%}
       <span class="card-badge card-badge--status card-badge--sale">
         <span class="visually-hidden">{{ 'content.product_badge_sale' | t }}</span>
         {{- 'bhotaala.promises.percent_off' | t: percent: sale_percent -}}
@@ -67,6 +68,13 @@
       "label": "t:bhotaala.blocks.card_badge.tags",
       "info": "t:bhotaala.blocks.card_badge.tags_info",
       "default": "Trending\nBest Seller\nGaming\nSilent Mouse=Silent\nBluetooth Mouse=Bluetooth\nBluetooth Keyboard=Bluetooth\nWireless Mouse=Wireless\nWireless Keyboard=Wireless\nRGB Keyboard=RGB\nHeadset with Mic=With mic\nPresentation Remote=Presenter\nWired Keyboard=Wired\nWired Mouse=Wired"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sale",
+      "label": "t:bhotaala.blocks.card_badge.show_sale",
+      "info": "t:bhotaala.blocks.card_badge.show_sale_info",
+      "default": true
     }
   ]
 }

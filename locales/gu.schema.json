@@ -37,7 +37,9 @@
         "image_skeleton": "Show a loading shimmer behind images",
         "image_skeleton_info": "A soft grey placeholder shows until each photo has loaded.",
         "defer_sections": "Render lower homepage sections on scroll",
-        "defer_sections_info": "The browser skips layout work for sections far below the screen until shoppers scroll near them. Makes the first screen ready sooner on slower phones."
+        "defer_sections_info": "The browser skips layout work for sections far below the screen until shoppers scroll near them. Makes the first screen ready sooner on slower phones.",
+        "card_sale_fraction": "Raised decimals on sale prices in product cards",
+        "card_sale_fraction_info": "Shows sale prices like Rs.2,150 with small raised decimals, as many marketplaces do."
       },
       "whatsapp": {
         "name": "WhatsApp",
@@ -108,7 +110,10 @@
         "style_filled": "Filled accent",
         "style_outline": "Outline",
         "show_percent": "Also show percentage",
-        "info": "Shows the amount saved (compare-at price minus price). Hidden when there's no saving."
+        "info": "Shows the amount saved (compare-at price minus price). Hidden when there's no saving.",
+        "style_deal": "Deal (% off pill and label)",
+        "deal_label": "Deal label",
+        "deal_label_info": "Shown in red next to the % off pill. Only say \"Limited time deal\" when the sale really has an end date."
       },
       "countdown": {
         "name": "Countdown",
@@ -187,7 +192,9 @@
       "card_badge": {
         "name": "Card badge",
         "tags": "Tags to show",
-        "tags_info": "One per line, first match wins. Write Tag or Tag=Label, e.g. Wireless Mouse=Wireless. A product metafield custom.badge overrides this."
+        "tags_info": "One per line, first match wins. Write Tag or Tag=Label, e.g. Wireless Mouse=Wireless. A product metafield custom.badge overrides this.",
+        "show_sale": "Show sale % pill",
+        "show_sale_info": "Turn off when the Savings block on the card already shows the discount."
       },
       "trust_item": {
         "name": "Promise",

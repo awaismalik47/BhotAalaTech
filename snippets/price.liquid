@@ -72,6 +72,25 @@
     assign price_min = price_min | money
     assign price_max = price_max | money
   endif
+
+  # Product cards: sale price with raised decimals ("Rs.2,150" + small "00") when the theme
+  # setting is on. Formats that don't end in two decimals keep the plain price.
+  capture sale_price_markup
+    echo price
+  endcapture
+  if is_product_card and show_compare_price and settings.brand_card_sale_fraction
+    assign plain_price = price | strip_html
+    assign separator_index = plain_price | size | minus: 3
+    assign separator = plain_price | slice: separator_index, 1
+    if separator == '.' or separator == ','
+      assign price_whole = plain_price | slice: 0, separator_index
+      assign price_fraction = plain_price | slice: -2, 2
+      capture sale_price_markup
+        echo '<span class="visually-hidden">' | append: plain_price | append: '</span>'
+        echo '<span aria-hidden="true">' | append: price_whole | append: '<sup class="price__fraction">' | append: price_fraction | append: '</sup></span>'
+      endcapture
+    endif
+  endif
 -%}
 
 <div ref="priceContainer">
@@ -93,7 +112,7 @@
       {% if show_sale_price_first %}
         <span class="price-item__group price">
           <span class="visually-hidden">{{ 'content.price_sale' | t }}&nbsp;</span>
-          <bdi>{{ price | default: '&nbsp;' }}</bdi>
+          <bdi>{{ sale_price_markup | default: '&nbsp;' }}</bdi>
         </span>
         <span class="price-item__group price-item--regular compare-at-price">
           <span class="visually-hidden">{{ 'content.price_regular' | t }}&nbsp;</span>
@@ -106,7 +125,7 @@
         </span>
         <span class="price-item__group price">
           <span class="visually-hidden">{{ 'content.price_sale' | t }}&nbsp;</span>
-          <bdi>{{ price | default: '&nbsp;' }}</bdi>
+          <bdi>{{ sale_price_markup | default: '&nbsp;' }}</bdi>
         </span>
       {% endif %}
     {% else %}

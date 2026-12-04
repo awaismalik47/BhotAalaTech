@@ -162,7 +162,8 @@
             "card_badge": {
               "type": "card-badge",
               "settings": {
-                "tags": "Trending\nBest Seller\nGaming\nSilent Mouse=Silent\nBluetooth Mouse=Bluetooth\nBluetooth Keyboard=Bluetooth\nWireless Mouse=Wireless\nWireless Keyboard=Wireless\nRGB Keyboard=RGB\nHeadset with Mic=With mic\nPresentation Remote=Presenter\nWired Keyboard=Wired\nWired Mouse=Wired"
+                "tags": "Trending\nBest Seller\nGaming\nSilent Mouse=Silent\nBluetooth Mouse=Bluetooth\nBluetooth Keyboard=Bluetooth\nWireless Mouse=Wireless\nWireless Keyboard=Wireless\nRGB Keyboard=RGB\nHeadset with Mic=With mic\nPresentation Remote=Presenter\nWired Keyboard=Wired\nWired Mouse=Wired",
+                "show_sale": false
               },
               "blocks": {}
             },
@@ -277,8 +278,9 @@
             "card_savings": {
               "type": "savings",
               "settings": {
-                "style": "filled",
-                "show_percent": false
+                "style": "deal",
+                "show_percent": false,
+                "deal_label": "Special offer"
               },
               "blocks": {}
             },
@@ -297,8 +299,8 @@
             "product_title_4nY4eT",
             "card_spec",
             "card_review",
-            "price_EzJzMm",
             "card_savings",
+            "price_EzJzMm",
             "card_cta"
           ]
         }

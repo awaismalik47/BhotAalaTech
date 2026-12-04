@@ -117,6 +117,47 @@
   letter-spacing: 0.02em;
 }
 
+/* Deal style: red "43% off" pill with a red label beside it */
+.savings--deal {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+
+.savings__deal-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background-color: #cc0c39;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.8125rem;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.savings__deal-label {
+  color: #cc0c39;
+  font-weight: 700;
+  font-size: 0.8125rem;
+  line-height: 1.2;
+}
+
+.product-card .savings__deal-pill,
+.product-card .savings__deal-label {
+  font-size: 0.75rem;
+}
+
+/* Sale price with raised decimals (snippets/price.liquid, product cards) */
+.price__fraction {
+  margin-inline-start: 1px;
+  font-size: 0.55em;
+  line-height: 0;
+  vertical-align: 0.75em;
+}
+
 /* ---------- product-type block ---------- */
 .product-type-pill {
   width: fit-content;
