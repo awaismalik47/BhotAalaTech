@@ -1,0 +1,227 @@
+/*
+ * Custom product-card blocks: card badges, savings pill, product type pill, card add-to-cart
+ * and Buy it now. Loaded on every page from layout/theme.liquid so cards inserted after load
+ * ("You may also like", quick add, filtering) are styled too; block stylesheets only reach
+ * the page when the block is in the first render.
+ */
+/* ---------- card-badge block ---------- */
+.card-badges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  min-height: 22px;
+}
+
+/* The row replaces the gallery's corner badges, so nothing sits on the photo */
+.product-card:has(.card-badges) .card-gallery .product-badges {
+  display: none;
+}
+
+.card-badge {
+  min-width: 0;
+  padding: 3px 10px;
+  overflow: hidden;
+  border-radius: 999px;
+  font-family: var(--font-accent--family);
+  font-weight: var(--font-accent--weight);
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card-badge--status {
+  flex: none;
+  margin-inline-start: auto;
+}
+
+.card-badge--sale {
+  background-color: #dc2626;
+  color: #ffffff;
+}
+
+.card-badge--sold-out {
+  background-color: #4b5563;
+  color: #ffffff;
+}
+
+/* Five vivid tones; each passes 4.5:1 text contrast */
+.card-badge--tone-0 {
+  background-color: #7c3aed;
+  color: #ffffff;
+}
+
+.card-badge--tone-1 {
+  background-color: #f59e0b;
+  color: #111315;
+}
+
+.card-badge--tone-2 {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+.card-badge--tone-3 {
+  background-color: #db2777;
+  color: #ffffff;
+}
+
+.card-badge--tone-4 {
+  background-color: #0f766e;
+  color: #ffffff;
+}
+
+/* ---------- savings block ---------- */
+.savings {
+  display: flex;
+}
+
+.savings[hidden] {
+  display: none;
+}
+
+.savings__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-family: var(--font-accent--family);
+  font-weight: var(--font-accent--weight);
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.savings--filled .savings__pill {
+  background-color: #111315;
+  color: var(--brand-accent);
+}
+
+.savings--outline .savings__pill {
+  border: 1px solid var(--brand-accent-ink);
+  color: var(--brand-accent-ink);
+}
+
+.savings__percent {
+  opacity: 0.75;
+}
+
+/* Compact pill inside product cards */
+.product-card .savings__pill {
+  padding: 2px 10px;
+  font-size: 0.6875rem;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- product-type block ---------- */
+.product-type-pill {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background-color: #7c3aed;
+  color: #ffffff;
+  font-family: var(--font-accent--family);
+  font-weight: var(--font-accent--weight);
+  font-size: 0.8125rem;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- card-add-to-cart block ---------- */
+.card-cta {
+  position: relative;
+  z-index: var(--layer-raised);
+  margin-block-start: auto;
+}
+
+.card-cta__row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.card-cta__form {
+  flex-shrink: 0;
+}
+
+/* Round cart button; the text label is kept for assistive tech */
+.card-cta .card-cta__button {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: var(--brand-accent);
+  color: var(--brand-on-accent);
+  font-size: 0;
+  line-height: 0;
+}
+
+/* Extend the tap area to 44px without enlarging the button */
+.card-cta .card-cta__button::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+}
+
+.card-cta .card-cta__button .add-to-cart-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.card-cta__buy-now,
+.card-cta__choose {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 40px;
+  padding-inline: 10px;
+  border: 1px solid var(--color-foreground);
+  border-radius: 999px;
+  background-color: var(--color-foreground);
+  color: var(--color-background);
+  font-family: var(--font-accent--family);
+  font-weight: var(--font-accent--weight);
+  font-size: 0.8125rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.card-cta__choose {
+  width: 100%;
+  background-color: transparent;
+  color: var(--color-foreground);
+}
+
+.card-cta__buy-now:hover {
+  background-color: rgb(var(--color-foreground-rgb) / var(--opacity-85));
+}
+
+.card-cta__choose:hover {
+  background-color: var(--color-foreground);
+  color: var(--color-background);
+}
+
+.card-cta__sold-out {
+  margin: 0;
+  color: var(--brand-muted);
+  font-size: 0.8125rem;
+}
+
+.card-cta :is(.card-cta__button, .card-cta__buy-now, .card-cta__choose):focus-visible {
+  outline: 2px solid var(--brand-accent-ink);
+  outline-offset: 2px;
+}

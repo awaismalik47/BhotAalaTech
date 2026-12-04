@@ -19,23 +19,6 @@
   <p class="product-type-pill" {{ block.shopify_attributes }}>{{ label | escape }}</p>
 {%- endif -%}
 
-{% stylesheet %}
-  .product-type-pill {
-    width: fit-content;
-    max-width: 100%;
-    margin: 0;
-    padding: 5px 14px;
-    border-radius: 999px;
-    background-color: #7c3aed;
-    color: #ffffff;
-    font-family: var(--font-accent--family);
-    font-weight: var(--font-accent--weight);
-    font-size: 0.8125rem;
-    letter-spacing: 0.02em;
-    line-height: 1.4;
-    overflow-wrap: anywhere;
-  }
-{% endstylesheet %}
 
 {% schema %}
 {
