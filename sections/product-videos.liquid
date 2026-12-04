@@ -191,42 +191,6 @@
     display: flex;
   }
 
-  /* Phones: three equal buttons, icon above a two-line label, nothing scrolls sideways */
-  @media screen and (max-width: 749px) {
-    .action-steps[data-enhanced] .action-steps__tabs {
-      display: grid;
-      grid-auto-columns: minmax(0, 1fr);
-      grid-auto-flow: column;
-      width: 100%;
-      border-radius: 22px;
-    }
-
-    .action-steps__tab {
-      flex-direction: column;
-      justify-content: center;
-      gap: 4px;
-      min-width: 0;
-      min-height: 64px;
-      padding: 8px 4px;
-      border-radius: 18px;
-      font-size: 0.75rem;
-      line-height: 1.2;
-      text-align: center;
-      white-space: normal;
-    }
-
-    .action-steps__tab-label {
-      display: block;
-      max-width: 100%;
-      overflow-wrap: anywhere;
-      text-wrap: balance;
-    }
-
-    .action-steps__tab-num {
-      display: none;
-    }
-  }
-
   .action-steps__tab {
     display: inline-flex;
     flex: none;
@@ -263,6 +227,43 @@
   .action-steps__tab:focus-visible {
     outline: 2px solid var(--steps-ink);
     outline-offset: 2px;
+  }
+
+  /* Phones: three equal buttons, icon above a two-line label, nothing scrolls sideways.
+     Kept after the base tab rules so it wins at equal specificity. */
+  @media screen and (max-width: 749px) {
+    .action-steps[data-enhanced] .action-steps__tabs {
+      display: grid;
+      grid-auto-columns: minmax(0, 1fr);
+      grid-auto-flow: column;
+      width: 100%;
+      border-radius: 22px;
+    }
+
+    .action-steps__tab {
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+      min-width: 0;
+      min-height: 64px;
+      padding: 8px 4px;
+      border-radius: 18px;
+      font-size: 0.75rem;
+      line-height: 1.2;
+      text-align: center;
+      white-space: normal;
+    }
+
+    .action-steps__tab-label {
+      display: block;
+      max-width: 100%;
+      overflow-wrap: break-word;
+      text-wrap: balance;
+    }
+
+    .action-steps__tab-num {
+      display: none;
+    }
   }
 
   /* The active step in a white card */
