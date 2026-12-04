@@ -249,6 +249,11 @@
     }
   }
 
+  /* Card photos fit inside their square instead of being cropped */
+  .product-card .card-gallery .product-media img {
+    object-fit: contain;
+  }
+
   /* Carousel arrows: always-visible white discs, as in the brand reference */
   .resource-list__carousel .slideshow-control--shape-circle {
     background-color: var(--color-background);
@@ -378,11 +383,16 @@
   }
 
   /* Buy it now under Add to cart: outlined so the lime Add to cart stays the main action */
+  /* Buy it now: solid black with white text, the same pairing as the product cards */
   .product-details .shopify-payment-button__button--unbranded {
-    border: 1.5px solid var(--color-foreground);
-    background-color: transparent;
-    color: var(--color-foreground);
+    border: 0;
+    background-color: #111315;
+    color: #ffffff;
     box-shadow: none;
+  }
+
+  .product-details .shopify-payment-button__button--unbranded:hover:not([disabled]) {
+    background-color: #2a2e33;
   }
 
   /* ---------- Collection page ---------- */
