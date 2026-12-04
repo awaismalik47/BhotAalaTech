@@ -157,10 +157,26 @@
         "collection_inverse_logo": false,
         "text_color_transparent_collection": ""
       }
+    },
+    "header_quick_nav": {
+      "type": "header-quick-nav",
+      "settings": {
+        "show_search": true,
+        "search_placeholder": "Search gadgets, brands and more",
+        "menu": "main-menu",
+        "expand_parents": true,
+        "skip_home": true,
+        "show_images": true,
+        "show_on_desktop": false,
+        "section_width": "page-width",
+        "padding-block-start": 10,
+        "padding-block-end": 10
+      }
     }
   },
   "order": [
     "header_announcements_9jGBFp",
-    "header_section"
+    "header_section",
+    "header_quick_nav"
   ]
 }

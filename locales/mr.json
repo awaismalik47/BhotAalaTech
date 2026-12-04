@@ -89,6 +89,10 @@
       "next": "Next step",
       "step": "Step {{ number }}",
       "thumbs_label": "Steps"
+    },
+    "quick_nav": {
+      "search": "Search gadgets, brands and more",
+      "label": "Shop quickly"
     }
   },
   "accessibility": {

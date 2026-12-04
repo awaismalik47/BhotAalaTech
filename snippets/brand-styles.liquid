@@ -108,6 +108,40 @@
     }
   {% endif %}
 
+  {% if settings.brand_image_skeleton %}
+    /* Loading shimmer: shows behind a photo until it has loaded (data-loaded is set by the
+       script below), so transparent PNGs never keep a shimmer behind them. */
+    @keyframes brand-shimmer {
+      from {
+        background-position: 100% 0;
+      }
+      to {
+        background-position: -100% 0;
+      }
+    }
+
+    @media (scripting: enabled) {
+      :is(main, .quick-nav) img:not([data-loaded]) {
+        background: linear-gradient(100deg, #eceef1 30%, #f8f9fa 50%, #eceef1 70%) 0 0 / 200% 100%;
+        animation: brand-shimmer 1.3s linear infinite;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      :is(main, .quick-nav) img:not([data-loaded]) {
+        animation: none;
+      }
+    }
+  {% endif %}
+
+  {% if settings.brand_defer_sections and request.page_type == 'index' %}
+    /* Homepage sections past the first few are laid out only when they near the screen */
+    #MainContent > .shopify-section:nth-child(n + 5) {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 640px;
+    }
+  {% endif %}
+
   {% if settings.brand_sticky_mobile_only %}
     @media screen and (min-width: 750px) {
       sticky-add-to-cart .sticky-add-to-cart__bar {
@@ -116,6 +150,37 @@
     }
   {% endif %}
 {% endstyle %}
+
+{%- if settings.brand_image_skeleton -%}
+  <script>
+    (() => {
+      /* Marks each image once it has loaded (or failed) so its loading shimmer stops. */
+      const mark = (event) => {
+        if (event.target instanceof HTMLImageElement) event.target.setAttribute('data-loaded', '');
+      };
+      document.addEventListener('load', mark, true);
+      document.addEventListener('error', mark, true);
+      const sweep = () => {
+        for (const img of document.querySelectorAll('img:not([data-loaded])')) {
+          if (img.complete) img.setAttribute('data-loaded', '');
+        }
+      };
+      document.addEventListener('DOMContentLoaded', () => {
+        sweep();
+        /* Sections re-rendered in place can drop the mark from photos that are already loaded */
+        let queued = false;
+        new MutationObserver(() => {
+          if (queued) return;
+          queued = true;
+          requestAnimationFrame(() => {
+            queued = false;
+            sweep();
+          });
+        }).observe(document.body, { subtree: true, childList: true, attributeFilter: ['data-loaded'] });
+      });
+    })();
+  </script>
+{%- endif -%}
 
 {% stylesheet %}
   /* Accent focus ring everywhere; dark ring on accent surfaces so it stays visible */
@@ -275,6 +340,86 @@
   .header__row--top {
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
+  }
+
+  /* Header: soft shadow once the bar sticks to the top */
+  #header-component .header__row--top {
+    transition: box-shadow 0.25s ease;
+  }
+
+  #header-component[data-sticky-state='active'] .header__row--top {
+    box-shadow: 0 8px 24px rgb(17 19 21 / 0.08);
+  }
+
+  /* Header icons (menu, search, account, cart): round 44px buttons on a soft grey disc */
+  #header-component :is(.header-actions__action, .header__icon--menu) {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: #f3f4f6;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+
+  #header-component :is(.header-actions__action, .header__icon--menu):hover {
+    background-color: var(--brand-accent);
+    color: var(--brand-on-accent);
+  }
+
+  /* The disc is painted inside a 3px inset so neighbouring 44px tap areas don't merge */
+  #header-component :is(.header-actions__action, .header__icon--menu) {
+    margin-inline: 0;
+    padding: 3px;
+    background-clip: content-box;
+  }
+
+  @media screen and (min-width: 750px) {
+    #header-component :is(.header-actions__action, .header__icon--menu) {
+      margin-inline: 2px;
+    }
+  }
+
+  #header-component .header__column--right .search-action {
+    margin-inline: 0 8px;
+  }
+
+  /* Desktop menu: bold labels that turn into pills on hover; the current page sits on grey */
+  #header-component .menu-list__link-title {
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+  }
+
+  #header-component .menu-list .menu-list__link {
+    color: var(--menu-top-level-font-color);
+  }
+
+  #header-component .menu-list__list-item:where(:hover, :focus-within) .menu-list__link-title {
+    background-color: rgb(var(--brand-accent-rgb) / 0.28);
+  }
+
+  #header-component .menu-list__link--active .menu-list__link-title {
+    background-color: #f1f2f4;
+  }
+
+  /* Menu drawer: calmer type size with room to tap, chevrons on a grey disc */
+  .menu-drawer__menu-item--mainlist .menu-drawer__menu-item-text {
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+
+  .menu-drawer__menu-item--mainlist {
+    min-height: 52px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #header-component .header__row--top,
+    #header-component :is(.header-actions__action, .header__icon--menu),
+    #header-component .menu-list__link-title {
+      transition: none;
+    }
   }
 
   /* Active filters as accent pills */

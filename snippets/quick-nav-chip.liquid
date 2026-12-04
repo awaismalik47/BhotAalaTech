@@ -1,0 +1,38 @@
+{%- doc -%}
+  One chip in the header quick nav: a menu link, optionally with a small round photo (the
+  collection's image, else its first product's photo; or the product's own photo).
+
+  @param {object} link - Menu link
+  @param {boolean} [show_image] - Show the photo when the link has one
+
+  @example
+  {% render 'quick-nav-chip', link: link, show_image: true %}
+{%- enddoc -%}
+
+{%- liquid
+  assign chip_image = blank
+  if show_image
+    case link.type
+      when 'collection_link'
+        assign chip_image = link.object.featured_image | default: link.object.products.first.featured_image
+      when 'product_link'
+        assign chip_image = link.object.featured_image
+    endcase
+  endif
+-%}
+<li class="quick-nav__item">
+  <a
+    href="{{ link.url }}"
+    class="quick-nav__chip{% if chip_image != blank %} quick-nav__chip--image{% endif %}"
+    {% if link.current %}
+      aria-current="page"
+    {% endif %}
+  >
+    {%- if chip_image != blank -%}
+      <span class="quick-nav__thumb">
+        {{- chip_image | image_url: width: 96 | image_tag: width: 32, height: 32, loading: 'lazy', alt: '' -}}
+      </span>
+    {%- endif -%}
+    <span class="quick-nav__label">{{ link.title | escape }}</span>
+  </a>
+</li>

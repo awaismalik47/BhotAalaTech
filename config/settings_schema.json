@@ -152,6 +152,24 @@
         "default": true
       },
       {
+        "type": "header",
+        "content": "t:bhotaala.settings.brand.speed"
+      },
+      {
+        "type": "checkbox",
+        "id": "brand_image_skeleton",
+        "label": "t:bhotaala.settings.brand.image_skeleton",
+        "info": "t:bhotaala.settings.brand.image_skeleton_info",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "brand_defer_sections",
+        "label": "t:bhotaala.settings.brand.defer_sections",
+        "info": "t:bhotaala.settings.brand.defer_sections_info",
+        "default": true
+      },
+      {
         "type": "checkbox",
         "id": "brand_accent_divider",
         "label": "t:bhotaala.settings.brand.accent_divider",

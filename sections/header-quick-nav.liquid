@@ -1,0 +1,328 @@
+{% comment %}
+  Section contract.
+  Strip under the header: a full-width search pill that opens the theme's search dialog, and a
+  swipeable row of chips built from a menu. Links that have sub-links (e.g. "Shop by Category")
+  can be expanded into their children so shoppers jump straight into a category. Each chip can
+  show a small photo: the collection's image, else its first product's photo. Shown on phones,
+  and on desktop only when the merchant turns that on.
+  @example
+  <!-- Header group: add "Header quick nav" below the header -->
+{% endcomment %}
+
+{%- liquid
+  assign s = section.settings
+  assign menu = s.menu
+  assign root_url = routes.root_url
+  assign search_fallback = 'bhotaala.quick_nav.search' | t
+  assign search_text = s.search_placeholder | default: search_fallback
+-%}
+
+{%- capture chips -%}
+  {%- for link in menu.links -%}
+    {%- if s.skip_home and link.url == root_url -%}
+      {%- continue -%}
+    {%- endif -%}
+    {%- if s.expand_parents and link.links.size > 0 -%}
+      {%- for child in link.links -%}
+        {%- render 'quick-nav-chip', link: child, show_image: s.show_images -%}
+      {%- endfor -%}
+    {%- else -%}
+      {%- render 'quick-nav-chip', link: link, show_image: s.show_images -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+
+{%- if s.show_search or chips != blank -%}
+  <div
+    class="quick-nav section section--{{ s.section_width }}{% unless s.show_on_desktop %} quick-nav--mobile-only{% endunless %}"
+    style="--quick-nav-pad-top: {{ s.padding-block-start }}px; --quick-nav-pad-bottom: {{ s.padding-block-end }}px;"
+  >
+    <div class="quick-nav__inner">
+    {%- if s.show_search -%}
+      <button
+        type="button"
+        class="quick-nav__search"
+        on:click="#search-modal/showDialog"
+        aria-haspopup="dialog"
+      >
+        <span class="svg-wrapper quick-nav__search-icon" aria-hidden="true">
+          {{- 'icon-search.svg' | inline_asset_content -}}
+        </span>
+        <span class="quick-nav__search-text">{{ search_text | escape }}</span>
+      </button>
+    {%- endif -%}
+
+    {%- if chips != blank -%}
+      <nav class="quick-nav__nav" aria-label="{{ 'bhotaala.quick_nav.label' | t }}">
+        <ul class="quick-nav__chips" role="list">
+          {{ chips }}
+        </ul>
+      </nav>
+    {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .quick-nav {
+    padding-block: var(--quick-nav-pad-top) var(--quick-nav-pad-bottom);
+    background-color: var(--color-background);
+  }
+
+  .quick-nav__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .quick-nav__search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 46px;
+    padding: 0 16px;
+    border: 1.5px solid rgb(var(--color-foreground-rgb) / 0.12);
+    border-radius: 999px;
+    background-color: #f4f5f6;
+    color: rgb(var(--color-foreground-rgb) / 0.62);
+    font: inherit;
+    font-size: 0.9375rem;
+    text-align: start;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .quick-nav__search:hover,
+  .quick-nav__search:focus-visible {
+    border-color: var(--brand-accent-ink, #111315);
+    background-color: #fff;
+    box-shadow: 0 0 0 4px rgb(163 255 18 / 0.35);
+  }
+
+  .quick-nav__search-icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: #111315;
+    color: #a3ff12;
+  }
+
+  .quick-nav__search-icon svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .quick-nav__search-text {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .quick-nav__chips {
+    display: flex;
+    gap: 8px;
+    margin: 0 calc(var(--page-margin, 16px) * -1);
+    padding: 2px var(--page-margin, 16px);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: var(--page-margin, 16px);
+    scrollbar-width: none;
+    list-style: none;
+  }
+
+  .quick-nav__chips::-webkit-scrollbar {
+    display: none;
+  }
+
+  .quick-nav__item {
+    flex: none;
+    scroll-snap-align: start;
+  }
+
+  .quick-nav__chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid rgb(var(--color-foreground-rgb) / 0.1);
+    border-radius: 999px;
+    background-color: #fff;
+    color: var(--color-foreground);
+    font-size: 0.875rem;
+    font-weight: 600;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .quick-nav__chip--image {
+    padding-inline-start: 5px;
+  }
+
+  .quick-nav__chip:hover {
+    border-color: #111315;
+  }
+
+  .quick-nav__chip[aria-current='page'] {
+    border-color: #111315;
+    background-color: #111315;
+    color: #fff;
+  }
+
+  .quick-nav__thumb {
+    display: block;
+    flex: none;
+    width: 34px;
+    height: 34px;
+    overflow: hidden;
+    border-radius: 50%;
+    background-color: #eef9dc;
+  }
+
+  .quick-nav__thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+  }
+
+  .quick-nav__chip[aria-current='page'] .quick-nav__thumb {
+    background-color: #a3ff12;
+  }
+
+  @media screen and (min-width: 750px) {
+    .quick-nav__inner {
+      flex-direction: row;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .quick-nav__search {
+      flex: 0 0 min(360px, 36%);
+    }
+
+    .quick-nav__nav {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .quick-nav__chips {
+      margin: 0;
+      padding-inline: 2px;
+    }
+
+    .quick-nav--mobile-only {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .quick-nav__search,
+    .quick-nav__chip {
+      transition: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:bhotaala.sections.quick_nav.name",
+  "class": "quick-nav-section",
+  "enabled_on": {
+    "groups": ["header"]
+  },
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_search",
+      "label": "t:bhotaala.sections.quick_nav.show_search",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "search_placeholder",
+      "label": "t:bhotaala.sections.quick_nav.search_placeholder",
+      "default": "Search gadgets, brands and more"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "t:bhotaala.sections.quick_nav.menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "checkbox",
+      "id": "expand_parents",
+      "label": "t:bhotaala.sections.quick_nav.expand_parents",
+      "info": "t:bhotaala.sections.quick_nav.expand_parents_info",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "skip_home",
+      "label": "t:bhotaala.sections.quick_nav.skip_home",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_images",
+      "label": "t:bhotaala.sections.quick_nav.show_images",
+      "info": "t:bhotaala.sections.quick_nav.show_images_info",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_on_desktop",
+      "label": "t:bhotaala.sections.quick_nav.show_on_desktop",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "t:content.layout"
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "t:settings.width",
+      "options": [
+        { "value": "page-width", "label": "t:options.page" },
+        { "value": "full-width", "label": "t:options.full" }
+      ],
+      "default": "page-width"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 10
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:bhotaala.sections.quick_nav.name"
+    }
+  ]
+}
+{% endschema %}

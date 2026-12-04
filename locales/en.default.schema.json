@@ -32,7 +32,12 @@
         "tabular_prices": "Align numbers in prices and specs",
         "accent_divider": "Show accent line under the header",
         "card_background": "Product card background image",
-        "card_background_info": "Optional image behind every product photo on product cards. Use a soft, light image so products stay clear."
+        "card_background_info": "Optional image behind every product photo on product cards. Use a soft, light image so products stay clear.",
+        "speed": "Speed",
+        "image_skeleton": "Show a loading shimmer behind images",
+        "image_skeleton_info": "A soft grey placeholder shows until each photo has loaded.",
+        "defer_sections": "Render lower homepage sections on scroll",
+        "defer_sections_info": "The browser skips layout work for sections far below the screen until shoppers scroll near them. Makes the first screen ready sooner on slower phones."
       },
       "whatsapp": {
         "name": "WhatsApp",
@@ -341,6 +346,18 @@
         "mobile_stack": "Stacked",
         "mobile_swipe": "Swipe row",
         "gap": "Gap between cards"
+      },
+      "quick_nav": {
+        "name": "Header quick nav",
+        "show_search": "Show search bar",
+        "search_placeholder": "Search bar text",
+        "menu": "Chips menu",
+        "expand_parents": "Show sub-links instead of their parent",
+        "expand_parents_info": "For example, \"Shop by Category\" becomes one chip per category.",
+        "skip_home": "Leave out the Home link",
+        "show_images": "Show a small photo on each chip",
+        "show_images_info": "Uses the collection image, or its first product's photo when there is none.",
+        "show_on_desktop": "Show on desktop too"
       }
     }
   },
