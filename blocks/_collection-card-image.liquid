@@ -18,6 +18,14 @@
   endif
 %}
 
+{%- comment -%}
+  Optional uploaded background shape (collection metafield custom.category_shape). The wrapper
+  uses display: contents, so it only passes the image down as a CSS variable.
+{%- endcomment -%}
+{%- assign category_shape = closest.collection.metafields.custom.category_shape.value -%}
+{%- if category_shape != blank -%}
+  <div class="category-shape" style="--category-shape-image: url('{{ category_shape | image_url: width: 600 }}');">
+{%- endif -%}
 {% comment %} Render using unified resource image component {% endcomment %}
 {% comment %} Note: image_source auto-determined from closest.collection for collections {% endcomment %}
 {% render 'resource-image',
@@ -28,6 +36,23 @@
   loading: loading,
   block_attributes: block.shopify_attributes
 %}
+{%- if category_shape != blank -%}
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  /* Uploaded shape image replaces the default blob behind the photo */
+  .category-shape {
+    display: contents;
+  }
+
+  .category-shape .collection-card__image.collection-card__image::before {
+    inset: 0;
+    border-radius: 0;
+    background: var(--category-shape-image) center / contain no-repeat;
+    rotate: 0deg;
+  }
+{% endstylesheet %}
 
 {% schema %}
 {

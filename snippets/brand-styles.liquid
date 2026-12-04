@@ -185,29 +185,47 @@
     }
   }
 
+  /* Every tile gets the same soft pastel glow behind a contained photo; light photo backgrounds
+     melt into the glow (multiply), so cut-outs and studio shots look alike */
   .collection-card .collection-card__image {
     --category-tint: #eafbcb;
 
-    width: 74%;
+    position: relative;
+    isolation: isolate;
+    width: 78%;
     margin: 14px auto 0;
     overflow: visible;
-    border-radius: 50%;
-    background-color: var(--category-tint);
+    border-radius: 0;
+    background: none;
+  }
+
+  .collection-card .collection-card__image::before {
+    content: '';
+    position: absolute;
+    inset: 6%;
+    z-index: -1;
+    border-radius: var(--category-shape, 50%);
+    background: linear-gradient(145deg, var(--category-tint), color-mix(in srgb, var(--category-tint) 35%, #ffffff));
+    rotate: var(--category-turn, 0deg);
   }
 
   .collection-card .collection-card__image img {
+    border-radius: 16px;
     object-fit: contain;
-    scale: 1.18;
-    filter: drop-shadow(0 8px 10px rgb(0 0 0 / 0.18));
+    scale: 0.8;
+    mix-blend-mode: multiply;
+    filter: drop-shadow(0 8px 10px rgb(0 0 0 / 0.12));
   }
 
-  .resource-list__slide:nth-child(8n + 2) .collection-card__image { --category-tint: #ede7fb; }
-  .resource-list__slide:nth-child(8n + 3) .collection-card__image { --category-tint: #e3f0fb; }
-  .resource-list__slide:nth-child(8n + 4) .collection-card__image { --category-tint: #fdebdc; }
-  .resource-list__slide:nth-child(8n + 5) .collection-card__image { --category-tint: #fbe4ee; }
-  .resource-list__slide:nth-child(8n + 6) .collection-card__image { --category-tint: #ddf5ea; }
-  .resource-list__slide:nth-child(8n + 7) .collection-card__image { --category-tint: #f6f0dc; }
-  .resource-list__slide:nth-child(8n + 8) .collection-card__image { --category-tint: #eceff3; }
+  /* A different pastel and blob shape per tile, repeating every eight */
+  .resource-list__slide:nth-child(8n + 1) .collection-card__image { --category-shape: 50%; }
+  .resource-list__slide:nth-child(8n + 2) .collection-card__image { --category-tint: #ede7fb; --category-shape: 62% 38% 46% 54% / 48% 58% 42% 52%; --category-turn: -8deg; }
+  .resource-list__slide:nth-child(8n + 3) .collection-card__image { --category-tint: #e3f0fb; --category-shape: 32%; --category-turn: 12deg; }
+  .resource-list__slide:nth-child(8n + 4) .collection-card__image { --category-tint: #fdebdc; --category-shape: 44% 56% 62% 38% / 56% 40% 60% 44%; }
+  .resource-list__slide:nth-child(8n + 5) .collection-card__image { --category-tint: #fbe4ee; --category-shape: 50%; }
+  .resource-list__slide:nth-child(8n + 6) .collection-card__image { --category-tint: #ddf5ea; --category-shape: 58% 42% 36% 64% / 44% 62% 38% 56%; --category-turn: 10deg; }
+  .resource-list__slide:nth-child(8n + 7) .collection-card__image { --category-tint: #f6f0dc; --category-shape: 36%; --category-turn: -10deg; }
+  .resource-list__slide:nth-child(8n + 8) .collection-card__image { --category-tint: #eceff3; --category-shape: 40% 60% 54% 46% / 60% 46% 54% 40%; }
 
   /* Carousel arrows: always-visible white discs, as in the brand reference */
   .resource-list__carousel .slideshow-control--shape-circle {
