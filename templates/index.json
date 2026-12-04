@@ -855,7 +855,8 @@
         "card_smart": {
           "type": "_image-card",
           "settings": {
-            "link": "shopify://collections/all"
+            "link": "shopify://collections/all",
+            "image": "shopify://shop_images/Shop_Smart_Save_More.png"
           }
         },
         "card_budget": {
