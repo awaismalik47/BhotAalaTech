@@ -862,7 +862,9 @@
         "card_budget": {
           "type": "_image-card",
           "settings": {
-            "link": "/collections/all?filter.v.price.lte=1000"
+            "link": "/collections/all?filter.v.price.lte=1000",
+            "image": "shopify://shop_images/Products_Under_1000.png",
+            "image_mobile": "shopify://shop_images/Products_Under_1000_Mobile.png"
           }
         },
         "card_offers": {
