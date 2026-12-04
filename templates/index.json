@@ -30,46 +30,12 @@
           },
           "blocks": {}
         },
-        "tile_gaming": {
-          "type": "_promo-tile",
-          "settings": {
-            "product": "logitech-g402-hyperion-fury-gaming-mouse",
-            "show_colours": true,
-            "eyebrow": "",
-            "heading": "",
-            "badge": "100% Original",
-            "button_label": "",
-            "link": "",
-            "background_color": "#111315",
-            "text_color": "#ffffff",
-            "button_background": "#a3ff12",
-            "button_text": "#111315"
-          },
-          "blocks": {}
-        },
-        "tile_speaker": {
-          "type": "_promo-tile",
-          "settings": {
-            "product": "panda-po-wireless-bluetooth-speaker",
-            "show_colours": true,
-            "eyebrow": "",
-            "heading": "",
-            "badge": "",
-            "button_label": "",
-            "link": "",
-            "background_color": "#a3ff12",
-            "text_color": "#111315",
-            "button_background": "#111315",
-            "button_text": "#ffffff",
-            "image": "shopify://shop_images/Panda_Speaker_Joyful_Glow.png"
-          },
-          "blocks": {}
-        },
         "tile_glasses": {
           "type": "_promo-tile",
           "settings": {
             "product": "xg89-smart-audio-glasses",
             "show_colours": true,
+            "image": "shopify://shop_images/Hear_It._See_It.png",
             "eyebrow": "",
             "heading": "",
             "badge": "",
@@ -82,11 +48,30 @@
           },
           "blocks": {}
         },
+        "tile_speaker": {
+          "type": "_promo-tile",
+          "settings": {
+            "product": "panda-po-wireless-bluetooth-speaker",
+            "show_colours": true,
+            "image": "shopify://shop_images/Panda_Speaker_Joyful_Glow.png",
+            "eyebrow": "",
+            "heading": "",
+            "badge": "",
+            "button_label": "",
+            "link": "",
+            "background_color": "#a3ff12",
+            "text_color": "#111315",
+            "button_background": "#111315",
+            "button_text": "#ffffff"
+          },
+          "blocks": {}
+        },
         "tile_keyboards": {
           "type": "_promo-tile",
           "settings": {
             "product": "logitech-pop-icon-keys-bluetooth-keyboard",
             "show_colours": true,
+            "image": "shopify://shop_images/Type_in_Your_Colour.png",
             "eyebrow": "",
             "heading": "",
             "badge": "",
@@ -99,34 +84,36 @@
           },
           "blocks": {}
         },
-        "tile_headsets": {
+        "tile_gaming": {
           "type": "_promo-tile",
           "settings": {
-            "product": "logitech-h340-usb-computer-headset",
+            "product": "logitech-g402-hyperion-fury-gaming-mouse",
             "show_colours": true,
+            "image": "shopify://shop_images/Built_for_Speed__Gaming_Mouse_Ad.png",
             "eyebrow": "",
             "heading": "",
-            "badge": "",
+            "badge": "100% Original",
             "button_label": "",
             "link": "",
-            "background_color": "#e9edf1",
-            "text_color": "#111315",
-            "button_background": "#111315",
-            "button_text": "#ffffff"
+            "background_color": "#111315",
+            "text_color": "#ffffff",
+            "button_background": "#a3ff12",
+            "button_text": "#111315"
           },
           "blocks": {}
         }
       },
       "block_order": [
         "tile_catear",
-        "tile_gaming",
-        "tile_speaker",
         "tile_glasses",
+        "tile_speaker",
         "tile_keyboards",
-        "tile_headsets"
+        "tile_gaming"
       ],
       "name": "Promo hero",
       "settings": {
+        "tile_style": "poster",
+        "poster_ratio": "5 / 8",
         "show_favourites": true,
         "favourites_heading": "Trending now",
         "favourites_collection": "trending-gadgets",
@@ -135,9 +122,7 @@
         "section_width": "page-width",
         "background_color": "#ffffff",
         "padding-block-start": 24,
-        "padding-block-end": 32,
-        "tile_style": "poster",
-        "poster_ratio": "5 / 8"
+        "padding-block-end": 32
       }
     },
     "hero_jVaWmY": {
@@ -488,9 +473,10 @@
             "custom_width_mobile": 100,
             "height": "fit",
             "custom_height": 100,
-            "background_media": "none",
+            "background_media": "image",
             "background_color": "#111315",
             "video_position": "cover",
+            "background_image": "shopify://shop_images/Serene_Green_Music_Glow.png",
             "background_image_position": "cover",
             "toggle_overlay": false,
             "overlay_color": "#00000026",
@@ -501,7 +487,7 @@
             "border_opacity": 100,
             "border_color": "",
             "border_radius": 20,
-            "link": "",
+            "link": "shopify://products/panda-po-wireless-bluetooth-speaker",
             "open_in_new_tab": false,
             "placeholder": "",
             "padding-block-start": 40,
@@ -969,8 +955,8 @@
             "banner_image": {
               "type": "image",
               "settings": {
-                "image": "shopify://shop_images/g213-gallery-1-nb.png",
-                "link": "",
+                "image": "shopify://shop_images/Waving_Panda_Speaker_Toy.png",
+                "link": "shopify://products/panda-po-wireless-bluetooth-speaker",
                 "image_ratio": "adapt",
                 "width": "custom",
                 "custom_width": 42,
@@ -2732,6 +2718,294 @@
       "name": "t:names.product_list",
       "settings": {
         "collection": "computer-accessories",
+        "layout_type": "grid",
+        "carousel_on_mobile": true,
+        "max_products": 12,
+        "columns": 6,
+        "mobile_columns": "2",
+        "mobile_card_size": "44cqw",
+        "columns_gap": 12,
+        "rows_gap": 24,
+        "icons_style": "arrow",
+        "icons_shape": "circle",
+        "section_width": "full-width",
+        "horizontal_alignment": "flex-start",
+        "gap": 28,
+        "background_color": "#ffffff",
+        "padding-block-start": 56,
+        "padding-block-end": 56
+      }
+    },
+    "product_list_BYUDmU": {
+      "type": "product-list",
+      "blocks": {
+        "static-header": {
+          "type": "_product-list-content",
+          "name": "t:names.header",
+          "static": true,
+          "settings": {
+            "content_direction": "column",
+            "vertical_on_mobile": true,
+            "horizontal_alignment": "flex-start",
+            "vertical_alignment": "center",
+            "align_baseline": true,
+            "horizontal_alignment_flex_direction_column": "center",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 12,
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "custom_height": 100,
+            "background_media": "none",
+            "background_color": "",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "",
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "text_BACewL": {
+              "type": "text",
+              "settings": {
+                "text": "<h2><strong>Gaming Gadgets</strong></h2>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "center",
+                "type_preset": "h2",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "text_color": "",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "text_eW7PEa": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Everyday mice, keyboards and presenters. 100% original.</p>",
+                "width": "100%",
+                "max_width": "narrow",
+                "alignment": "center",
+                "type_preset": "paragraph",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "text_color": "#5c6370",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "product_list_button_aXhPcy": {
+              "type": "_product-list-button",
+              "name": "t:names.product_list_button",
+              "settings": {
+                "label": "View all accessories",
+                "open_in_new_tab": false,
+                "style_class": "button-secondary",
+                "custom_button_background": "{{ settings.color_palette.foreground }}",
+                "custom_button_text": "{{ settings.color_palette.background }}",
+                "custom_button_border": "{{ settings.color_palette.background }}",
+                "link_text_color": "",
+                "width": "fit-content",
+                "custom_width": 100,
+                "width_mobile": "fit-content",
+                "custom_width_mobile": 100
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "text_BACewL",
+            "text_eW7PEa",
+            "product_list_button_aXhPcy"
+          ]
+        },
+        "static-product-card": {
+          "type": "_product-card",
+          "name": "t:names.product_card",
+          "static": true,
+          "settings": {
+            "product_card_gap": 4,
+            "background_color": "#ffffff",
+            "border": "solid",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "{{ settings.color_palette.color2 }}",
+            "border_radius": 10,
+            "padding-block-start": 8,
+            "padding-block-end": 12,
+            "padding-inline-start": 8,
+            "padding-inline-end": 8
+          },
+          "blocks": {
+            "card_badge_D76d8Q": {
+              "type": "card-badge",
+              "settings": {
+                "tags": "Trending\nBest Seller\nGaming\nSilent Mouse=Silent\nBluetooth Mouse=Bluetooth\nBluetooth Keyboard=Bluetooth\nWireless Mouse=Wireless\nWireless Keyboard=Wireless\nRGB Keyboard=RGB\nHeadset with Mic=With mic\nPresentation Remote=Presenter\nWired Keyboard=Wired\nWired Mouse=Wired"
+              },
+              "blocks": {}
+            },
+            "product_card_gallery_dm64wp": {
+              "type": "_product-card-gallery",
+              "name": "t:names.product_card_media",
+              "settings": {
+                "image_ratio": "square",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_color": "{{ settings.color_palette.color2 }}",
+                "border_radius": 8,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "text_ytqPyW": {
+              "type": "text",
+              "settings": {
+                "text": "<p>{{ closest.product.vendor }}</p>",
+                "width": "100%",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "custom",
+                "font": "var(--font-subheading--family)",
+                "font_size": "0.625rem",
+                "line_height": "normal",
+                "letter_spacing": "loose",
+                "case": "uppercase",
+                "wrap": "pretty",
+                "text_color": "#3f6212",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 8,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "product_title_khVqUA": {
+              "type": "product-title",
+              "name": "t:names.product_title",
+              "settings": {
+                "width": "100%",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "custom",
+                "font": "var(--font-body--family)",
+                "font_size": "0.875rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "text_color": "",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "review_HPmNPt": {
+              "type": "review",
+              "settings": {
+                "stars_style": "shaded",
+                "show_number": true,
+                "text_color": "",
+                "type_preset": "paragraph",
+                "width": "100%",
+                "alignment": "left"
+              },
+              "blocks": {}
+            },
+            "price_dbRAVQ": {
+              "type": "price",
+              "name": "t:names.product_price",
+              "settings": {
+                "show_sale_price_first": true,
+                "show_installments": false,
+                "show_tax_info": false,
+                "type_preset": "custom",
+                "width": "100%",
+                "alignment": "left",
+                "font": "var(--font-heading--family)",
+                "font_size": "1.125rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "text_color": "",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "savings_JGETW6": {
+              "type": "savings",
+              "settings": {
+                "style": "filled",
+                "show_percent": false
+              },
+              "blocks": {}
+            },
+            "card_add_to_cart_ndTNHB": {
+              "type": "card-add-to-cart",
+              "settings": {
+                "show_buy_now": true
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "card_badge_D76d8Q",
+            "product_card_gallery_dm64wp",
+            "text_ytqPyW",
+            "product_title_khVqUA",
+            "review_HPmNPt",
+            "price_dbRAVQ",
+            "savings_JGETW6",
+            "card_add_to_cart_ndTNHB"
+          ]
+        }
+      },
+      "name": "t:names.product_list",
+      "settings": {
+        "collection": "gaming-gear",
         "layout_type": "carousel",
         "carousel_on_mobile": true,
         "max_products": 12,
@@ -2748,683 +3022,6 @@
         "background_color": "#ffffff",
         "padding-block-start": 56,
         "padding-block-end": 56
-      }
-    },
-    "shop_by_series": {
-      "type": "collection-links",
-      "blocks": {
-        "link": {
-          "type": "_collection-link",
-          "static": true,
-          "settings": {
-            "show_count": true
-          },
-          "blocks": {
-            "title": {
-              "type": "_inline-collection-title",
-              "static": true,
-              "settings": {
-                "font": "var(--font-heading--family)",
-                "weight": "",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none"
-              },
-              "blocks": {}
-            },
-            "image": {
-              "type": "_image",
-              "static": true,
-              "settings": {
-                "height": "large",
-                "ratio": "square",
-                "border_radius": 12
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": []
-        }
-      },
-      "name": "Shop by use",
-      "settings": {
-        "collection_list": [
-          "gaming-gear",
-          "cute-gadgets-gifts",
-          "smart-gadgets",
-          "headphones-headsets"
-        ],
-        "layout": "spotlight",
-        "section_width": "page-width",
-        "alignment": "left",
-        "image_position": "right",
-        "background_color": "#ffffff",
-        "padding-block-start": 56,
-        "padding-block-end": 56
-      }
-    },
-    "why_bhotaala": {
-      "type": "media-with-content",
-      "blocks": {
-        "media": {
-          "type": "_media-without-appearance",
-          "static": true,
-          "settings": {
-            "media_type": "image",
-            "image": "shopify://shop_images/g203-mouse-black-lifestyle-gallery-2.jpg",
-            "link": "",
-            "video_loop": true,
-            "video_autoplay": false,
-            "image_position": "cover",
-            "video_position": "cover"
-          },
-          "blocks": {}
-        },
-        "content": {
-          "type": "_content-without-appearance",
-          "static": true,
-          "settings": {
-            "horizontal_alignment_flex_direction_column": "flex-start",
-            "vertical_alignment_flex_direction_column": "center",
-            "gap": 20
-          },
-          "blocks": {
-            "why_eyebrow": {
-              "type": "text",
-              "settings": {
-                "text": "<p>Why BhotAala Tech</p>",
-                "width": "100%",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "custom",
-                "font": "var(--font-subheading--family)",
-                "font_size": "0.75rem",
-                "line_height": "normal",
-                "letter_spacing": "loose",
-                "case": "uppercase",
-                "wrap": "pretty",
-                "text_color": "#3f6212",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "why_heading": {
-              "type": "text",
-              "settings": {
-                "text": "<h2>100% Original. <strong>Zero</strong> guesswork.</h2>",
-                "width": "100%",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "h2",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "text_color": "",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "why_text": {
-              "type": "text",
-              "settings": {
-                "text": "<p>We only sell genuine, brand-original tech, with warranty on selected products. No copies, no grey-market surprises.</p>",
-                "width": "100%",
-                "max_width": "narrow",
-                "alignment": "left",
-                "type_preset": "paragraph",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "text_color": "",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "why_steps": {
-              "type": "text",
-              "settings": {
-                "text": "<p><strong>How Cash on Delivery works</strong></p><ol><li>Order online or on WhatsApp</li><li>We confirm and ship within 24 hours</li><li>Pay in cash when your parcel arrives</li></ol>",
-                "width": "100%",
-                "max_width": "narrow",
-                "alignment": "left",
-                "type_preset": "rte",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "text_color": "",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "why_whatsapp": {
-              "type": "whatsapp-order",
-              "settings": {
-                "label": "Chat on WhatsApp",
-                "message": "",
-                "number": "",
-                "style": "whatsapp",
-                "show_icon": true,
-                "full_width": false
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "why_eyebrow",
-            "why_heading",
-            "why_text",
-            "why_steps",
-            "why_whatsapp"
-          ]
-        }
-      },
-      "name": "Why BhotAala Tech",
-      "settings": {
-        "media_position": "left",
-        "media_width": "medium",
-        "media_height": "60svh",
-        "section_width": "page-width",
-        "extend_media": false,
-        "background_color": "#ffffff",
-        "padding-block-start": 56,
-        "padding-block-end": 56
-      }
-    },
-    "customer_love": {
-      "type": "carousel",
-      "blocks": {
-        "static-carousel-content": {
-          "type": "_carousel-content",
-          "static": true,
-          "settings": {
-            "background_color": "",
-            "height": "fit",
-            "position": "top",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_color": "",
-            "border_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {
-            "love_card_1": {
-              "type": "_card",
-              "settings": {
-                "content_direction": "column",
-                "vertical_on_mobile": true,
-                "horizontal_alignment": "flex-start",
-                "vertical_alignment": "center",
-                "align_baseline": false,
-                "horizontal_alignment_flex_direction_column": "flex-start",
-                "vertical_alignment_flex_direction_column": "center",
-                "gap": 12,
-                "background_media": "none",
-                "background_color": "{{ settings.color_palette.color1 }}",
-                "video_position": "cover",
-                "background_image_position": "cover",
-                "aspect_ratio": "adapt",
-                "toggle_overlay": false,
-                "overlay_color": "#00000026",
-                "overlay_style": "solid",
-                "gradient_direction": "to top",
-                "link": "",
-                "open_in_new_tab": false,
-                "padding-block-start": 12,
-                "padding-block-end": 16,
-                "padding-inline-start": 12,
-                "padding-inline-end": 12
-              },
-              "blocks": {
-                "love_image_1": {
-                  "type": "image",
-                  "settings": {
-                    "link": "",
-                    "image_ratio": "portrait",
-                    "width": "fill",
-                    "custom_width": 100,
-                    "width_mobile": "fill",
-                    "custom_width_mobile": 100,
-                    "height": "fit",
-                    "border": "none",
-                    "border_width": 1,
-                    "border_opacity": 100,
-                    "border_color": "",
-                    "border_radius": 8,
-                    "padding-block-start": 0,
-                    "padding-block-end": 0,
-                    "padding-inline-start": 0,
-                    "padding-inline-end": 0
-                  },
-                  "blocks": {}
-                },
-                "love_text_1": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>Add a real customer review or unboxing caption.</p>",
-                    "width": "100%",
-                    "max_width": "normal",
-                    "alignment": "left",
-                    "type_preset": "custom",
-                    "font": "var(--font-body--family)",
-                    "font_size": "0.875rem",
-                    "line_height": "normal",
-                    "letter_spacing": "normal",
-                    "case": "none",
-                    "wrap": "pretty",
-                    "text_color": "#5c6370",
-                    "background": false,
-                    "background_color": "#00000026",
-                    "corner_radius": 0,
-                    "padding-block-start": 0,
-                    "padding-block-end": 0,
-                    "padding-inline-start": 0,
-                    "padding-inline-end": 0
-                  },
-                  "blocks": {}
-                }
-              },
-              "block_order": [
-                "love_image_1",
-                "love_text_1"
-              ]
-            },
-            "love_card_2": {
-              "type": "_card",
-              "settings": {
-                "content_direction": "column",
-                "vertical_on_mobile": true,
-                "horizontal_alignment": "flex-start",
-                "vertical_alignment": "center",
-                "align_baseline": false,
-                "horizontal_alignment_flex_direction_column": "flex-start",
-                "vertical_alignment_flex_direction_column": "center",
-                "gap": 12,
-                "background_media": "none",
-                "background_color": "{{ settings.color_palette.color1 }}",
-                "video_position": "cover",
-                "background_image_position": "cover",
-                "aspect_ratio": "adapt",
-                "toggle_overlay": false,
-                "overlay_color": "#00000026",
-                "overlay_style": "solid",
-                "gradient_direction": "to top",
-                "link": "",
-                "open_in_new_tab": false,
-                "padding-block-start": 12,
-                "padding-block-end": 16,
-                "padding-inline-start": 12,
-                "padding-inline-end": 12
-              },
-              "blocks": {
-                "love_image_2": {
-                  "type": "image",
-                  "settings": {
-                    "link": "",
-                    "image_ratio": "portrait",
-                    "width": "fill",
-                    "custom_width": 100,
-                    "width_mobile": "fill",
-                    "custom_width_mobile": 100,
-                    "height": "fit",
-                    "border": "none",
-                    "border_width": 1,
-                    "border_opacity": 100,
-                    "border_color": "",
-                    "border_radius": 8,
-                    "padding-block-start": 0,
-                    "padding-block-end": 0,
-                    "padding-inline-start": 0,
-                    "padding-inline-end": 0
-                  },
-                  "blocks": {}
-                },
-                "love_text_2": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>Add a real customer review or unboxing caption.</p>",
-                    "width": "100%",
-                    "max_width": "normal",
-                    "alignment": "left",
-                    "type_preset": "custom",
-                    "font": "var(--font-body--family)",
-                    "font_size": "0.875rem",
-                    "line_height": "normal",
-                    "letter_spacing": "normal",
-                    "case": "none",
-                    "wrap": "pretty",
-                    "text_color": "#5c6370",
-                    "background": false,
-                    "background_color": "#00000026",
-                    "corner_radius": 0,
-                    "padding-block-start": 0,
-                    "padding-block-end": 0,
-                    "padding-inline-start": 0,
-                    "padding-inline-end": 0
-                  },
-                  "blocks": {}
-                }
-              },
-              "block_order": [
-                "love_image_2",
-                "love_text_2"
-              ]
-            },
-            "love_card_3": {
-              "type": "_card",
-              "settings": {
-                "content_direction": "column",
-                "vertical_on_mobile": true,
-                "horizontal_alignment": "flex-start",
-                "vertical_alignment": "center",
-                "align_baseline": false,
-                "horizontal_alignment_flex_direction_column": "flex-start",
-                "vertical_alignment_flex_direction_column": "center",
-                "gap": 12,
-                "background_media": "none",
-                "background_color": "{{ settings.color_palette.color1 }}",
-                "video_position": "cover",
-                "background_image_position": "cover",
-                "aspect_ratio": "adapt",
-                "toggle_overlay": false,
-                "overlay_color": "#00000026",
-                "overlay_style": "solid",
-                "gradient_direction": "to top",
-                "link": "",
-                "open_in_new_tab": false,
-                "padding-block-start": 12,
-                "padding-block-end": 16,
-                "padding-inline-start": 12,
-                "padding-inline-end": 12
-              },
-              "blocks": {
-                "love_image_3": {
-                  "type": "image",
-                  "settings": {
-                    "link": "",
-                    "image_ratio": "portrait",
-                    "width": "fill",
-                    "custom_width": 100,
-                    "width_mobile": "fill",
-                    "custom_width_mobile": 100,
-                    "height": "fit",
-                    "border": "none",
-                    "border_width": 1,
-                    "border_opacity": 100,
-                    "border_color": "",
-                    "border_radius": 8,
-                    "padding-block-start": 0,
-                    "padding-block-end": 0,
-                    "padding-inline-start": 0,
-                    "padding-inline-end": 0
-                  },
-                  "blocks": {}
-                },
-                "love_text_3": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>Add a real customer review or unboxing caption.</p>",
-                    "width": "100%",
-                    "max_width": "normal",
-                    "alignment": "left",
-                    "type_preset": "custom",
-                    "font": "var(--font-body--family)",
-                    "font_size": "0.875rem",
-                    "line_height": "normal",
-                    "letter_spacing": "normal",
-                    "case": "none",
-                    "wrap": "pretty",
-                    "text_color": "#5c6370",
-                    "background": false,
-                    "background_color": "#00000026",
-                    "corner_radius": 0,
-                    "padding-block-start": 0,
-                    "padding-block-end": 0,
-                    "padding-inline-start": 0,
-                    "padding-inline-end": 0
-                  },
-                  "blocks": {}
-                }
-              },
-              "block_order": [
-                "love_image_3",
-                "love_text_3"
-              ]
-            },
-            "love_card_4": {
-              "type": "_card",
-              "settings": {
-                "content_direction": "column",
-                "vertical_on_mobile": true,
-                "horizontal_alignment": "flex-start",
-                "vertical_alignment": "center",
-                "align_baseline": false,
-                "horizontal_alignment_flex_direction_column": "flex-start",
-                "vertical_alignment_flex_direction_column": "center",
-                "gap": 12,
-                "background_media": "none",
-                "background_color": "{{ settings.color_palette.color1 }}",
-                "video_position": "cover",
-                "background_image_position": "cover",
-                "aspect_ratio": "adapt",
-                "toggle_overlay": false,
-                "overlay_color": "#00000026",
-                "overlay_style": "solid",
-                "gradient_direction": "to top",
-                "link": "",
-                "open_in_new_tab": false,
-                "padding-block-start": 12,
-                "padding-block-end": 16,
-                "padding-inline-start": 12,
-                "padding-inline-end": 12
-              },
-              "blocks": {
-                "love_image_4": {
-                  "type": "image",
-                  "settings": {
-                    "link": "",
-                    "image_ratio": "portrait",
-                    "width": "fill",
-                    "custom_width": 100,
-                    "width_mobile": "fill",
-                    "custom_width_mobile": 100,
-                    "height": "fit",
-                    "border": "none",
-                    "border_width": 1,
-                    "border_opacity": 100,
-                    "border_color": "",
-                    "border_radius": 8,
-                    "padding-block-start": 0,
-                    "padding-block-end": 0,
-                    "padding-inline-start": 0,
-                    "padding-inline-end": 0
-                  },
-                  "blocks": {}
-                },
-                "love_text_4": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>Add a real customer review or unboxing caption.</p>",
-                    "width": "100%",
-                    "max_width": "normal",
-                    "alignment": "left",
-                    "type_preset": "custom",
-                    "font": "var(--font-body--family)",
-                    "font_size": "0.875rem",
-                    "line_height": "normal",
-                    "letter_spacing": "normal",
-                    "case": "none",
-                    "wrap": "pretty",
-                    "text_color": "#5c6370",
-                    "background": false,
-                    "background_color": "#00000026",
-                    "corner_radius": 0,
-                    "padding-block-start": 0,
-                    "padding-block-end": 0,
-                    "padding-inline-start": 0,
-                    "padding-inline-end": 0
-                  },
-                  "blocks": {}
-                }
-              },
-              "block_order": [
-                "love_image_4",
-                "love_text_4"
-              ]
-            }
-          },
-          "block_order": [
-            "love_card_1",
-            "love_card_2",
-            "love_card_3",
-            "love_card_4"
-          ]
-        },
-        "static-header": {
-          "type": "group",
-          "static": true,
-          "settings": {
-            "content_direction": "column",
-            "vertical_on_mobile": true,
-            "horizontal_alignment": "flex-start",
-            "vertical_alignment": "center",
-            "align_baseline": false,
-            "horizontal_alignment_flex_direction_column": "flex-start",
-            "vertical_alignment_flex_direction_column": "center",
-            "gap": 8,
-            "width": "fill",
-            "custom_width": 100,
-            "width_mobile": "fill",
-            "custom_width_mobile": 100,
-            "height": "fit",
-            "custom_height": 100,
-            "background_media": "none",
-            "background_color": "",
-            "video_position": "cover",
-            "background_image_position": "cover",
-            "toggle_overlay": false,
-            "overlay_color": "#00000026",
-            "overlay_style": "solid",
-            "gradient_direction": "to top",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_color": "",
-            "border_radius": 0,
-            "link": "",
-            "open_in_new_tab": false,
-            "placeholder": "",
-            "padding-block-start": 0,
-            "padding-block-end": 16,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {
-            "love_eyebrow": {
-              "type": "text",
-              "settings": {
-                "text": "<p>Customer love</p>",
-                "width": "100%",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "custom",
-                "font": "var(--font-subheading--family)",
-                "font_size": "0.75rem",
-                "line_height": "normal",
-                "letter_spacing": "loose",
-                "case": "uppercase",
-                "wrap": "pretty",
-                "text_color": "#3f6212",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "love_heading": {
-              "type": "text",
-              "settings": {
-                "text": "<h2>Real orders. <strong>Real</strong> people.</h2>",
-                "width": "100%",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "h2",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "text_color": "",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "love_eyebrow",
-            "love_heading"
-          ]
-        }
-      },
-      "name": "Customer love",
-      "settings": {
-        "columns": 4,
-        "mobile_columns": "1",
-        "section_width": "page-width",
-        "columns_gap": 12,
-        "background_color": "#ffffff",
-        "icons_style": "arrow",
-        "icons_shape": "circle",
-        "padding-block-start": 56,
-        "padding-block-end": 56,
-        "hide_without_images": true
       }
     },
     "faq": {
@@ -4032,9 +3629,7 @@
     "promo_cards",
     "deal_of_week",
     "new_arrivals",
-    "shop_by_series",
-    "why_bhotaala",
-    "customer_love",
+    "product_list_BYUDmU",
     "faq",
     "newsletter"
   ]
