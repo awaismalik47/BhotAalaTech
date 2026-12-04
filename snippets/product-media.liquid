@@ -35,6 +35,14 @@
     if is_main_product_media
       assign fetch_priority = 'high'
     endif
+    # Galleries further down a page (e.g. a featured product on the homepage) must not
+    # compete with the real LCP image: load them lazily at normal priority.
+    if section.index > 2
+      assign fetch_priority = 'auto'
+      if loading == blank
+        assign loading = 'lazy'
+      endif
+    endif
     assign focal_point_style = '--focal-point: ' | append: media.presentation.focal_point | append: ';'
   %}
   {{

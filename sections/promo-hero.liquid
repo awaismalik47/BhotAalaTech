@@ -24,6 +24,14 @@
   {%- content_for 'blocks' -%}
 {%- endcapture -%}
 
+{%- liquid
+  # LCP: the first tile's image is the largest thing on screen. Load it first, at high
+  # priority; every other tile stays lazy so it doesn't compete for bandwidth.
+  if section.index <= 2
+    assign tiles = tiles | replace_first: 'loading="lazy"', 'loading="eager" fetchpriority="high"'
+  endif
+-%}
+
 <div
   class="section-background{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}"
 ></div>
@@ -94,7 +102,7 @@
                     | image_tag:
                       widths: '120, 240, 360',
                       sizes: '120px',
-                      loading: 'eager',
+                      loading: 'lazy',
                       alt: product.featured_image.alt,
                       class: 'promo-fav__image'
                   }}
