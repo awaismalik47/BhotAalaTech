@@ -1,8 +1,10 @@
 {%- doc -%}
   "We accept" list for the footer: one pill per payment method the shop offers, such as Cash on
   Delivery, JazzCash or Easypaisa. Methods come from the block's list setting, one per line,
-  so the merchant keeps it in step with what checkout really accepts. Shopify's own card icons
-  stay in the separate Payment icons block. Settings are read from `block.settings`.
+  so the merchant keeps it in step with what checkout really accepts. Each line can have a logo
+  (Logo 1 goes with line 1, and so on); the method's name becomes the logo's alt text, and a
+  method without a logo shows as a text pill. Shopify's own card icons stay in the separate
+  Payment icons block. Settings are read from `block.settings`.
 
   @example
   {% content_for 'block', type: 'payment-methods', id: 'footer-payment-methods' %}
@@ -18,9 +20,23 @@
   {%- endif -%}
   <ul class="payment-methods__list" role="list">
     {%- for method in methods -%}
-      {%- assign name = method | strip -%}
+      {%- liquid
+        assign name = method | strip
+        assign logo_key = 'logo_' | append: forloop.index
+        assign logo = block.settings[logo_key]
+      -%}
       {%- if name != blank -%}
-        <li class="payment-methods__item">{{ name | escape }}</li>
+        {%- if logo != blank -%}
+          <li class="payment-methods__item payment-methods__item--logo">
+            {{
+              logo
+              | image_url: height: 64
+              | image_tag: height: 32, loading: 'lazy', alt: name, class: 'payment-methods__logo'
+            }}
+          </li>
+        {%- else -%}
+          <li class="payment-methods__item">{{ name | escape }}</li>
+        {%- endif -%}
       {%- endif -%}
     {%- endfor -%}
   </ul>
@@ -59,8 +75,28 @@
     overflow-wrap: anywhere;
   }
 
-  /* The first method (usually Cash on Delivery) is highlighted */
-  .payment-methods__item:first-child {
+  /* Logos sit on a white chip so coloured artwork reads on any footer scheme */
+  .payment-methods__item--logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    border-color: rgb(var(--color-foreground-rgb) / var(--opacity-10));
+    background-color: #fff;
+  }
+
+  .payment-methods__logo {
+    display: block;
+    width: auto;
+    height: 28px;
+    max-width: 96px;
+    object-fit: contain;
+  }
+
+  /* The first method (usually Cash on Delivery) is highlighted when it is a text pill */
+  .payment-methods__item:first-child:not(.payment-methods__item--logo) {
     border-color: var(--brand-accent);
     background-color: var(--brand-accent);
     color: var(--brand-on-accent);
@@ -84,6 +120,44 @@
       "label": "t:bhotaala.blocks.payment_methods.methods",
       "info": "t:bhotaala.blocks.payment_methods.methods_info",
       "default": "Cash on Delivery\nJazzCash\nEasypaisa\nBank Transfer\nDebit / Credit Card"
+    },
+    {
+      "type": "header",
+      "content": "t:bhotaala.blocks.payment_methods.logos"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:bhotaala.blocks.payment_methods.logos_info"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo_1",
+      "label": "t:bhotaala.blocks.payment_methods.logo_1"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo_2",
+      "label": "t:bhotaala.blocks.payment_methods.logo_2"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo_3",
+      "label": "t:bhotaala.blocks.payment_methods.logo_3"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo_4",
+      "label": "t:bhotaala.blocks.payment_methods.logo_4"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo_5",
+      "label": "t:bhotaala.blocks.payment_methods.logo_5"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo_6",
+      "label": "t:bhotaala.blocks.payment_methods.logo_6"
     }
   ],
   "presets": [

@@ -221,7 +221,15 @@
         "name": "Payment methods",
         "heading": "Heading",
         "methods": "Payment methods",
-        "methods_info": "One per line. List only methods your checkout really accepts."
+        "methods_info": "One per line. List only methods your checkout really accepts.",
+        "logos": "Logos",
+        "logos_info": "Logo 1 goes with the first line of the list, Logo 2 with the second, and so on. Use the method's official logo; a line without a logo shows as text.",
+        "logo_1": "Logo 1",
+        "logo_2": "Logo 2",
+        "logo_3": "Logo 3",
+        "logo_4": "Logo 4",
+        "logo_5": "Logo 5",
+        "logo_6": "Logo 6"
       },
       "product_tab": {
         "name": "Tab",

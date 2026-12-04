@@ -294,17 +294,11 @@
                 "show_inventory_quantity": true
               },
               "blocks": {}
-            },
-            "pdp_highlights": {
-              "type": "product-highlights",
-              "settings": {},
-              "blocks": {}
             }
           },
           "block_order": [
             "group_icgrde",
             "pdp_price_group",
-            "pdp_highlights",
             "variant_picker_R3rGDr",
             "pdp_inventory",
             "buy_buttons_eYQEYi",
