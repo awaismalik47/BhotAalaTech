@@ -45,6 +45,16 @@
 {%- elsif variant == 'drawer' -%}
   {%- if wa_url != blank or phone != blank -%}
     <div class="header-contact header-contact--drawer">
+      <p class="header-contact__help">
+        <span class="header-contact__help-title">{{ 'bhotaala.menu_drawer.help_title' | t }}</span>
+        <span class="header-contact__help-text">
+          {%- if settings.show_open_parcel -%}
+            {{- 'bhotaala.promises.cart_trust_open_parcel' | t -}}
+          {%- else -%}
+            {{- 'bhotaala.promises.cod' | t -}}
+          {%- endif -%}
+        </span>
+      </p>
       {%- if wa_url != blank -%}
         <a class="button header-contact__button header-contact__button--whatsapp" href="{{ wa_url }}" target="_blank" rel="noopener">
           <span class="svg-wrapper header-contact__icon">{{ 'icon-whatsapp.svg' | inline_asset_content }}</span>
@@ -113,6 +123,42 @@
     padding: 16px var(--drawer-padding, 20px) max(16px, env(safe-area-inset-bottom));
     border-block-start: 1px solid var(--brand-border);
     background-color: var(--color-background);
+  }
+
+  /* The help card always sits last, pinned to the bottom of the menu */
+  .header-contact--drawer {
+    order: 2;
+    grid-template-columns: minmax(0, 1fr) auto;
+    box-shadow: 0 -10px 24px rgb(17 19 21 / 0.06);
+  }
+
+  .header-contact__help {
+    display: grid;
+    grid-column: 1 / -1;
+    gap: 2px;
+    margin: 0;
+  }
+
+  .header-contact__help-title {
+    font-weight: 700;
+    font-size: 0.9375rem;
+  }
+
+  .header-contact__help-text {
+    color: rgb(var(--color-foreground-rgb) / var(--opacity-70));
+    font-size: 0.8125rem;
+  }
+
+  .header-contact--drawer .header-contact__button {
+    min-width: 0;
+    padding-inline: 18px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  /* A single button (WhatsApp or call only) takes the full row */
+  .header-contact--drawer .header-contact__button:only-of-type {
+    grid-column: 1 / -1;
   }
 
   .header-contact__button {

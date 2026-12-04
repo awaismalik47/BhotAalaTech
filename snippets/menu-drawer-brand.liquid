@@ -1,0 +1,14 @@
+{%- doc -%}
+  Shop logo linking home, for the top bar of the mobile menu. Falls back to the shop name
+  when no logo is set in Theme settings → Logo.
+
+  @example
+  {% render 'menu-drawer-brand' %}
+{%- enddoc -%}
+<a class="menu-drawer__brand" href="{{ routes.root_url }}">
+  {%- if settings.logo != blank -%}
+    {{- settings.logo | image_url: height: 64 | image_tag: height: 32, loading: 'lazy', alt: shop.name, class: 'menu-drawer__brand-logo' -}}
+  {%- else -%}
+    {{- shop.name | escape -}}
+  {%- endif -%}
+</a>

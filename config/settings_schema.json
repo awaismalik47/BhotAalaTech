@@ -225,6 +225,12 @@
       },
       {
         "type": "checkbox",
+        "id": "whatsapp_drawer_link",
+        "label": "t:bhotaala.settings.whatsapp.drawer_link",
+        "default": true
+      },
+      {
+        "type": "checkbox",
         "id": "whatsapp_drawer_phone",
         "label": "t:bhotaala.sections.header.show_drawer_phone",
         "default": true

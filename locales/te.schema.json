@@ -58,7 +58,8 @@
         "text_color": "Button text colour",
         "text_color_info": "Dark text on WhatsApp green meets contrast guidelines; white text does not.",
         "phone": "Phone number",
-        "phone_info": "Shown as a call link, e.g. +92 300 1234567."
+        "phone_info": "Shown as a call link, e.g. +92 300 1234567.",
+        "drawer_link": "Show WhatsApp button in the mobile menu"
       },
       "promises": {
         "name": "Store promises",

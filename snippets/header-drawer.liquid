@@ -81,16 +81,19 @@
         {% endif %}
       "
     >
-      <button
-        class="button close-button menu-drawer__close-button focus-inset"
-        type="button"
-        aria-label="{{ 'actions.close' | t }}"
-        on:click="/close"
-      >
-        <span class="svg-wrapper header-drawer-icon header-drawer-icon--close">
-          {{- 'icon-close-menu.svg' | inline_asset_content -}}
-        </span>
-      </button>
+      <div class="menu-drawer__topbar">
+        {%- render 'menu-drawer-brand' -%}
+        <button
+          class="button close-button menu-drawer__close-button focus-inset"
+          type="button"
+          aria-label="{{ 'actions.close' | t }}"
+          on:click="/close"
+        >
+          <span class="svg-wrapper header-drawer-icon header-drawer-icon--close">
+            {{- 'icon-close-menu.svg' | inline_asset_content -}}
+          </span>
+        </button>
+      </div>
       <nav
         class="menu-drawer__navigation"
         style="
@@ -592,7 +595,7 @@
       {% render 'header-contact',
         variant: 'drawer',
         label: settings.whatsapp_header_label,
-        show_whatsapp: settings.whatsapp_header_link,
+        show_whatsapp: settings.whatsapp_drawer_link,
         show_phone: settings.whatsapp_drawer_phone
       %}
       <div
@@ -751,6 +754,9 @@
           class="menu-drawer__featured-content"
           style="--menu-drawer-animation-index: {{ linklist.links.size | plus: 1 }};"
         >
+          <p class="menu-drawer__featured-heading menu-drawer__animated-element">
+            {{- 'bhotaala.menu_drawer.featured' | t -}}
+          </p>
           <ul class="menu-drawer__featured-content-list menu-drawer__animated-element list-unstyled">
             {% if top_level_featured_collections.size > 0 %}
               {%- for collection in top_level_featured_collections limit: max_featured_items -%}
@@ -1544,5 +1550,152 @@
 
   .drawer-localization .language-selector .svg-wrapper.icon-caret svg {
     transform: none;
+  }
+
+  /* ---------- BhotAala drawer polish ---------- */
+
+  /* Top bar: shop logo with a round close button */
+  .menu-drawer__topbar {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 18px;
+    border-block-end: 1px solid rgb(var(--color-foreground-rgb) / var(--opacity-10));
+    background-color: var(--color-background);
+  }
+
+  .menu-drawer__brand {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--color-foreground);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .menu-drawer__brand-logo {
+    display: block;
+    width: auto;
+    height: 32px;
+  }
+
+  .menu-drawer__topbar .menu-drawer__close-button.menu-drawer__close-button {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 50%;
+    background-color: #f3f4f6;
+    box-shadow: none;
+  }
+
+  .menu-drawer__topbar .menu-drawer__close-button:hover {
+    background-color: var(--brand-accent);
+    color: var(--brand-on-accent);
+  }
+
+  /* Main links: calm rows with a soft divider and an arrow; the current page gets a lime bar */
+  .menu-drawer__navigation {
+    padding-block-start: 8px;
+  }
+
+  .menu-drawer__menu.has-submenu > .menu-drawer__list-item {
+    border-block-end: 1px solid rgb(var(--color-foreground-rgb) / var(--opacity-10));
+  }
+
+  .menu-drawer__menu-item--mainlist {
+    min-height: 56px;
+    padding-block: 6px;
+  }
+
+  .menu-drawer__menu-item--mainlist .menu-drawer__menu-item-text {
+    font-size: 1.0625rem;
+    font-weight: 600;
+  }
+
+  a.menu-drawer__menu-item--mainlist::after {
+    content: '';
+    flex: none;
+    width: 8px;
+    height: 8px;
+    margin-inline-end: 6px;
+    border-block-start: 2px solid currentcolor;
+    border-inline-end: 2px solid currentcolor;
+    opacity: 0.45;
+    transform: rotate(45deg);
+  }
+
+  [dir='rtl'] a.menu-drawer__menu-item--mainlist::after {
+    transform: rotate(-135deg);
+  }
+
+  .menu-drawer__menu-item--mainlist[aria-current='page'] {
+    box-shadow: inset 3px 0 0 var(--brand-accent);
+    padding-inline-start: 12px;
+  }
+
+  /* Collection tiles: a compact swipe row with a small heading, above the help card */
+  .menu-drawer__featured-content {
+    order: 1;
+    padding-block: 20px 8px;
+  }
+
+  .menu-drawer__featured-heading {
+    margin: 0 0 10px;
+    padding-inline: 18px;
+    color: rgb(var(--color-foreground-rgb) / var(--opacity-70));
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .menu-drawer__featured-content-list {
+    gap: 10px;
+    padding-block-end: 8px;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+
+  .menu-drawer__featured-content-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .menu-drawer__featured-content-list-item {
+    scroll-snap-align: start;
+  }
+
+  .menu-drawer__featured-content .menu-drawer__featured-content-list {
+    padding-inline: 18px;
+    scroll-padding-inline: 18px;
+  }
+
+  .menu-drawer__featured-content .menu-drawer__featured-content-list-item {
+    margin-inline: 0;
+  }
+
+  .menu-drawer__featured-content-list-item--collection img.resource-card__image {
+    width: 136px;
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+
+  .menu-drawer__featured-content-list-item--collection .resource-card {
+    overflow: hidden;
+    border-radius: 14px;
+  }
+
+  .menu-drawer__featured-content-list-item--collection .resource-card__title {
+    font-size: 0.875rem;
+  }
+
+  .menu-drawer__utility-links {
+    order: 1;
   }
 {% endstylesheet %}

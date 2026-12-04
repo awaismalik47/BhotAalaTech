@@ -697,9 +697,8 @@
               },
               "blocks": {}
             },
-            "product_card_gallery_677WP3": {
+            "card-gallery": {
               "type": "_product-card-gallery",
-              "name": "t:names.product_card_media",
               "settings": {
                 "image_ratio": "square",
                 "border": "none",
@@ -739,7 +738,7 @@
               },
               "blocks": {}
             },
-            "product_title_YXxMTj": {
+            "product_title_4nY4eT": {
               "type": "product-title",
               "name": "t:names.product_title",
               "settings": {
@@ -764,7 +763,15 @@
               },
               "blocks": {}
             },
-            "product_review": {
+            "card_spec": {
+              "type": "metafield-text",
+              "settings": {
+                "key": "custom.card_spec",
+                "style": "caption"
+              },
+              "blocks": {}
+            },
+            "card_review": {
               "type": "review",
               "settings": {
                 "stars_style": "shaded",
@@ -776,9 +783,8 @@
               },
               "blocks": {}
             },
-            "price_JQzVV4": {
+            "price_EzJzMm": {
               "type": "price",
-              "name": "t:names.product_price",
               "settings": {
                 "show_sale_price_first": true,
                 "show_installments": false,
@@ -817,11 +823,12 @@
           },
           "block_order": [
             "card_badge",
-            "product_card_gallery_677WP3",
+            "card-gallery",
             "card_type",
-            "product_title_YXxMTj",
-            "product_review",
-            "price_JQzVV4",
+            "product_title_4nY4eT",
+            "card_spec",
+            "card_review",
+            "price_EzJzMm",
             "card_savings",
             "card_cta"
           ]
@@ -1269,9 +1276,8 @@
               },
               "blocks": {}
             },
-            "product_card_gallery_677WP3": {
+            "card-gallery": {
               "type": "_product-card-gallery",
-              "name": "t:names.product_card_media",
               "settings": {
                 "image_ratio": "square",
                 "border": "none",
@@ -1311,7 +1317,7 @@
               },
               "blocks": {}
             },
-            "product_title_YXxMTj": {
+            "product_title_4nY4eT": {
               "type": "product-title",
               "name": "t:names.product_title",
               "settings": {
@@ -1336,7 +1342,15 @@
               },
               "blocks": {}
             },
-            "product_review": {
+            "card_spec": {
+              "type": "metafield-text",
+              "settings": {
+                "key": "custom.card_spec",
+                "style": "caption"
+              },
+              "blocks": {}
+            },
+            "card_review": {
               "type": "review",
               "settings": {
                 "stars_style": "shaded",
@@ -1348,9 +1362,8 @@
               },
               "blocks": {}
             },
-            "price_JQzVV4": {
+            "price_EzJzMm": {
               "type": "price",
-              "name": "t:names.product_price",
               "settings": {
                 "show_sale_price_first": true,
                 "show_installments": false,
@@ -1389,11 +1402,12 @@
           },
           "block_order": [
             "card_badge",
-            "product_card_gallery_677WP3",
+            "card-gallery",
             "card_type",
-            "product_title_YXxMTj",
-            "product_review",
-            "price_JQzVV4",
+            "product_title_4nY4eT",
+            "card_spec",
+            "card_review",
+            "price_EzJzMm",
             "card_savings",
             "card_cta"
           ]
@@ -1550,16 +1564,15 @@
             "padding-inline-end": 8
           },
           "blocks": {
-            "card_badge_D76d8Q": {
+            "card_badge": {
               "type": "card-badge",
               "settings": {
                 "tags": "Trending\nBest Seller\nGaming\nSilent Mouse=Silent\nBluetooth Mouse=Bluetooth\nBluetooth Keyboard=Bluetooth\nWireless Mouse=Wireless\nWireless Keyboard=Wireless\nRGB Keyboard=RGB\nHeadset with Mic=With mic\nPresentation Remote=Presenter\nWired Keyboard=Wired\nWired Mouse=Wired"
               },
               "blocks": {}
             },
-            "product_card_gallery_dm64wp": {
+            "card-gallery": {
               "type": "_product-card-gallery",
-              "name": "t:names.product_card_media",
               "settings": {
                 "image_ratio": "square",
                 "border": "none",
@@ -1574,7 +1587,7 @@
               },
               "blocks": {}
             },
-            "text_ytqPyW": {
+            "card_type": {
               "type": "text",
               "settings": {
                 "text": "<p>{{ closest.product.vendor }}</p>",
@@ -1599,7 +1612,7 @@
               },
               "blocks": {}
             },
-            "product_title_khVqUA": {
+            "product_title_4nY4eT": {
               "type": "product-title",
               "name": "t:names.product_title",
               "settings": {
@@ -1624,7 +1637,15 @@
               },
               "blocks": {}
             },
-            "review_HPmNPt": {
+            "card_spec": {
+              "type": "metafield-text",
+              "settings": {
+                "key": "custom.card_spec",
+                "style": "caption"
+              },
+              "blocks": {}
+            },
+            "card_review": {
               "type": "review",
               "settings": {
                 "stars_style": "shaded",
@@ -1636,9 +1657,8 @@
               },
               "blocks": {}
             },
-            "price_dbRAVQ": {
+            "price_EzJzMm": {
               "type": "price",
-              "name": "t:names.product_price",
               "settings": {
                 "show_sale_price_first": true,
                 "show_installments": false,
@@ -1659,7 +1679,7 @@
               },
               "blocks": {}
             },
-            "savings_JGETW6": {
+            "card_savings": {
               "type": "savings",
               "settings": {
                 "style": "filled",
@@ -1667,7 +1687,7 @@
               },
               "blocks": {}
             },
-            "card_add_to_cart_ndTNHB": {
+            "card_cta": {
               "type": "card-add-to-cart",
               "settings": {
                 "show_buy_now": true
@@ -1676,14 +1696,15 @@
             }
           },
           "block_order": [
-            "card_badge_D76d8Q",
-            "product_card_gallery_dm64wp",
-            "text_ytqPyW",
-            "product_title_khVqUA",
-            "review_HPmNPt",
-            "price_dbRAVQ",
-            "savings_JGETW6",
-            "card_add_to_cart_ndTNHB"
+            "card_badge",
+            "card-gallery",
+            "card_type",
+            "product_title_4nY4eT",
+            "card_spec",
+            "card_review",
+            "price_EzJzMm",
+            "card_savings",
+            "card_cta"
           ]
         }
       },

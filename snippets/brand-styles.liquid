@@ -384,6 +384,19 @@
     margin-inline: 0 8px;
   }
 
+  /* Phones: the quick nav's search pill replaces the header search button while it is on
+     screen (quick-nav.js); the button fades back once the pill scrolls under the header. */
+  @media screen and (max-width: 749px) {
+    #header-component .search-action {
+      transition: opacity 0.2s ease, visibility 0.2s ease;
+    }
+
+    html[data-quick-search='visible'] #header-component .search-action {
+      visibility: hidden;
+      opacity: 0;
+    }
+  }
+
   /* Desktop menu: bold labels that turn into pills on hover; the current page sits on grey */
   #header-component .menu-list__link-title {
     padding: 8px 14px;

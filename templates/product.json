@@ -483,7 +483,7 @@
           "static": true,
           "settings": {
             "product_card_gap": 4,
-            "background_color": "#FFFFFF",
+            "background_color": "#ffffff",
             "border": "solid",
             "border_width": 1,
             "border_opacity": 100,
@@ -495,9 +495,15 @@
             "padding-inline-end": 8
           },
           "blocks": {
-            "product_card_gallery_DNizbJ": {
+            "card_badge": {
+              "type": "card-badge",
+              "settings": {
+                "tags": "Trending\nBest Seller\nGaming\nSilent Mouse=Silent\nBluetooth Mouse=Bluetooth\nBluetooth Keyboard=Bluetooth\nWireless Mouse=Wireless\nWireless Keyboard=Wireless\nRGB Keyboard=RGB\nHeadset with Mic=With mic\nPresentation Remote=Presenter\nWired Keyboard=Wired\nWired Mouse=Wired"
+              },
+              "blocks": {}
+            },
+            "card-gallery": {
               "type": "_product-card-gallery",
-              "name": "t:names.product_card_media",
               "settings": {
                 "image_ratio": "square",
                 "border": "none",
@@ -512,7 +518,32 @@
               },
               "blocks": {}
             },
-            "product_title_M7MJkb": {
+            "card_type": {
+              "type": "text",
+              "settings": {
+                "text": "<p>{{ closest.product.vendor }}</p>",
+                "width": "100%",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "custom",
+                "font": "var(--font-subheading--family)",
+                "font_size": "0.625rem",
+                "line_height": "normal",
+                "letter_spacing": "loose",
+                "case": "uppercase",
+                "wrap": "pretty",
+                "text_color": "#3f6212",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 8,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "product_title_4nY4eT": {
               "type": "product-title",
               "name": "t:names.product_title",
               "settings": {
@@ -537,7 +568,27 @@
               },
               "blocks": {}
             },
-            "price_gLWgA6": {
+            "card_spec": {
+              "type": "metafield-text",
+              "settings": {
+                "key": "custom.card_spec",
+                "style": "caption"
+              },
+              "blocks": {}
+            },
+            "card_review": {
+              "type": "review",
+              "settings": {
+                "stars_style": "shaded",
+                "show_number": true,
+                "text_color": "",
+                "type_preset": "paragraph",
+                "width": "100%",
+                "alignment": "left"
+              },
+              "blocks": {}
+            },
+            "price_EzJzMm": {
               "type": "price",
               "settings": {
                 "show_sale_price_first": true,
@@ -559,35 +610,12 @@
               },
               "blocks": {}
             },
-            "card_spec": {
-              "type": "metafield-text",
+            "card_savings": {
+              "type": "savings",
               "settings": {
-                "key": "custom.card_spec",
-                "style": "caption"
+                "style": "filled",
+                "show_percent": false
               },
-              "blocks": {}
-            },
-            "card_type": {
-              "type": "text",
-              "settings": {
-                "text": "<p>{{ closest.product.vendor }}</p>",
-                "width": "100%",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "custom",
-                "font": "var(--font-subheading--family)",
-                "font_size": "0.625rem",
-                "letter_spacing": "loose",
-                "case": "uppercase",
-                "wrap": "pretty",
-                "text_color": "#3F6212",
-                "padding-block-start": 8
-              },
-              "blocks": {}
-            },
-            "card_badge": {
-              "type": "card-badge",
-              "settings": {},
               "blocks": {}
             },
             "card_cta": {
@@ -596,23 +624,16 @@
                 "show_buy_now": true
               },
               "blocks": {}
-            },
-            "card_savings": {
-              "type": "savings",
-              "settings": {
-                "style": "filled",
-                "show_percent": false
-              },
-              "blocks": {}
             }
           },
           "block_order": [
             "card_badge",
-            "product_card_gallery_DNizbJ",
+            "card-gallery",
             "card_type",
-            "product_title_M7MJkb",
+            "product_title_4nY4eT",
             "card_spec",
-            "price_gLWgA6",
+            "card_review",
+            "price_EzJzMm",
             "card_savings",
             "card_cta"
           ]
@@ -676,7 +697,7 @@
           "static": true,
           "settings": {
             "product_card_gap": 4,
-            "background_color": "#FFFFFF",
+            "background_color": "#ffffff",
             "border": "solid",
             "border_width": 1,
             "border_opacity": 100,
@@ -688,9 +709,15 @@
             "padding-inline-end": 8
           },
           "blocks": {
-            "product_card_gallery_DNizbJ": {
+            "card_badge": {
+              "type": "card-badge",
+              "settings": {
+                "tags": "Trending\nBest Seller\nGaming\nSilent Mouse=Silent\nBluetooth Mouse=Bluetooth\nBluetooth Keyboard=Bluetooth\nWireless Mouse=Wireless\nWireless Keyboard=Wireless\nRGB Keyboard=RGB\nHeadset with Mic=With mic\nPresentation Remote=Presenter\nWired Keyboard=Wired\nWired Mouse=Wired"
+              },
+              "blocks": {}
+            },
+            "card-gallery": {
               "type": "_product-card-gallery",
-              "name": "t:names.product_card_media",
               "settings": {
                 "image_ratio": "square",
                 "border": "none",
@@ -705,7 +732,32 @@
               },
               "blocks": {}
             },
-            "product_title_M7MJkb": {
+            "card_type": {
+              "type": "text",
+              "settings": {
+                "text": "<p>{{ closest.product.vendor }}</p>",
+                "width": "100%",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "custom",
+                "font": "var(--font-subheading--family)",
+                "font_size": "0.625rem",
+                "line_height": "normal",
+                "letter_spacing": "loose",
+                "case": "uppercase",
+                "wrap": "pretty",
+                "text_color": "#3f6212",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 8,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "product_title_4nY4eT": {
               "type": "product-title",
               "name": "t:names.product_title",
               "settings": {
@@ -730,7 +782,27 @@
               },
               "blocks": {}
             },
-            "price_gLWgA6": {
+            "card_spec": {
+              "type": "metafield-text",
+              "settings": {
+                "key": "custom.card_spec",
+                "style": "caption"
+              },
+              "blocks": {}
+            },
+            "card_review": {
+              "type": "review",
+              "settings": {
+                "stars_style": "shaded",
+                "show_number": true,
+                "text_color": "",
+                "type_preset": "paragraph",
+                "width": "100%",
+                "alignment": "left"
+              },
+              "blocks": {}
+            },
+            "price_EzJzMm": {
               "type": "price",
               "settings": {
                 "show_sale_price_first": true,
@@ -752,35 +824,12 @@
               },
               "blocks": {}
             },
-            "card_spec": {
-              "type": "metafield-text",
+            "card_savings": {
+              "type": "savings",
               "settings": {
-                "key": "custom.card_spec",
-                "style": "caption"
+                "style": "filled",
+                "show_percent": false
               },
-              "blocks": {}
-            },
-            "card_type": {
-              "type": "text",
-              "settings": {
-                "text": "<p>{{ closest.product.vendor }}</p>",
-                "width": "100%",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "custom",
-                "font": "var(--font-subheading--family)",
-                "font_size": "0.625rem",
-                "letter_spacing": "loose",
-                "case": "uppercase",
-                "wrap": "pretty",
-                "text_color": "#3F6212",
-                "padding-block-start": 8
-              },
-              "blocks": {}
-            },
-            "card_badge": {
-              "type": "card-badge",
-              "settings": {},
               "blocks": {}
             },
             "card_cta": {
@@ -789,23 +838,16 @@
                 "show_buy_now": true
               },
               "blocks": {}
-            },
-            "card_savings": {
-              "type": "savings",
-              "settings": {
-                "style": "filled",
-                "show_percent": false
-              },
-              "blocks": {}
             }
           },
           "block_order": [
             "card_badge",
-            "product_card_gallery_DNizbJ",
+            "card-gallery",
             "card_type",
-            "product_title_M7MJkb",
+            "product_title_4nY4eT",
             "card_spec",
-            "price_gLWgA6",
+            "card_review",
+            "price_EzJzMm",
             "card_savings",
             "card_cta"
           ]

@@ -33,7 +33,8 @@
 {%- endcapture -%}
 
 {%- if s.show_search or chips != blank -%}
-  <div
+  <script src="{{ 'quick-nav.js' | asset_url }}" type="module" fetchpriority="low"></script>
+  <quick-nav-component
     class="quick-nav section section--{{ s.section_width }}{% unless s.show_on_desktop %} quick-nav--mobile-only{% endunless %}"
     style="--quick-nav-pad-top: {{ s.padding-block-start }}px; --quick-nav-pad-bottom: {{ s.padding-block-end }}px;"
   >
@@ -42,6 +43,7 @@
       <button
         type="button"
         class="quick-nav__search"
+        ref="search"
         on:click="#search-modal/showDialog"
         aria-haspopup="dialog"
       >
@@ -60,7 +62,7 @@
       </nav>
     {%- endif -%}
     </div>
-  </div>
+  </quick-nav-component>
 {%- endif -%}
 
 {% stylesheet %}

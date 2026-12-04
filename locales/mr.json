@@ -94,6 +94,10 @@
     "quick_nav": {
       "search": "Search gadgets, brands and more",
       "label": "Shop quickly"
+    },
+    "menu_drawer": {
+      "featured": "Shop collections",
+      "help_title": "Need help ordering?"
     }
   },
   "accessibility": {
