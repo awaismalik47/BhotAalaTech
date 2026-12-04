@@ -1,0 +1,171 @@
+{% comment %}
+  Section contract.
+  Full artwork banner: one designed image (text, button and product shots are part of the art),
+  with an optional separate image for phones, and the whole banner as a single link.
+  The alt text comes from each image's own alt in Files. Renders nothing without an image,
+  except in the theme editor where a placeholder shows.
+  @example
+  <!-- Add "Image banner" to a page, pick the desktop image, the mobile image and a link -->
+{% endcomment %}
+
+{%- liquid
+  assign desktop = section.settings.image
+  assign mobile = section.settings.image_mobile | default: desktop
+  assign link = section.settings.link
+  assign loading = 'lazy'
+  if section.index <= 2
+    assign loading = 'eager'
+  endif
+-%}
+
+{%- if desktop != blank or request.design_mode -%}
+  <div
+    class="section section--{{ section.settings.section_width }} spacing-style image-banner"
+    style="{% render 'spacing-style', settings: section.settings %} --image-banner-radius: {{ section.settings.radius }}px;"
+  >
+    {%- if desktop != blank -%}
+      {%- if link != blank -%}<a class="image-banner__link" href="{{ link }}">{%- endif -%}
+      <picture class="image-banner__picture">
+        {%- if section.settings.image_mobile != blank -%}
+          <source
+            media="(max-width: 749px)"
+            srcset="{{ mobile | image_url: width: 750 }} 750w, {{ mobile | image_url: width: 1100 }} 1100w"
+            sizes="100vw"
+            width="{{ mobile.width }}"
+            height="{{ mobile.height }}"
+          >
+        {%- endif -%}
+        {{
+          desktop
+          | image_url: width: 2400
+          | image_tag:
+            widths: '750, 1100, 1500, 1800, 2400',
+            sizes: '(min-width: 1400px) 1400px, 100vw',
+            loading: loading,
+            alt: desktop.alt,
+            class: 'image-banner__image'
+        }}
+      </picture>
+      {%- if link != blank -%}</a>{%- endif -%}
+    {%- else -%}
+      {{ 'hero-apparel-1' | placeholder_svg_tag: 'image-banner__image image-banner__image--placeholder' }}
+    {%- endif -%}
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .image-banner__link {
+    display: block;
+    border-radius: var(--image-banner-radius);
+  }
+
+  .image-banner__link:focus-visible {
+    outline: 2px solid var(--brand-accent-ink);
+    outline-offset: 4px;
+  }
+
+  .image-banner__picture {
+    display: block;
+    overflow: hidden;
+    border-radius: var(--image-banner-radius);
+  }
+
+  .image-banner__image {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform 300ms ease-out;
+  }
+
+  .image-banner__image--placeholder {
+    aspect-ratio: 3 / 1;
+    border-radius: var(--image-banner-radius);
+    background-color: var(--brand-surface-1);
+  }
+
+  @media (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .image-banner__link:hover .image-banner__image {
+      transform: scale(1.015);
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:bhotaala.sections.image_banner.name",
+  "class": "image-banner-section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:bhotaala.sections.image_banner.image",
+      "info": "t:bhotaala.sections.image_banner.image_info"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "t:bhotaala.sections.image_banner.image_mobile",
+      "info": "t:bhotaala.sections.image_banner.image_mobile_info"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "t:bhotaala.sections.image_banner.link"
+    },
+    {
+      "type": "header",
+      "content": "t:content.layout"
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "t:settings.width",
+      "options": [
+        { "value": "page-width", "label": "t:options.page" },
+        { "value": "full-width", "label": "t:options.full" }
+      ],
+      "default": "page-width"
+    },
+    {
+      "type": "range",
+      "id": "radius",
+      "label": "t:bhotaala.sections.image_banner.radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "t:content.padding"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 8
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:bhotaala.sections.image_banner.name",
+      "category": "t:categories.banners"
+    }
+  ]
+}
+{% endschema %}

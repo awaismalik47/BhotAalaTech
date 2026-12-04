@@ -287,6 +287,15 @@
         "show_description": "Show description",
         "show_button": "Show button",
         "button_label": "Button label"
+      },
+      "image_banner": {
+        "name": "Image banner",
+        "image": "Desktop image",
+        "image_info": "Wide artwork, e.g. 2172 × 724 px. Set the image's alt text in Content → Files so search engines and screen readers can read it.",
+        "image_mobile": "Mobile image",
+        "image_mobile_info": "Optional tall artwork for phones, e.g. 1122 × 1402 px. Falls back to the desktop image.",
+        "link": "Link",
+        "radius": "Corner radius"
       }
     }
   },
