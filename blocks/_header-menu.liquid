@@ -129,7 +129,12 @@
             {% endif %}
             ref="menuitem"
           >
-            <span class="menu-list__link-title">{{- link.title -}}</span>
+            <span class="menu-list__link-title">
+              {%- if block_settings.show_icons -%}
+                {%- render 'menu-link-icon', link: link -%}
+              {%- endif -%}
+              {{- link.title -}}
+            </span>
           </a>
           {%- if link.links != blank -%}
             <button
@@ -238,6 +243,13 @@
         fetchpriority="low"
       ></script>
     </header-menu>
+    {%- comment -%} Track order link at the end of the menu row (desktop, menu on its own row) {%- endcomment -%}
+    {%- if block_settings.track_link != blank and block_settings.track_label != blank and section.settings.menu_row == 'bottom' -%}
+      <a class="header-track-order" href="{{ block_settings.track_link }}">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 6.5h11v9h-11zM13.5 9.5h4l3 3v3h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>
+        {{ block_settings.track_label | escape }}
+      </a>
+    {%- endif -%}
 {% endcase %}
 
 {% style %}
@@ -1096,6 +1108,25 @@
     {
       "type": "header",
       "content": "t:content.submenu_feature"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_icons",
+      "label": "t:bhotaala.blocks.header_menu.show_icons",
+      "info": "t:bhotaala.blocks.header_menu.show_icons_info",
+      "default": true
+    },
+    {
+      "type": "url",
+      "id": "track_link",
+      "label": "t:bhotaala.blocks.header_menu.track_link",
+      "info": "t:bhotaala.blocks.header_menu.track_link_info"
+    },
+    {
+      "type": "text",
+      "id": "track_label",
+      "label": "t:bhotaala.blocks.header_menu.track_label",
+      "default": "Track Order"
     },
     {
       "type": "text",

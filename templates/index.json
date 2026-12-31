@@ -2519,10 +2519,10 @@
         "button_link": "shopify://collections/all",
         "show_strip": true,
         "show_wave": true,
-        "panel_color": "#123f3d",
-        "accent_color": "#ff7a1a",
+        "panel_color": "#111315",
+        "accent_color": "#a6ff12",
         "text_color": "#ffffff",
-        "muted_color": "#cfe0dd",
+        "muted_color": "#b8bcc4",
         "section_width": "page-width",
         "padding-block-start": 32,
         "padding-block-end": 32

@@ -45,7 +45,7 @@
         "announcement_delivery": {
           "type": "_announcement",
           "settings": {
-            "text": "Free Delivery On Order Above 5000",
+            "text": "Free Delivery On Order Above <strong>5000</strong>",
             "link": "",
             "font": "var(--font-subheading--family)",
             "font_size": "0.875rem",
@@ -108,7 +108,10 @@
             "drawer_accordion": true,
             "drawer_accordion_expand_first": false,
             "drawer_dividers": true,
-            "drawer_divider_color": "{{ settings.color_palette.color2 }}"
+            "drawer_divider_color": "{{ settings.color_palette.color2 }}",
+            "show_icons": true,
+            "track_link": "/account",
+            "track_label": "Track Order"
           },
           "blocks": {}
         }
@@ -116,10 +119,10 @@
       "settings": {
         "logo_position": "left",
         "menu_position": "center",
-        "menu_row": "top",
+        "menu_row": "bottom",
         "customer_account_menu": "customer-account-main-menu",
         "show_search": true,
-        "search_position": "right",
+        "search_position": "left",
         "search_row": "top",
         "show_country": false,
         "country_selector_style": false,

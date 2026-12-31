@@ -11,6 +11,9 @@
   "bhotaala": {
     "settings": {
       "brand": {
+        "search_bar": "Search bar in the desktop header",
+        "search_bar_info": "Shows search as a wide field beside the logo. It opens the same search window.",
+        "search_bar_text": "Search bar text",
         "name": "Brand",
         "header_colors": "Brand accents",
         "info": "Used for highlights the core settings don't cover: sale prices, selected states, focus ring, stock status. Keep the accent to about 5–10% of any screen.",
@@ -134,6 +137,11 @@
         "style_dark": "Dark"
       },
       "header_menu": {
+        "show_icons": "Show icons on menu items",
+        "show_icons_info": "Icons are picked from each item's name, such as Home, Sale, Category, Gaming or Gifts.",
+        "track_link": "Track order link",
+        "track_link_info": "Shown at the end of the menu row when the menu is on its own row. Leave empty to hide.",
+        "track_label": "Track order label",
         "highlight_link": "Highlighted menu item",
         "highlight_link_info": "Exact title of a top-level menu item to show in the accent colour, e.g. Deals."
       },

@@ -171,6 +171,20 @@
       },
       {
         "type": "checkbox",
+        "id": "brand_search_bar",
+        "label": "t:bhotaala.settings.brand.search_bar",
+        "info": "t:bhotaala.settings.brand.search_bar_info",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "brand_search_bar_text",
+        "label": "t:bhotaala.settings.brand.search_bar_text",
+        "default": "Search for gadgets...",
+        "visible_if": "{{ settings.brand_search_bar }}"
+      },
+      {
+        "type": "checkbox",
         "id": "brand_card_sale_fraction",
         "label": "t:bhotaala.settings.brand.card_sale_fraction",
         "info": "t:bhotaala.settings.brand.card_sale_fraction_info",

@@ -413,8 +413,138 @@
     background-color: rgb(var(--brand-accent-rgb) / 0.28);
   }
 
+  /* The current page is a lime pill (with its icon), as in the storefront design */
   #header-component .menu-list__link--active .menu-list__link-title {
-    background-color: #f1f2f4;
+    background-color: var(--brand-accent);
+    color: var(--brand-on-accent);
+  }
+
+  #header-component .menu-list__link-title:has(.menu-link-icon) {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .menu-link-icon {
+    flex: none;
+  }
+
+  /* Menu on its own row: room between items, Track order pinned to the row's end */
+  @media screen and (min-width: 990px) {
+    #header-component .header__row--bottom {
+      position: relative;
+    }
+
+    #header-component .header__row--bottom .menu-list__list {
+      gap: 12px;
+    }
+
+    .header-track-order {
+      position: absolute;
+      inset-block: 0;
+      inset-inline-end: var(--page-margin, 40px);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding-inline-start: 24px;
+      border-inline-start: 1px solid rgb(var(--color-foreground-rgb) / 0.12);
+      margin-block: 14px;
+      color: var(--color-foreground);
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .header-track-order:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+
+  @media screen and (max-width: 989px) {
+    .header-track-order {
+      display: none;
+    }
+  }
+
+  /* Desktop search bar: the header's search button becomes a wide field beside the logo.
+     It still opens the theme's search dialog; the placeholder text is a theme setting. */
+  .search-action__bar-text {
+    display: none;
+  }
+
+  @media screen and (min-width: 990px) {
+    #header-component[data-menu-style='menu'] .header__row--top .header__columns:has(.search-action__bar-text) {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas: 'left right';
+    }
+
+    #header-component[data-menu-style='menu'] .header__row--top .header__column--left:has(.search-action__bar-text) {
+      flex: 1;
+      gap: clamp(24px, 6vw, 120px);
+    }
+
+    #header-component .header__column--left .search-action:has(.search-action__bar-text) {
+      flex: 1;
+      max-width: 790px;
+      margin-inline: 0;
+    }
+
+    #header-component .search-action:has(.search-action__bar-text) .header-actions__action {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 14px;
+      width: 100%;
+      height: 52px;
+      padding: 0 22px;
+      border-radius: 999px;
+      background-color: #f1f2f4;
+      background-clip: border-box;
+      color: rgb(var(--color-foreground-rgb) / 0.62);
+      transition: background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    #header-component .search-action:has(.search-action__bar-text) .header-actions__action:hover {
+      background-color: #e9ebee;
+    }
+
+    #header-component .search-action:has(.search-action__bar-text) .header-actions__action:focus-visible {
+      box-shadow: 0 0 0 3px rgb(var(--brand-accent-rgb) / 0.6);
+    }
+
+    #header-component .search-action:has(.search-action__bar-text) .svg-wrapper {
+      color: var(--color-foreground);
+    }
+
+    .search-action__bar-text {
+      display: block;
+      overflow: hidden;
+      font-size: 0.9375rem;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+
+  /* Announcement bar as an inset dark pill on desktop; bold words in the text turn accent */
+  @media screen and (min-width: 750px) {
+    .shopify-section:has(> .announcement-bar) {
+      padding: 10px var(--page-margin, 40px) 0;
+    }
+
+    .shopify-section:has(> .announcement-bar) > .section-background {
+      background-color: var(--color-background-page, #fff);
+    }
+
+    .shopify-section-group-header-group > aside.announcement-bar.section {
+      padding-inline: 12px;
+      border-radius: 999px;
+      background-color: var(--color-background);
+    }
+  }
+
+  .announcement-bar :is(strong, b) {
+    color: var(--brand-accent);
   }
 
   /* Menu drawer: calmer type size with room to tap, chevrons on a grey disc */

@@ -26,6 +26,10 @@
       <span class="svg-wrapper {% if display_style != 'icon' %}desktop:hidden{% endif %}">
         {{ 'icon-search.svg' | inline_asset_content }}
       </span>
+      {%- if settings.brand_search_bar and settings.brand_search_bar_text != blank -%}
+        {%- comment -%} Field-style placeholder for the desktop search bar (brand-styles); the button keeps its aria-label {%- endcomment -%}
+        <span class="search-action__bar-text" aria-hidden="true">{{ settings.brand_search_bar_text | escape }}</span>
+      {%- endif -%}
     </button>
   </search-button>
 {% endunless %}
