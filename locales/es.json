@@ -9,6 +9,16 @@
  */
 {
   "bhotaala": {
+    "showcase_hero": {
+      "label": "Featured offers",
+      "carousel": "carousel",
+      "slide": "slide",
+      "slide_label": "Slide {{ number }}",
+      "show_slide": "Show slide {{ number }}",
+      "previous": "Previous slide",
+      "next": "Next slide",
+      "pause": "Pause slideshow"
+    },
     "customer_messages": {
       "label": "Customer messages",
       "carousel": "carousel",
@@ -78,6 +88,7 @@
       "home": "Home"
     },
     "promo_hero": {
+      "add_to_cart": "Add {{ title }} to cart",
       "tiles_label": "Featured categories",
       "previous": "Previous",
       "next": "Next",

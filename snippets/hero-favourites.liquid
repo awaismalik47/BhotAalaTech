@@ -1,0 +1,388 @@
+{%- doc -%}
+  "Trending now" style column used by the home page heroes: a heading with an optional link
+  to the collection, then the first products of that collection as compact cards with price,
+  compare-at price and percent off. Owns its own CSS so every hero that renders it gets it.
+
+  @param {object} collection - Collection whose first products are listed
+  @param {string} heading - Column heading
+  @param {string} heading_id - Unique ID for the heading (aria-labelledby)
+  @param {number} count - How many products to list
+  @param {string} [link_label] - Label of the link to the collection; no link when blank
+  @param {string} [variant] - 'showcase': white rounded panel, flame icon and add-to-cart buttons
+    (single-variant products; others keep the arrow)
+
+  @example
+  {% render 'hero-favourites', collection: collections['trending-gadgets'], heading: 'Trending now', heading_id: 'Fav-1', count: 3, link_label: 'Shop trending' %}
+{%- enddoc -%}
+
+  <aside class="promo-hero__favourites{% if variant == 'showcase' %} promo-hero__favourites--showcase{% endif %}" aria-labelledby="{{ heading_id }}">
+    <div class="promo-hero__favourites-header">
+      <h2 class="promo-hero__favourites-heading" id="{{ heading_id }}">
+        {%- if variant == 'showcase' -%}
+          <svg class="promo-hero__favourites-flame" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" focusable="false"><path d="M12 22a8 8 0 0 0 8-8c0-4.6-3.4-7-4.6-10.3C13 6 13 8.3 13 9.4c-1.1-1.1-2.3-2.3-2.3-4.6C7.3 7.1 4 10.6 4 14a8 8 0 0 0 8 8z" fill="var(--brand-accent)"/><path d="M12 22a4 4 0 0 0 4-4c0-2.3-1.7-3.4-2.3-5.1-1 1.1-1.7 2.3-1.7 3.4-.6-.6-1.2-1.2-1.2-2.3C9.2 15 8 16.7 8 18a4 4 0 0 0 4 4z" fill="#fff"/></svg>
+        {%- endif -%}
+        {{- heading | escape -}}
+      </h2>
+      {%- if link_label != blank -%}
+        <a class="promo-hero__favourites-link" href="{{ collection.url }}">
+          {{- link_label | escape -}}
+          <svg viewBox="0 0 20 20" width="14" height="14" fill="currentColor" aria-hidden="true">
+            {%- render 'icon', icon: 'arrow' -%}
+          </svg>
+        </a>
+      {%- endif -%}
+    </div>
+
+    <ul class="promo-hero__favourites-list" role="list">
+      {%- for product in collection.products limit: count -%}
+        <li class="promo-fav">
+          <div class="promo-fav__media">
+            {%- if product.featured_image != blank -%}
+              {{
+                product.featured_image
+                | image_url: width: 360
+                | image_tag:
+                  widths: '120, 240, 360',
+                  sizes: '120px',
+                  loading: 'lazy',
+                  alt: product.featured_image.alt,
+                  class: 'promo-fav__image'
+              }}
+            {%- else -%}
+              {{ 'product-1' | placeholder_svg_tag: 'promo-fav__image' }}
+            {%- endif -%}
+          </div>
+          <div class="promo-fav__info">
+            <a class="promo-fav__title" href="{{ product.url }}">{{ product.title | escape }}</a>
+            {%- if product.type != blank -%}
+              <p class="promo-fav__type">{{ product.type | escape }}</p>
+            {%- endif -%}
+            <div class="promo-fav__footer">
+              {%- liquid
+                assign fav_variant = product.selected_or_first_available_variant
+                assign fav_on_sale = false
+                if fav_variant.compare_at_price > fav_variant.price
+                  assign fav_on_sale = true
+                  assign fav_percent = fav_variant.compare_at_price | minus: fav_variant.price | times: 100.0 | divided_by: fav_variant.compare_at_price | round
+                endif
+              -%}
+              <p class="promo-fav__price{% if fav_on_sale %} promo-fav__price--sale{% endif %}">
+                {%- if fav_on_sale -%}
+                  <span class="visually-hidden">{{ 'bhotaala.promo_hero.sale_price' | t }}</span>
+                {%- endif -%}
+                {%- if product.price_varies and fav_on_sale == false -%}
+                  {%- assign from_price = product.price_min | money -%}
+                  <span class="promo-fav__amount">{{ 'bhotaala.promo_hero.from_price' | t: price: from_price }}</span>
+                {%- else -%}
+                  <span class="promo-fav__amount">{{ fav_variant.price | money }}</span>
+                {%- endif -%}
+                {%- if fav_on_sale -%}
+                  <span class="visually-hidden">{{ 'bhotaala.promo_hero.regular_price' | t }}</span>
+                  <s class="promo-fav__compare">{{ fav_variant.compare_at_price | money }}</s>
+                  <span class="promo-fav__off">{{ 'bhotaala.promises.percent_off' | t: percent: fav_percent }}</span>
+                {%- endif -%}
+              </p>
+              {%- if variant == 'showcase' and product.available and product.has_only_default_variant -%}
+                {%- form 'product', product, class: 'promo-fav__cart-form' -%}
+                  <input type="hidden" name="id" value="{{ fav_variant.id }}">
+                  <button
+                    type="submit"
+                    class="promo-fav__cart"
+                    aria-label="{{ 'bhotaala.promo_hero.add_to_cart' | t: title: product.title | escape }}"
+                  >
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 3.5h2.6l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1l1.6-6.3H6.2"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17.5" cy="20" r="1.3"/></svg>
+                  </button>
+                {%- endform -%}
+              {%- else -%}
+                <span class="promo-fav__arrow" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor">
+                    {%- render 'icon', icon: 'arrow' -%}
+                  </svg>
+                </span>
+              {%- endif -%}
+            </div>
+          </div>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </aside>
+
+{% stylesheet %}
+  .promo-hero__favourites {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .promo-hero__favourites-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .promo-hero__favourites-heading {
+    margin: 0;
+    color: inherit;
+    font-family: var(--font-subheading--family);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .promo-hero__favourites-header::after {
+    content: '';
+    flex: 1;
+    order: 1;
+    height: 1px;
+    background-color: var(--brand-border);
+  }
+
+  .promo-hero__favourites-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    order: 2;
+    min-height: 44px;
+    color: var(--brand-accent-ink);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .promo-hero__favourites-link svg:dir(rtl) {
+    scale: -1 1;
+  }
+
+  .promo-hero__favourites-list {
+    display: grid;
+    flex: 1;
+    grid-auto-rows: 1fr;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .promo-fav {
+    position: relative;
+    display: grid;
+    grid-template-columns: clamp(88px, 32%, 128px) minmax(0, 1fr);
+    gap: 14px;
+    padding: 10px;
+    border: 1px solid var(--brand-border);
+    border-radius: 10px;
+    background-color: var(--color-background);
+    transition:
+      box-shadow 180ms ease-out,
+      border-color 180ms ease-out;
+  }
+
+  .promo-fav:hover {
+    border-color: rgb(var(--color-foreground-rgb) / var(--opacity-20));
+    box-shadow: 0 10px 24px -14px rgb(var(--color-foreground-rgb) / var(--opacity-40));
+  }
+
+  .promo-fav__media {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 8px;
+    background-color: var(--brand-surface-1);
+  }
+
+  .promo-fav__image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .promo-fav__info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .promo-fav__title {
+    display: -webkit-box;
+    overflow: hidden;
+    color: inherit;
+    font-family: var(--font-heading--family);
+    font-size: 0.9375rem;
+    line-height: 1.3;
+    text-decoration: none;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  /* Whole card opens the product */
+  .promo-fav__title::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 10px;
+  }
+
+  .promo-fav__title:focus-visible {
+    outline: none;
+  }
+
+  .promo-fav:has(.promo-fav__title:focus-visible) {
+    outline: 2px solid var(--brand-accent-ink);
+    outline-offset: 2px;
+  }
+
+  .promo-fav__type {
+    margin: 0;
+    color: var(--brand-muted);
+    font-size: 0.625rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .promo-fav__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-block-start: auto;
+  }
+
+  .promo-fav__price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 8px;
+    margin: 0;
+    font-family: var(--font-heading--family);
+    font-size: 1.125rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .promo-fav__compare {
+    color: var(--brand-muted);
+    font-size: 0.8125rem;
+  }
+
+  .promo-fav__price--sale .promo-fav__amount {
+    color: var(--brand-accent-ink);
+  }
+
+  .promo-fav__off {
+    padding: 1px 8px;
+    border-radius: 999px;
+    background-color: #c81e1e;
+    color: #ffffff;
+    font-family: var(--font-accent--family);
+    font-weight: var(--font-accent--weight);
+    font-size: 0.6875rem;
+  }
+
+  .promo-fav__arrow {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: var(--brand-accent);
+    color: var(--brand-on-accent);
+    transition: transform 180ms ease-out;
+  }
+
+  .promo-fav__arrow svg:dir(rtl) {
+    scale: -1 1;
+  }
+
+  .promo-fav:hover .promo-fav__arrow {
+    transform: translateX(3px);
+  }
+
+  /* Showcase hero: white rounded panel, flame heading, round lime cart buttons */
+  .promo-hero__favourites--showcase {
+    display: flex;
+    flex-direction: column;
+    padding: 22px 16px 16px;
+    border: 1px solid rgb(var(--color-foreground-rgb) / 0.08);
+    border-radius: 24px;
+    background-color: #fff;
+    box-shadow: 0 18px 40px -28px rgb(17 19 21 / 0.35);
+  }
+
+  .promo-hero__favourites--showcase .promo-hero__favourites-list {
+    flex: 1;
+    align-content: space-between;
+  }
+
+  .promo-hero__favourites--showcase .promo-hero__favourites-header::after {
+    display: none;
+  }
+
+  .promo-hero__favourites--showcase .promo-hero__favourites-heading {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .promo-hero__favourites-flame {
+    flex: none;
+  }
+
+  .promo-hero__favourites--showcase .promo-fav {
+    border-radius: 18px;
+    box-shadow: 0 8px 22px -18px rgb(17 19 21 / 0.45);
+  }
+
+  .promo-hero__favourites--showcase .promo-fav__amount {
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+
+  .promo-fav__cart-form {
+    position: relative;
+    z-index: 1;
+    flex: none;
+  }
+
+  .promo-fav__cart {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background-color: var(--brand-accent);
+    box-shadow: 0 8px 18px -8px rgb(var(--brand-accent-rgb) / 0.9);
+    color: var(--brand-on-accent);
+    cursor: pointer;
+    transition: transform 0.2s ease;
+  }
+
+  .promo-fav__cart:hover {
+    transform: scale(1.06);
+  }
+
+  .promo-fav__cart:focus-visible {
+    outline: 2px solid var(--brand-accent-ink);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .promo-fav__cart {
+      transition: none;
+    }
+
+    .promo-fav__cart:hover {
+      transform: none;
+    }
+  }
+{% endstylesheet %}

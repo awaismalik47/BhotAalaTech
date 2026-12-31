@@ -123,7 +123,8 @@
         "background_color": "#ffffff",
         "padding-block-start": 24,
         "padding-block-end": 32
-      }
+      },
+      "disabled": true
     },
     "hero_jVaWmY": {
       "type": "hero",
@@ -443,10 +444,10 @@
       "settings": {
         "mobile_direction": "normal",
         "mobile_speed": 28,
-        "bar_color": "#111315",
-        "icon_color": "#A6FF12",
-        "title_color": "#ffffff",
-        "text_color": "#b8bcc4",
+        "bar_color": "#ffffff",
+        "icon_color": "#111315",
+        "title_color": "#111315",
+        "text_color": "#5b6068",
         "section_width": "page-width",
         "background_color": "#ffffff",
         "padding-block-start": 8,
@@ -2527,9 +2528,108 @@
         "padding-block-start": 32,
         "padding-block-end": 32
       }
+    },
+    "showcase_hero": {
+      "type": "showcase-hero",
+      "blocks": {
+        "slide_tech": {
+          "type": "_hero-slide",
+          "settings": {
+            "image": "",
+            "product": "logitech-g213-prodigy-rgb-gaming-keyboard",
+            "eyebrow": "Upgrade Your Life",
+            "heading": "Smart Tech.",
+            "highlight": "Smarter You.",
+            "text": "Discover the latest gadgets at unbeatable prices!",
+            "button_label": "Shop Now",
+            "link": "",
+            "show_glow": true,
+            "background_color": ""
+          }
+        },
+        "slide_catear": {
+          "type": "_hero-slide",
+          "settings": {
+            "image": "",
+            "product": "led-cat-ear-wireless-headphones",
+            "eyebrow": "Glow up your playlist",
+            "heading": "Wireless sound.",
+            "highlight": "Colourful glow.",
+            "text": "LED cat ear headphones with a cute, colourful glow.",
+            "button_label": "Shop Now",
+            "link": "",
+            "show_glow": true,
+            "background_color": ""
+          }
+        },
+        "slide_glasses": {
+          "type": "_hero-slide",
+          "settings": {
+            "image": "",
+            "product": "xg89-smart-audio-glasses",
+            "eyebrow": "Bluetooth 6.0",
+            "heading": "Hear it.",
+            "highlight": "See it.",
+            "text": "Music and calls, right in your frames.",
+            "button_label": "Shop Now",
+            "link": "",
+            "show_glow": true,
+            "background_color": ""
+          }
+        },
+        "card_gaming": {
+          "type": "_hero-card",
+          "settings": {
+            "style": "light",
+            "background_color": "",
+            "image": "",
+            "product": "logitech-g402-hyperion-fury-gaming-mouse",
+            "heading": "Gaming",
+            "highlight": "Gear",
+            "text": "Play More. Win More.",
+            "button_label": "Explore",
+            "link": "shopify://collections/gaming-gear"
+          }
+        },
+        "card_accessories": {
+          "type": "_hero-card",
+          "settings": {
+            "style": "dark",
+            "background_color": "",
+            "image": "",
+            "product": "zoro-level-3-wireless-gaming-earbuds",
+            "heading": "Accessories",
+            "highlight": "That Inspire",
+            "text": "Small Gadgets. Big Impact.",
+            "button_label": "Shop Accessories",
+            "link": "shopify://collections/computer-accessories"
+          }
+        }
+      },
+      "block_order": [
+        "slide_tech",
+        "slide_catear",
+        "slide_glasses",
+        "card_gaming",
+        "card_accessories"
+      ],
+      "settings": {
+        "autoplay": false,
+        "autoplay_speed": 6,
+        "show_swooshes": true,
+        "show_favourites": true,
+        "favourites_heading": "Trending Now",
+        "favourites_collection": "trending-gadgets",
+        "favourites_link_label": "Shop trending",
+        "favourites_count": 3,
+        "section_width": "page-width",
+        "padding-block-start": 16,
+        "padding-block-end": 20
+      }
     }
   },
   "order": [
+    "showcase_hero",
     "promo_hero",
     "hero_jVaWmY",
     "trust_bar",

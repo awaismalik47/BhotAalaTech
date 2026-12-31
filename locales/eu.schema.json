@@ -88,6 +88,32 @@
       }
     },
     "blocks": {
+      "hero_slide": {
+        "name": "Hero slide",
+        "image": "Product image",
+        "image_info": "A product photo on a clear or dark background works best. Uses the product's photo when empty.",
+        "product": "Product",
+        "product_info": "Used for the image and link when those are empty.",
+        "eyebrow": "Small line above the heading",
+        "heading": "Heading",
+        "highlight": "Highlighted words",
+        "text": "Text",
+        "button_label": "Button label",
+        "link": "Button link",
+        "link_info": "Goes to the product when empty.",
+        "show_glow": "Glowing ring and platform",
+        "background_color": "Background",
+        "background_color_info": "Dark colours keep the white text readable."
+      },
+      "hero_card": {
+        "name": "Hero card",
+        "style": "Style",
+        "style_light": "Light",
+        "style_dark": "Dark",
+        "background_color_info": "Light cards default to a soft lavender, dark cards to black.",
+        "image": "Image",
+        "image_info": "Uses the product's photo when empty."
+      },
       "customer_message": {
         "name": "Customer message",
         "image": "Screenshot",
@@ -333,6 +359,14 @@
       }
     },
     "sections": {
+      "showcase_hero": {
+        "name": "Showcase hero",
+        "autoplay": "Play slides automatically",
+        "autoplay_info": "Pauses on hover, on keyboard focus and with the pause button. Never plays for visitors who prefer reduced motion.",
+        "autoplay_speed": "Time per slide",
+        "show_swooshes": "Accent swooshes behind the hero",
+        "favourites_collection_info": "Its first products are listed with an add-to-cart button (products without options) or a link."
+      },
       "customer_messages": {
         "name": "Customer messages",
         "badge": "Badge",
