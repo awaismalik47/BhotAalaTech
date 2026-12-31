@@ -2389,6 +2389,144 @@
         "padding-block-start": 48,
         "padding-block-end": 48
       }
+    },
+    "customer_messages": {
+      "type": "customer-messages",
+      "blocks": {
+        "stat_orders": {
+          "type": "_message-stat",
+          "settings": {
+            "icon": "box",
+            "value": "",
+            "label": "Orders delivered"
+          }
+        },
+        "stat_customers": {
+          "type": "_message-stat",
+          "settings": {
+            "icon": "person",
+            "value": "",
+            "label": "Happy customers"
+          }
+        },
+        "stat_cities": {
+          "type": "_message-stat",
+          "settings": {
+            "icon": "pin",
+            "value": "",
+            "label": "Cities"
+          }
+        },
+        "stat_chats": {
+          "type": "_message-stat",
+          "settings": {
+            "icon": "chat",
+            "value": "",
+            "label": "WhatsApp messages"
+          }
+        },
+        "point_cod": {
+          "type": "_message-point",
+          "settings": {
+            "icon": "cash",
+            "text": "Cash on Delivery"
+          }
+        },
+        "point_return": {
+          "type": "_message-point",
+          "settings": {
+            "icon": "return",
+            "text": "3-Day Check & Return"
+          }
+        },
+        "point_original": {
+          "type": "_message-point",
+          "settings": {
+            "icon": "badge",
+            "text": "100% Original"
+          }
+        },
+        "message_1": {
+          "type": "_customer-message",
+          "settings": {
+            "name": "Sample · Lahore",
+            "rating": 0,
+            "delivered": true
+          }
+        },
+        "message_2": {
+          "type": "_customer-message",
+          "settings": {
+            "name": "Sample · Karachi",
+            "rating": 0,
+            "delivered": false
+          }
+        },
+        "message_3": {
+          "type": "_customer-message",
+          "settings": {
+            "name": "Sample · Islamabad",
+            "rating": 0,
+            "delivered": false
+          }
+        },
+        "message_4": {
+          "type": "_customer-message",
+          "settings": {
+            "name": "",
+            "rating": 0,
+            "delivered": false
+          }
+        },
+        "message_5": {
+          "type": "_customer-message",
+          "settings": {
+            "name": "",
+            "rating": 0,
+            "delivered": false
+          }
+        },
+        "message_6": {
+          "type": "_customer-message",
+          "settings": {
+            "name": "",
+            "rating": 0,
+            "delivered": false
+          }
+        }
+      },
+      "block_order": [
+        "stat_orders",
+        "stat_customers",
+        "stat_cities",
+        "stat_chats",
+        "point_cod",
+        "point_return",
+        "point_original",
+        "message_1",
+        "message_2",
+        "message_3",
+        "message_4",
+        "message_5",
+        "message_6"
+      ],
+      "settings": {
+        "badge": "Real customer messages",
+        "heading": "Don't take our word.",
+        "highlight": "Read their messages.",
+        "text": "<p>After every parcel, our customers send their feedback on WhatsApp. These are their own messages, unedited.</p>",
+        "button_label": "Shop now",
+        "button_link": "shopify://collections/all",
+        "show_strip": true,
+        "show_wave": true,
+        "panel_color": "#123f3d",
+        "accent_color": "#ff7a1a",
+        "text_color": "#ffffff",
+        "muted_color": "#cfe0dd",
+        "section_width": "page-width",
+        "padding-block-start": 32,
+        "padding-block-end": 32
+      }
     }
   },
   "order": [
@@ -2402,6 +2540,7 @@
     "deal_of_week",
     "new_arrivals",
     "product_list_BYUDmU",
+    "customer_messages",
     "faq",
     "newsletter"
   ]

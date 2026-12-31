@@ -1,0 +1,68 @@
+{%- doc -%}
+  A figure card for the Customer messages section, such as orders delivered or cities served.
+  It shows only when a number is filled in, so nothing made-up reaches the storefront; in the
+  theme editor an empty card shows a dashed reminder instead. Wrapped in <!--cm:stat--> markers
+  that the section sorts into its figures row.
+
+  @example
+  {% content_for 'block', type: '_message-stat', id: 'stat_orders' %}
+{%- enddoc -%}
+
+{%- liquid
+  assign s = block.settings
+  assign value = s.value | strip
+  assign label = s.label | strip
+-%}
+
+{%- if value != blank or request.design_mode -%}
+<!--cm:stat-->
+<li class="message-stat{% if value == blank %} message-stat--empty{% endif %}" {{ block.shopify_attributes }}>
+  <span class="message-stat__icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      {%- render 'feature-icon', icon: s.icon -%}
+    </svg>
+  </span>
+  {%- if value != blank -%}
+    <span class="message-stat__value">{{ value | escape }}</span>
+  {%- else -%}
+    <span class="message-stat__hint">{{ 'bhotaala.customer_messages.stat_hint' | t }}</span>
+  {%- endif -%}
+  {%- if label != blank -%}
+    <span class="message-stat__label">{{ label | escape }}</span>
+  {%- endif -%}
+</li>
+<!--/cm-->
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:bhotaala.blocks.message_stat.name",
+  "settings": [
+    {
+      "type": "select",
+      "id": "icon",
+      "label": "t:bhotaala.blocks.feature_tile.icon",
+      "options": [
+        { "value": "box", "label": "t:bhotaala.blocks.message_stat.icon_box" },
+        { "value": "person", "label": "t:bhotaala.blocks.message_stat.icon_person" },
+        { "value": "pin", "label": "t:bhotaala.blocks.message_stat.icon_pin" },
+        { "value": "chat", "label": "t:bhotaala.blocks.message_stat.icon_chat" },
+        { "value": "star", "label": "t:bhotaala.blocks.message_stat.icon_star" },
+        { "value": "truck", "label": "t:bhotaala.blocks.message_stat.icon_truck" }
+      ],
+      "default": "box"
+    },
+    {
+      "type": "text",
+      "id": "value",
+      "label": "t:bhotaala.blocks.message_stat.value",
+      "info": "t:bhotaala.blocks.message_stat.value_info"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "t:bhotaala.blocks.message_stat.label"
+    }
+  ]
+}
+{% endschema %}

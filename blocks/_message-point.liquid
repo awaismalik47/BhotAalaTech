@@ -1,0 +1,47 @@
+{%- doc -%}
+  A small icon-and-text promise under the Customer messages button, such as Cash on Delivery.
+  Shows only when it has text. Wrapped in <!--cm:point--> markers that the section sorts into
+  its promises row.
+
+  @example
+  {% content_for 'block', type: '_message-point', id: 'point_cod' %}
+{%- enddoc -%}
+
+{%- assign text = block.settings.text | strip -%}
+{%- if text != blank -%}
+<!--cm:point-->
+<li class="message-point" {{ block.shopify_attributes }}>
+  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    {%- render 'feature-icon', icon: block.settings.icon -%}
+  </svg>
+  {{ text | escape }}
+</li>
+<!--/cm-->
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:bhotaala.blocks.message_point.name",
+  "settings": [
+    {
+      "type": "select",
+      "id": "icon",
+      "label": "t:bhotaala.blocks.feature_tile.icon",
+      "options": [
+        { "value": "cash", "label": "t:bhotaala.blocks.message_point.icon_cash" },
+        { "value": "box", "label": "t:bhotaala.blocks.message_stat.icon_box" },
+        { "value": "return", "label": "t:bhotaala.blocks.message_point.icon_return" },
+        { "value": "truck", "label": "t:bhotaala.blocks.message_stat.icon_truck" },
+        { "value": "badge", "label": "t:bhotaala.blocks.message_point.icon_badge" },
+        { "value": "chat", "label": "t:bhotaala.blocks.message_stat.icon_chat" }
+      ],
+      "default": "cash"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "t:bhotaala.blocks.message_point.text"
+    }
+  ]
+}
+{% endschema %}

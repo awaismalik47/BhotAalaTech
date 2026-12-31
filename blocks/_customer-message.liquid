@@ -1,0 +1,203 @@
+{%- doc -%}
+  One customer message for the Customer messages section: a screenshot or a video shown inside
+  the phone frame, with an optional name card, star rating, "Delivered" tag and a link to the
+  product it is about. It also renders a thumbnail for the strip under the section. Both parts
+  are wrapped in <!--cm:slide--> / <!--cm:thumb--> markers that the section sorts, and "__N__"
+  is replaced there with the message's position. Without a screenshot or video, a placeholder
+  picture is shown so the layout can be previewed.
+
+  @example
+  {% content_for 'block', type: '_customer-message', id: 'message_1' %}
+{%- enddoc -%}
+
+{%- liquid
+  assign s = block.settings
+  assign slide_id = 'CustomerMessage-' | append: section.id | append: '-__N__'
+  assign name = s.name | strip
+
+  if name != blank
+    assign fallback_alt = 'bhotaala.customer_messages.image_alt_named' | t: name: name
+  else
+    assign fallback_alt = 'bhotaala.customer_messages.image_alt' | t
+  endif
+  assign image_alt = s.image.alt | default: fallback_alt
+
+  # Two placeholder pictures, chosen from the block ID so the strip is not one repeated picture.
+  assign id_end = block.id | slice: -1
+  assign placeholder = 'lifestyle-1'
+  if '13579bdfhjlnprtvxzBDFHJLNPRTVXZ' contains id_end
+    assign placeholder = 'lifestyle-2'
+  endif
+
+  assign rating = s.rating | at_most: 5
+  assign show_card = false
+  if name != blank or rating > 0
+    assign show_card = true
+  endif
+-%}
+
+<!--cm:slide-->
+<div
+  class="customer-message"
+  id="{{ slide_id }}"
+  role="group"
+  aria-roledescription="{{ 'bhotaala.customer_messages.slide' | t }}"
+  aria-label="{{ 'bhotaala.customer_messages.slide_label' | t: number: '__N__' }}"
+  ref="slides[]"
+  {{ block.shopify_attributes }}
+>
+  {%- if s.video != blank -%}
+    {%- comment -%} Muted loop; plays while shown and on screen (customer-messages.js) {%- endcomment -%}
+    {{
+      s.video
+      | video_tag:
+        image_size: '720x',
+        class: 'customer-message__media',
+        muted: true,
+        loop: true,
+        playsinline: true,
+        controls: true,
+        preload: 'none'
+    }}
+  {%- elsif s.image != blank -%}
+    {{
+      s.image
+      | image_url: width: 900
+      | image_tag:
+        widths: '300, 450, 600, 750, 900',
+        sizes: '(min-width: 990px) 300px, (min-width: 750px) 40vw, 64vw',
+        loading: 'lazy',
+        alt: image_alt,
+        class: 'customer-message__media'
+    }}
+  {%- else -%}
+    {{ placeholder | placeholder_svg_tag: 'customer-message__media customer-message__placeholder' }}
+  {%- endif -%}
+
+  {%- if show_card -%}
+    <p class="customer-message__card">
+      {%- if rating > 0 -%}
+        <span
+          class="customer-message__stars"
+          role="img"
+          aria-label="{{ 'bhotaala.customer_messages.rating' | t: rating: rating }}"
+        >
+          {%- for i in (1..5) -%}
+            <span{% if i > rating %} class="customer-message__star--empty"{% endif %} aria-hidden="true">★</span>
+          {%- endfor -%}
+        </span>
+      {%- endif -%}
+      {%- if name != blank -%}
+        <span class="customer-message__name">{{ name | escape }}</span>
+      {%- endif -%}
+    </p>
+  {%- endif -%}
+
+  {%- if s.delivered -%}
+    <p class="customer-message__delivered">
+      <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>
+      {{ 'bhotaala.customer_messages.delivered' | t }}
+    </p>
+  {%- endif -%}
+
+  {%- if s.product != blank -%}
+    <a class="customer-message__product" href="{{ s.product.url }}">
+      {%- if s.product.featured_image != blank -%}
+        {{
+          s.product.featured_image
+          | image_url: width: 96
+          | image_tag: width: 40, height: 40, widths: '48, 96', sizes: '40px', loading: 'lazy', alt: '', class: 'customer-message__product-image'
+        }}
+      {%- endif -%}
+      <span class="customer-message__product-text">
+        <span class="customer-message__product-title">{{ s.product.title | escape }}</span>
+        <span class="customer-message__product-cta">
+          {{- 'bhotaala.customer_messages.view_product' | t -}}
+          <span class="customer-message__arrow" aria-hidden="true">→</span>
+        </span>
+      </span>
+    </a>
+  {%- endif -%}
+</div>
+<!--/cm-->
+
+<!--cm:thumb-->
+<li class="customer-messages__strip-item">
+  <button
+    type="button"
+    class="customer-messages__thumb"
+    on:click="/showMessage"
+    data-index="__N__"
+    aria-controls="{{ slide_id }}"
+    aria-label="{{ 'bhotaala.customer_messages.show_message' | t: number: '__N__' }}"
+    ref="thumbs[]"
+  >
+    {%- if s.video != blank -%}
+      {{
+        s.video.preview_image
+        | image_url: width: 360
+        | image_tag: widths: '180, 270, 360', sizes: '180px', loading: 'lazy', alt: '', class: 'customer-messages__thumb-media'
+      }}
+      <span class="customer-messages__thumb-play" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+      </span>
+    {%- elsif s.image != blank -%}
+      {{
+        s.image
+        | image_url: width: 360
+        | image_tag: widths: '180, 270, 360', sizes: '180px', loading: 'lazy', alt: '', class: 'customer-messages__thumb-media'
+      }}
+    {%- else -%}
+      {{ placeholder | placeholder_svg_tag: 'customer-messages__thumb-media customer-message__placeholder' }}
+    {%- endif -%}
+  </button>
+</li>
+<!--/cm-->
+
+{% schema %}
+{
+  "name": "t:bhotaala.blocks.customer_message.name",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:bhotaala.blocks.customer_message.image",
+      "info": "t:bhotaala.blocks.customer_message.image_info"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "t:bhotaala.blocks.customer_message.video",
+      "info": "t:bhotaala.blocks.customer_message.video_info"
+    },
+    {
+      "type": "text",
+      "id": "name",
+      "label": "t:bhotaala.blocks.customer_message.customer",
+      "info": "t:bhotaala.blocks.customer_message.customer_info"
+    },
+    {
+      "type": "range",
+      "id": "rating",
+      "label": "t:bhotaala.blocks.customer_message.rating",
+      "info": "t:bhotaala.blocks.customer_message.rating_info",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "checkbox",
+      "id": "delivered",
+      "label": "t:bhotaala.blocks.customer_message.delivered",
+      "default": false
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "t:bhotaala.blocks.customer_message.product",
+      "info": "t:bhotaala.blocks.customer_message.product_info"
+    }
+  ]
+}
+{% endschema %}

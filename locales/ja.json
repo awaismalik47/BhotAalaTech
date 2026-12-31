@@ -9,6 +9,20 @@
  */
 {
   "bhotaala": {
+    "customer_messages": {
+      "label": "Customer messages",
+      "carousel": "carousel",
+      "slide": "message",
+      "slide_label": "Message {{ number }}",
+      "show_message": "Show message {{ number }}",
+      "strip_label": "All customer messages",
+      "image_alt": "Customer message on WhatsApp",
+      "image_alt_named": "WhatsApp message from {{ name }}",
+      "rating": "Rated {{ rating }} out of 5",
+      "delivered": "Delivered",
+      "view_product": "View product",
+      "stat_hint": "Add a real number"
+    },
     "whatsapp": {
       "float_label": "Chat with us on WhatsApp",
       "order_button": "Order on WhatsApp",

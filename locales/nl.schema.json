@@ -85,6 +85,39 @@
       }
     },
     "blocks": {
+      "customer_message": {
+        "name": "Customer message",
+        "image": "Screenshot",
+        "image_info": "A screenshot of the customer's WhatsApp message. Tall phone screenshots fit best.",
+        "video": "Video",
+        "video_info": "Shown instead of the screenshot. Plays muted while it is on screen.",
+        "customer": "Customer name",
+        "customer_info": "For example a first name and city, such as Ayesha · Lahore. Only with the customer's permission.",
+        "rating": "Star rating",
+        "rating_info": "The rating the customer gave. 0 hides the stars.",
+        "delivered": "Show Delivered tag",
+        "product": "Product",
+        "product_info": "Adds a link to the product the message is about."
+      },
+      "message_stat": {
+        "name": "Figure",
+        "value": "Number",
+        "value_info": "A real figure, such as 1200+. The card stays hidden until you fill this in.",
+        "label": "Label",
+        "icon_box": "Parcel",
+        "icon_person": "Person",
+        "icon_pin": "Location",
+        "icon_chat": "WhatsApp",
+        "icon_star": "Star",
+        "icon_truck": "Delivery"
+      },
+      "message_point": {
+        "name": "Promise",
+        "text": "Text",
+        "icon_cash": "Cash",
+        "icon_return": "Return",
+        "icon_badge": "Original badge"
+      },
       "whatsapp_order": {
         "name": "WhatsApp order button",
         "label": "Button label",
@@ -292,6 +325,25 @@
       }
     },
     "sections": {
+      "customer_messages": {
+        "name": "Customer messages",
+        "badge": "Badge",
+        "heading": "Heading",
+        "highlight": "Highlighted words",
+        "highlight_info": "Shown on its own line in the accent colour, with a swoosh under it.",
+        "text": "Text",
+        "button_label": "Button label",
+        "button_link": "Button link",
+        "show_strip": "Show all messages below",
+        "show_strip_info": "A row of every message under the panel; picking one shows it in the phone.",
+        "show_wave": "Wave top edge",
+        "colors": "Colors",
+        "panel_color": "Panel",
+        "accent_color": "Accent",
+        "accent_color_info": "Highlighted words, button and active message. Button text turns white or black to stay readable.",
+        "text_color": "Text",
+        "muted_color": "Secondary text"
+      },
       "header": {
         "header_contact": "WhatsApp & phone",
         "show_whatsapp_link": "Show WhatsApp link",
