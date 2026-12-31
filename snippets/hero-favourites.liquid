@@ -315,6 +315,7 @@
 
   .promo-hero__favourites--showcase .promo-hero__favourites-list {
     flex: 1;
+    grid-auto-rows: auto;
     align-content: space-between;
   }
 
@@ -326,10 +327,11 @@
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    font-size: 1.5rem;
+    font-size: clamp(1.25rem, 1rem + 0.6vw, 1.5rem);
     font-weight: 700;
     letter-spacing: 0;
     text-transform: none;
+    white-space: nowrap;
   }
 
   .promo-hero__favourites-flame {
@@ -344,6 +346,35 @@
   .promo-hero__favourites--showcase .promo-fav__amount {
     font-size: 1.25rem;
     font-weight: 700;
+  }
+
+  .promo-hero__favourites--showcase .promo-hero__favourites-header {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    row-gap: 4px;
+  }
+
+  .promo-hero__favourites--showcase .promo-fav__price {
+    min-width: 0;
+  }
+
+  /* Small phones: smaller price and cart button so they sit side by side */
+  @media screen and (max-width: 479px) {
+    .promo-hero__favourites--showcase .promo-fav__amount {
+      font-size: 1.0625rem;
+    }
+
+    .promo-hero__favourites--showcase .promo-fav__cart {
+      width: 44px;
+      height: 44px;
+    }
+  }
+
+  /* Below 1200px the panel sits under the hero, so its products form a row */
+  @media screen and (max-width: 1199px) {
+    .promo-hero__favourites--showcase .promo-hero__favourites-list {
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    }
   }
 
   .promo-fav__cart-form {

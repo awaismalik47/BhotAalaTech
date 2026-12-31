@@ -195,6 +195,7 @@
   /* ---------- Slideshow ---------- */
   .showcase-hero__slideshow {
     position: relative;
+    container-type: inline-size;
     min-width: 0;
     overflow: hidden;
     border-radius: var(--showcase-radius);
@@ -322,7 +323,7 @@
     gap: 18px;
   }
 
-  @media screen and (min-width: 990px) {
+  @media screen and (min-width: 1200px) {
     .showcase-hero__grid--with-favourites {
       grid-template-columns: minmax(0, 2.45fr) minmax(320px, 1fr);
     }

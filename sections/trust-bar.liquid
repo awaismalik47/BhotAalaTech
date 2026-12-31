@@ -74,14 +74,17 @@
       padding: 16px 20px;
     }
 
+    /* Items wrap into two rows when four don't fit (tablets, small laptops) */
     .trust-bar__list {
-      justify-content: space-between;
-      gap: 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+      gap: 12px 16px;
     }
 
+    /* Divider follows the bar's text colour, so it shows on light and dark bars */
     .trust-bar__list > .trust-item + .trust-item {
       padding-inline-start: 16px;
-      border-inline-start: 1px solid rgb(255 255 255 / 0.14);
+      border-inline-start: 1px solid color-mix(in srgb, currentColor 14%, transparent);
     }
 
     .trust-bar__list--clone {
