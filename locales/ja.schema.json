@@ -88,6 +88,14 @@
       }
     },
     "blocks": {
+      "category_card": {
+        "name": "Category card",
+        "collection": "Collection",
+        "label": "Label",
+        "label_info": "Shown on the card. Uses the collection's name when empty.",
+        "image": "Picture",
+        "image_info": "Uses the collection image, or its first product's photo, when empty. Cut-out photos look best."
+      },
       "hero_slide": {
         "name": "Hero slide",
         "image": "Product image",
@@ -359,6 +367,10 @@
       }
     },
     "sections": {
+      "category_cards": {
+        "name": "Category cards",
+        "heading": "Heading"
+      },
       "showcase_hero": {
         "name": "Showcase hero",
         "autoplay": "Play slides automatically",

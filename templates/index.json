@@ -559,7 +559,8 @@
         "background_color": "#f4f6fa",
         "padding-block-start": 28,
         "padding-block-end": 28
-      }
+      },
+      "disabled": true
     },
     "product_list_fa6P9H": {
       "type": "product-list",
@@ -2626,6 +2627,74 @@
         "padding-block-start": 16,
         "padding-block-end": 20
       }
+    },
+    "category_cards": {
+      "type": "category-cards",
+      "blocks": {
+        "card_mobile": {
+          "type": "_category-card",
+          "settings": {
+            "collection": "mobile-accessories",
+            "label": "Mobile Accessories",
+            "image": ""
+          }
+        },
+        "card_audio": {
+          "type": "_category-card",
+          "settings": {
+            "collection": "headphones-headsets",
+            "label": "Audio & Headphones",
+            "image": ""
+          }
+        },
+        "card_watches": {
+          "type": "_category-card",
+          "settings": {
+            "collection": "fitness-trackers-wearables",
+            "label": "Smart Watches",
+            "image": ""
+          }
+        },
+        "card_earbuds": {
+          "type": "_category-card",
+          "settings": {
+            "collection": "airpods-earbuds-cases",
+            "label": "Earbuds & TWS",
+            "image": ""
+          }
+        },
+        "card_speakers": {
+          "type": "_category-card",
+          "settings": {
+            "collection": "bluetooth-speakers",
+            "label": "Speakers",
+            "image": ""
+          }
+        },
+        "card_gifts": {
+          "type": "_category-card",
+          "settings": {
+            "collection": "cute-gadgets-gifts",
+            "label": "Gifts Gadgets",
+            "image": ""
+          }
+        }
+      },
+      "block_order": [
+        "card_mobile",
+        "card_audio",
+        "card_watches",
+        "card_earbuds",
+        "card_speakers",
+        "card_gifts"
+      ],
+      "settings": {
+        "heading": "",
+        "background_color": "#f4f6fa",
+        "section_width": "page-width",
+        "padding-block-start": 24,
+        "padding-block-end": 28
+      }
     }
   },
   "order": [
@@ -2634,6 +2703,7 @@
     "hero_jVaWmY",
     "trust_bar",
     "gadget_banner",
+    "category_cards",
     "shop_by_category",
     "product_list_fa6P9H",
     "promo_cards",

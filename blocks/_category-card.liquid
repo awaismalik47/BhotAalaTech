@@ -1,0 +1,189 @@
+{%- doc -%}
+  One card in the Category cards section: a picture on a soft round tint, the card label and a
+  round accent arrow. The whole card links to the chosen collection. The label defaults to the
+  collection's title, and the picture to the collection image, then its first product's photo,
+  then a placeholder, so an empty new collection still shows a tidy card.
+
+  @example
+  {% content_for 'block', type: '_category-card', id: 'card_audio' %}
+{%- enddoc -%}
+
+{%- liquid
+  assign s = block.settings
+  assign collection = s.collection
+  assign label = s.label | strip
+  if label == blank and collection != blank
+    assign label = collection.title
+  endif
+
+  assign image = s.image
+  if image == blank and collection != blank
+    assign image = collection.featured_image
+    if image == blank
+      assign image = collection.products.first.featured_media.preview_image
+    endif
+  endif
+
+  assign url = collection.url | default: routes.collections_url
+-%}
+
+{%- if label != blank -%}
+  <li class="category-card" {{ block.shopify_attributes }}>
+    <a class="category-card__link" href="{{ url }}">
+      <span class="category-card__media" aria-hidden="true">
+        {%- if image != blank -%}
+          {{
+            image
+            | image_url: width: 400
+            | image_tag:
+              widths: '160, 240, 320, 400',
+              sizes: '(min-width: 990px) 180px, 40vw',
+              loading: 'lazy',
+              alt: '',
+              class: 'category-card__image'
+          }}
+        {%- else -%}
+          {{ 'collection-1' | placeholder_svg_tag: 'category-card__image category-card__placeholder' }}
+        {%- endif -%}
+      </span>
+      <span class="category-card__footer">
+        <span class="category-card__label">{{ label | escape }}</span>
+        <span class="category-card__arrow" aria-hidden="true">
+          <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 10h12m-5-5 5 5-5 5"/></svg>
+        </span>
+      </span>
+    </a>
+  </li>
+{%- endif -%}
+
+{% stylesheet %}
+  .category-card {
+    min-width: 0;
+  }
+
+  .category-card__link {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    height: 100%;
+    padding: 14px 14px 16px;
+    border: 1px solid rgb(17 19 21 / 0.06);
+    border-radius: 22px;
+    background-color: #fff;
+    box-shadow: 0 12px 28px -22px rgb(17 19 21 / 0.45);
+    color: #111315;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .category-card__link:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 34px -22px rgb(17 19 21 / 0.55);
+  }
+
+  .category-card__link:focus-visible {
+    outline: 3px solid var(--brand-accent-ink, #111315);
+    outline-offset: 3px;
+  }
+
+  .category-card__media {
+    display: grid;
+    place-items: center;
+    width: 86%;
+    margin-inline: auto;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background-color: var(--category-card-tint, #eef0f4);
+  }
+
+  .category-card__image {
+    display: block;
+    width: 82%;
+    height: 82%;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+  }
+
+  .category-card__placeholder {
+    fill: rgb(17 19 21 / 0.3);
+    mix-blend-mode: normal;
+  }
+
+  .category-card__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-block-start: auto;
+  }
+
+  .category-card__label {
+    min-width: 0;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.25;
+    hyphens: manual;
+    overflow-wrap: normal;
+  }
+
+  .category-card__arrow {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: var(--brand-accent);
+    color: var(--brand-on-accent);
+  }
+
+  @media screen and (min-width: 990px) {
+    .category-card__label {
+      font-size: 1.0625rem;
+    }
+
+    .category-card__arrow {
+      width: 36px;
+      height: 36px;
+    }
+  }
+
+  [dir='rtl'] .category-card__arrow svg {
+    transform: scaleX(-1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .category-card__link {
+      transition: none;
+    }
+
+    .category-card__link:hover {
+      transform: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:bhotaala.blocks.category_card.name",
+  "settings": [
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "t:bhotaala.blocks.category_card.collection"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "t:bhotaala.blocks.category_card.label",
+      "info": "t:bhotaala.blocks.category_card.label_info"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:bhotaala.blocks.category_card.image",
+      "info": "t:bhotaala.blocks.category_card.image_info"
+    }
+  ]
+}
+{% endschema %}
