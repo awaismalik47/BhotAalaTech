@@ -43,7 +43,7 @@
             "link": "",
             "background_color": "#0f3d3e",
             "text_color": "#ffffff",
-            "button_background": "#a3ff12",
+            "button_background": "#A6FF12",
             "button_text": "#111315"
           },
           "blocks": {}
@@ -59,7 +59,7 @@
             "badge": "",
             "button_label": "",
             "link": "",
-            "background_color": "#a3ff12",
+            "background_color": "#A6FF12",
             "text_color": "#111315",
             "button_background": "#111315",
             "button_text": "#ffffff"
@@ -79,7 +79,7 @@
             "link": "",
             "background_color": "#1b3a12",
             "text_color": "#ffffff",
-            "button_background": "#a3ff12",
+            "button_background": "#A6FF12",
             "button_text": "#111315"
           },
           "blocks": {}
@@ -97,7 +97,7 @@
             "link": "",
             "background_color": "#111315",
             "text_color": "#ffffff",
-            "button_background": "#a3ff12",
+            "button_background": "#A6FF12",
             "button_text": "#111315"
           },
           "blocks": {}
@@ -409,8 +409,8 @@
           "type": "_trust-item",
           "settings": {
             "icon": "check_box",
-            "title": "Warranty",
-            "text": "1-year warranty on selected products"
+            "title": "3-Day Check & Return",
+            "text": "Faulty or wrong item? We replace or refund"
           },
           "blocks": {}
         },
@@ -426,9 +426,9 @@
         "trust_open_parcel": {
           "type": "_trust-item",
           "settings": {
-            "icon": "box",
-            "title": "Open Parcel, Then Pay",
-            "text": "Check your order before you pay the rider"
+            "icon": "chat_bubble",
+            "title": "WhatsApp Support",
+            "text": "Order or ask anything: 0327 4029736"
           },
           "blocks": {}
         }
@@ -444,7 +444,7 @@
         "mobile_direction": "normal",
         "mobile_speed": 28,
         "bar_color": "#111315",
-        "icon_color": "#a3ff12",
+        "icon_color": "#A6FF12",
         "title_color": "#ffffff",
         "text_color": "#b8bcc4",
         "section_width": "page-width",
@@ -969,7 +969,7 @@
                 "letter_spacing": "loose",
                 "case": "uppercase",
                 "wrap": "pretty",
-                "text_color": "#a3ff12",
+                "text_color": "#A6FF12",
                 "background": true,
                 "background_color": "#a3ff121f",
                 "corner_radius": 40,
@@ -1564,7 +1564,7 @@
             "text_eW7PEa": {
               "type": "text",
               "settings": {
-                "text": "<p>Everyday mice, keyboards and presenters. 100% original.</p>",
+                "text": "<p>Gaming mice, keyboards and headsets. 100% original.</p>",
                 "width": "100%",
                 "max_width": "narrow",
                 "alignment": "center",
