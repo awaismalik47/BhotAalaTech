@@ -266,3 +266,63 @@
   outline: 2px solid var(--brand-accent-ink);
   outline-offset: 2px;
 }
+
+/* ---------- Card frame (storefront design) ---------- */
+/* Badge row laid over the top edge of the photo */
+.product-card__content:has(.card-badges--on-photo) {
+  position: relative;
+}
+
+.card-badges--on-photo {
+  position: absolute;
+  z-index: 2;
+  inset-block-start: 10px;
+  inset-inline: 10px;
+  min-height: 0;
+  pointer-events: none;
+}
+
+/* Lime pill with a flame; dark text keeps 4.5:1 on the accent */
+.card-badge--accent {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 12px 4px 10px;
+  background-color: var(--brand-accent);
+  color: var(--brand-on-accent);
+  font-size: 0.75rem;
+  box-shadow: 0 4px 12px -6px rgb(var(--brand-accent-rgb) / 0.9);
+}
+
+.card-badge__icon {
+  flex: none;
+}
+
+/* Soft lime streak in the photo's lower corner (Theme settings → Brand) */
+.brand-card-streak .product-card .card-gallery {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  background-color: #f6f7f9;
+}
+
+.brand-card-streak .product-card .card-gallery::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset-block-end: 0;
+  inset-inline-end: 0;
+  width: 42%;
+  aspect-ratio: 1;
+  background: linear-gradient(135deg, transparent 52%, rgb(var(--brand-accent-rgb) / 0.55) 52%, rgb(var(--brand-accent-rgb) / 0.15) 78%, transparent 78%);
+  pointer-events: none;
+}
+
+[dir='rtl'] .brand-card-streak .product-card .card-gallery::after {
+  transform: scaleX(-1);
+}
+
+/* Soft lift so the white card reads against light section backgrounds */
+.product-card:has(.card-badges--on-photo) {
+  box-shadow: 0 10px 28px -18px rgb(17 19 21 / 0.35);
+}

@@ -185,6 +185,13 @@
       },
       {
         "type": "checkbox",
+        "id": "brand_card_streak",
+        "label": "t:bhotaala.settings.brand.card_streak",
+        "info": "t:bhotaala.settings.brand.card_streak_info",
+        "default": true
+      },
+      {
+        "type": "checkbox",
         "id": "brand_card_sale_fraction",
         "label": "t:bhotaala.settings.brand.card_sale_fraction",
         "info": "t:bhotaala.settings.brand.card_sale_fraction_info",

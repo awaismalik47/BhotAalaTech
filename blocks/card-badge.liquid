@@ -1,6 +1,6 @@
 {%- doc -%}
-  Pill row above a product card's photo, so no label covers the image. On the left: a coloured
-  label, e.g. "Wireless" or "Gaming", from the product's `custom.badge` metafield or the first
+  Pill row for a product card, above the photo or laid over its top edge. On the left: a
+  label (accent pill with a flame, or one of five tones), e.g. "Trending", from the product's `custom.badge` metafield or the first
   product tag that matches the block's tag list (`Tag` or `Tag=Label` per line). On the right:
   the sale percentage (unless turned off, e.g. when the Savings block shows it), or "Sold out".
   The row keeps its height when empty so card photos line
@@ -41,9 +41,16 @@
 -%}
 
 {%- if product != blank -%}
-  <div class="card-badges" {{ block.shopify_attributes }}>
+  <div class="card-badges{% if block.settings.position == 'photo' %} card-badges--on-photo{% endif %}" {{ block.shopify_attributes }}>
     {%- if label != blank -%}
-      <span class="card-badge card-badge--tone-{{ tone }}">{{ label | escape }}</span>
+      {%- if block.settings.style == 'accent' -%}
+        <span class="card-badge card-badge--accent">
+          <svg class="card-badge__icon" viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 22a8 8 0 0 0 8-8c0-4.6-3.4-7-4.6-10.3C13 6 13 8.3 13 9.4c-1.1-1.1-2.3-2.3-2.3-4.6C7.3 7.1 4 10.6 4 14a8 8 0 0 0 8 8z"/></svg>
+          {{- label | escape -}}
+        </span>
+      {%- else -%}
+        <span class="card-badge card-badge--tone-{{ tone }}">{{ label | escape }}</span>
+      {%- endif -%}
     {%- endif -%}
     {%- if product.available == false -%}
       <span class="card-badge card-badge--status card-badge--sold-out">{{ 'content.product_badge_sold_out' | t }}</span>
@@ -75,6 +82,38 @@
       "label": "t:bhotaala.blocks.card_badge.show_sale",
       "info": "t:bhotaala.blocks.card_badge.show_sale_info",
       "default": true
+    },
+    {
+      "type": "select",
+      "id": "style",
+      "label": "t:bhotaala.blocks.card_badge.style",
+      "options": [
+        {
+          "value": "accent",
+          "label": "t:bhotaala.blocks.card_badge.style_accent"
+        },
+        {
+          "value": "tones",
+          "label": "t:bhotaala.blocks.card_badge.style_tones"
+        }
+      ],
+      "default": "accent"
+    },
+    {
+      "type": "select",
+      "id": "position",
+      "label": "t:bhotaala.blocks.card_badge.position",
+      "options": [
+        {
+          "value": "photo",
+          "label": "t:bhotaala.blocks.card_badge.position_photo"
+        },
+        {
+          "value": "above",
+          "label": "t:bhotaala.blocks.card_badge.position_above"
+        }
+      ],
+      "default": "photo"
     }
   ]
 }

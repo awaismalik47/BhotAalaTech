@@ -11,6 +11,8 @@
   "bhotaala": {
     "settings": {
       "brand": {
+        "card_streak": "Lime streak on product card photos",
+        "card_streak_info": "A soft accent stripe in the lower corner of every product card photo.",
         "search_bar": "Search bar in the desktop header",
         "search_bar_info": "Shows search as a wide field beside the logo. It opens the same search window.",
         "search_bar_text": "Search bar text",
@@ -265,6 +267,12 @@
         "show_buy_now_info": "Single-variant products go straight to checkout with one item. The shopper's cart is not changed. Products with options show Choose options instead."
       },
       "card_badge": {
+        "style": "Badge style",
+        "style_accent": "Accent pill with flame",
+        "style_tones": "Coloured tones",
+        "position": "Badge position",
+        "position_photo": "On the photo",
+        "position_above": "Above the photo",
         "name": "Card badge",
         "tags": "Tags to show",
         "tags_info": "One per line, first match wins. Write Tag or Tag=Label, e.g. Wireless Mouse=Wireless. A product metafield custom.badge overrides this.",
