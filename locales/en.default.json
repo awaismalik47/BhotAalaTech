@@ -9,6 +9,10 @@
  */
 {
   "bhotaala": {
+    "deferred_section": {
+      "loading": "Loading products",
+      "view_all": "View all products"
+    },
     "showcase_hero": {
       "label": "Featured offers",
       "carousel": "carousel",

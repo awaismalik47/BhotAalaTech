@@ -44,10 +44,28 @@ class HeaderMenu extends Component {
   /** @type {ReturnType<typeof setTimeout> | undefined} */
   #hoverDispatchTimer;
 
+  /** @type {AbortController | undefined} */
+  #preloadAbort;
+
+  /** @type {number | undefined} */
+  #preloadIdleId;
+
   connectedCallback() {
     super.connectedCallback();
 
-    onDocumentLoaded(this.#preloadImages);
+    this.#preloadAbort = new AbortController();
+    const { signal } = this.#preloadAbort;
+    // Warm submenu images once the page is idle, or as soon as the shopper heads for the menu
+    onDocumentLoaded(() => {
+      if (signal.aborted) return;
+      if ('requestIdleCallback' in window) {
+        this.#preloadIdleId = window.requestIdleCallback(this.#preloadImages, { timeout: 4000 });
+      } else {
+        this.#preloadIdleId = window.setTimeout(this.#preloadImages, 2000);
+      }
+    });
+    this.addEventListener('pointerenter', this.#preloadImages, { once: true, signal });
+    this.addEventListener('focusin', this.#preloadImages, { once: true, signal });
     window.addEventListener('resize', this.#resizeListener);
     this.addEventListener('keydown', this.#onKeydown);
     this.overflowMenu?.addEventListener('pointerleave', this.#overflowSubmenuListener);
@@ -59,6 +77,12 @@ class HeaderMenu extends Component {
 
   disconnectedCallback() {
     super.disconnectedCallback();
+    this.#preloadAbort?.abort();
+    if (this.#preloadIdleId !== undefined) {
+      if ('cancelIdleCallback' in window) window.cancelIdleCallback(this.#preloadIdleId);
+      window.clearTimeout(this.#preloadIdleId);
+      this.#preloadIdleId = undefined;
+    }
     window.removeEventListener('resize', this.#resizeListener);
     this.removeEventListener('keydown', this.#onKeydown);
     document.body.removeEventListener('pointermove', this.#onPointerMove);
@@ -594,6 +618,10 @@ class HeaderMenu extends Component {
    * Preload images that are set to load lazily.
    */
   #preloadImages = () => {
+    // A hidden menu (e.g. the desktop menu on phones) never opens, so don't download its images
+    if (this.#preloadAbort?.signal.aborted || !this.checkVisibility?.()) return;
+    this.#preloadAbort?.abort();
+
     const images = this.querySelectorAll('img[loading="lazy"]');
     images?.forEach((image) => image.removeAttribute('loading'));
   };

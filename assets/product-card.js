@@ -203,17 +203,35 @@ export class ProductCard extends ProductCardLink {
 
     this.addEventListener('click', this.navigateToProduct);
 
-    // Preload the next image on the slideshow to avoid white flashes on previewImage
+    // Preload the next slideshow image (avoids white flashes on hover or swipe), but only once the
+    // card is near the screen, so cards far down the page don't download a second photo up front
     setTimeout(() => {
-      if (this.refs.slideshow?.isNested) {
-        this.#preloadNextPreviewImage();
-      }
+      if (!this.refs.slideshow?.isNested) return;
+      this.#nearScreenObserver?.disconnect();
+      // Wide screens scroll inside .page-wrapper; the look-ahead margin needs that scroller as root
+      const wrapper = this.closest('.page-wrapper');
+      const root = wrapper && getComputedStyle(wrapper).overflowY === 'auto' ? wrapper : null;
+      this.#nearScreenObserver = new IntersectionObserver(
+        (entries) => {
+          if (!entries.some((entry) => entry.isIntersecting)) return;
+          this.#nearScreenObserver?.disconnect();
+          this.#nearScreenObserver = undefined;
+          this.#preloadNextPreviewImage();
+        },
+        { root, rootMargin: '300px 0px' }
+      );
+      this.#nearScreenObserver.observe(this);
     });
   }
+
+  /** @type {IntersectionObserver | undefined} */
+  #nearScreenObserver;
 
   disconnectedCallback() {
     super.disconnectedCallback();
     this.removeEventListener('click', this.navigateToProduct);
+    this.#nearScreenObserver?.disconnect();
+    this.#nearScreenObserver = undefined;
   }
 
   #preloadNextPreviewImage() {

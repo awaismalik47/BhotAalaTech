@@ -373,6 +373,10 @@
       }
     },
     "sections": {
+      "product_list": {
+        "defer_products": "Load products when shoppers scroll near",
+        "defer_products_info": "Lower rows on a page first show grey placeholder cards, then fetch their products just before they scroll into view. Makes the first screen load faster. Rows in the first two sections always load right away, and the theme editor always shows real products."
+      },
       "product_information": {
         "sticky_buy_now": "Buy it now in the sticky bar",
         "sticky_buy_now_info": "The floating bar's button goes straight to checkout with the selected variant and quantity, instead of adding to the cart.",

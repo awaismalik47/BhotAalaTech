@@ -99,7 +99,10 @@
 
         assign featured_media_loading = 'lazy'
         assign featured_media_sizes = 'auto, ' | append: image_sizes
-        if section.index == null or section.index < 5
+        # Eager only where cards can be on the first screen: the first two sections of a page
+        # (collection and search grids) and Section Rendering API responses. Lower home page
+        # rows load their photos as shoppers scroll near them.
+        if section.index == null or section.index < 3
           assign featured_media_loading = 'eager'
           assign featured_media_sizes = image_sizes
         endif

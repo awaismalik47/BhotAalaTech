@@ -2,6 +2,21 @@
 
 {% liquid
   assign max_items = section.settings.max_products
+
+  # Rows below the first two sections can start as skeleton cards and load on scroll. Never in
+  # the theme editor, and never in Section Rendering API responses (section.index is blank
+  # there), which is how deferred-section.js fetches the real cards.
+  assign defer_products = false
+  if section.settings.defer_products and request.design_mode == false and section.index != blank and section.index > 2
+    if section.settings.collection != blank and section.settings.collection.products_count > 0
+      assign defer_products = true
+      assign skeleton_count = section.settings.collection.products_count
+      if skeleton_count > max_items
+        assign skeleton_count = max_items
+      endif
+    endif
+  endif
+
   if section.settings.background_color != blank
     render 'contrast-override', background_color: section.settings.background_color, section_id: section.id
   endif
@@ -30,7 +45,16 @@
   </div>
 
   {% capture list_items %}
-    {% if section.settings.collection != blank and shop.products_count != 0 %}
+    {% if defer_products %}
+      {% for i in (1..skeleton_count) %}
+        <div class="resource-list__item">
+          {% render 'product-card-skeleton' %}
+        </div>
+        {% unless forloop.last %}
+          <!--@list/split-->
+        {% endunless %}
+      {% endfor %}
+    {% elsif section.settings.collection != blank and shop.products_count != 0 %}
       {% paginate section.settings.collection.products by max_items %}
         {% for product in section.settings.collection.products limit: max_items %}
         <div
@@ -69,14 +93,48 @@
     assign list_items_array = list_items | strip | split: '<!--@list/split-->'
   %}
 
-  {% render 'resource-list',
-    list_items: list_items,
-    list_items_array: list_items_array,
-    settings: section.settings,
-    slide_count: max_items,
-    content_type: 'products',
-    test_id: 'resource-list-grid'
-  %}
+  {% if defer_products %}
+    {%- comment -%}
+      Card styles and the savings script are loaded now so the fetched cards render styled
+      and interactive as soon as they are morphed in
+    {%- endcomment -%}
+    {% render 'product-card-styles' %}
+    {% render 'product-card-gallery-zoom-details-styles' %}
+    <script src="{{ 'variant-refresh.js' | asset_url }}" type="module" fetchpriority="low"></script>
+    <script src="{{ 'deferred-section.js' | asset_url }}" type="module" fetchpriority="low"></script>
+    <deferred-section
+      class="deferred-section"
+      data-section-id="{{ section.id }}"
+      aria-busy="true"
+    >
+      <span class="visually-hidden">{{ 'bhotaala.deferred_section.loading' | t }}</span>
+      {% render 'resource-list',
+        list_items: list_items,
+        list_items_array: list_items_array,
+        settings: section.settings,
+        slide_count: skeleton_count,
+        content_type: 'products',
+        test_id: 'resource-list-grid'
+      %}
+      <p class="deferred-section__fallback">
+        <a href="{{ section.settings.collection.url }}">{{ 'bhotaala.deferred_section.view_all' | t }}</a>
+      </p>
+      <noscript>
+        <p>
+          <a href="{{ section.settings.collection.url }}">{{ 'bhotaala.deferred_section.view_all' | t }}</a>
+        </p>
+      </noscript>
+    </deferred-section>
+  {% else %}
+    {% render 'resource-list',
+      list_items: list_items,
+      list_items_array: list_items_array,
+      settings: section.settings,
+      slide_count: max_items,
+      content_type: 'products',
+      test_id: 'resource-list-grid'
+    %}
+  {% endif %}
 
   <div
     class="section-resource-list__content"
@@ -85,6 +143,29 @@
     {%- content_for 'blocks' -%}
   </div>
 </div>
+
+{% stylesheet %}
+  /* Takes the grid slot the product list would have (the section grid places direct children) */
+  .deferred-section {
+    display: block;
+    min-width: 0;
+  }
+
+  /* Shown only if the products could not be fetched */
+  .deferred-section__fallback {
+    display: none;
+    margin: 0;
+    text-align: center;
+  }
+
+  .deferred-section[data-state='error'] .deferred-section__fallback {
+    display: block;
+  }
+
+  .deferred-section[data-state='error'] .product-card-skeleton {
+    display: none;
+  }
+{% endstylesheet %}
 
 {% schema %}
 {
@@ -145,6 +226,13 @@
       "max": 16,
       "step": 1,
       "default": 4
+    },
+    {
+      "type": "checkbox",
+      "id": "defer_products",
+      "label": "t:bhotaala.sections.product_list.defer_products",
+      "info": "t:bhotaala.sections.product_list.defer_products_info",
+      "default": true
     },
     {
       "type": "range",
