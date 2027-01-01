@@ -182,10 +182,16 @@
   margin-block-start: auto;
 }
 
+/* The buy button drops under the cart button when a very narrow card can't fit both */
 .card-cta__row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 6px;
+}
+
+.card-cta__row > .card-cta__buy-now {
+  flex: 1 0 auto;
 }
 
 .card-cta__form {
@@ -245,6 +251,11 @@
   width: 100%;
   background-color: transparent;
   color: var(--color-foreground);
+  /* Two short lines instead of spilling out of very narrow cards */
+  text-align: center;
+  white-space: normal;
+  line-height: 1.15;
+  text-wrap: balance;
 }
 
 .card-cta__buy-now:hover {

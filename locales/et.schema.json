@@ -41,8 +41,6 @@
         "speed": "Speed",
         "image_skeleton": "Show a loading shimmer behind images",
         "image_skeleton_info": "A soft grey placeholder shows until each photo has loaded.",
-        "defer_sections": "Render lower homepage sections on scroll",
-        "defer_sections_info": "The browser skips layout work for sections far below the screen until shoppers scroll near them. Makes the first screen ready sooner on slower phones.",
         "card_sale_fraction": "Raised decimals on sale prices in product cards",
         "card_sale_fraction_info": "Shows sale prices like Rs.2,150 with small raised decimals, as many marketplaces do."
       },

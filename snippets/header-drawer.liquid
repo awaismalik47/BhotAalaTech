@@ -1635,9 +1635,19 @@
     transform: rotate(-135deg);
   }
 
+  /* Current page: a lime marker in the margin, so its label lines up with the others */
   .menu-drawer__menu-item--mainlist[aria-current='page'] {
-    box-shadow: inset 3px 0 0 var(--brand-accent);
-    padding-inline-start: 12px;
+    position: relative;
+  }
+
+  .menu-drawer__menu-item--mainlist[aria-current='page']::before {
+    content: '';
+    position: absolute;
+    inset-block: 22%;
+    inset-inline-start: -12px;
+    width: 4px;
+    border-radius: 4px;
+    background-color: var(--brand-accent);
   }
 
   /* Collection tiles: a compact swipe row with a small heading, above the help card */
@@ -1697,5 +1707,41 @@
 
   .menu-drawer__utility-links {
     order: 1;
+  }
+
+  /* Collection images in the drawer: square tiles like the home category cards */
+  .menu-drawer__menu--grid:has(.menu-drawer__link-image) {
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+    gap: 10px;
+    padding-block: 4px 16px;
+  }
+
+  .menu-drawer__menu--grid:has(.menu-drawer__link-image) .menu-drawer__menu-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    height: 100%;
+    padding: 8px 8px 12px;
+    border: 1px solid rgb(var(--color-foreground-rgb) / var(--opacity-10));
+    border-radius: 16px;
+    text-align: center;
+  }
+
+  .menu-drawer__menu--grid:has(.menu-drawer__link-image) .menu-drawer__link-image,
+  .menu-drawer__menu--grid:has(.menu-drawer__link-image)
+    .menu-drawer__menu-item:not(:has(> .menu-drawer__link-image))::before {
+    aspect-ratio: 1;
+    padding: 6px;
+    border-radius: 12px;
+    background-color: #f4f6fa;
+    object-fit: contain;
+    opacity: 1;
+  }
+
+  .menu-drawer__menu--grid:has(.menu-drawer__link-image) .menu-drawer__menu-item-text {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.25;
   }
 {% endstylesheet %}

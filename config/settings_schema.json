@@ -164,13 +164,6 @@
       },
       {
         "type": "checkbox",
-        "id": "brand_defer_sections",
-        "label": "t:bhotaala.settings.brand.defer_sections",
-        "info": "t:bhotaala.settings.brand.defer_sections_info",
-        "default": true
-      },
-      {
-        "type": "checkbox",
         "id": "brand_search_bar",
         "label": "t:bhotaala.settings.brand.search_bar",
         "info": "t:bhotaala.settings.brand.search_bar_info",
