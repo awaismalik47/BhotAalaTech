@@ -9,6 +9,107 @@
  */
 {
   "sections": {
+    "showcase_hero": {
+      "type": "showcase-hero",
+      "blocks": {
+        "slide_tech": {
+          "type": "_hero-slide",
+          "settings": {
+            "image": "shopify://shop_images/Futuristic_ZORO_Gaming_Earbuds_Set.png",
+            "product": "zoro-level-3-wireless-gaming-earbuds",
+            "eyebrow": "Upgrade Your Life",
+            "heading": "Smart Tech.",
+            "highlight": "Smarter You.",
+            "text": "Discover the latest gadgets at unbeatable prices!",
+            "button_label": "Shop Now",
+            "link": "",
+            "show_glow": true,
+            "background_color": ""
+          },
+          "blocks": {}
+        },
+        "slide_glasses": {
+          "type": "_hero-slide",
+          "settings": {
+            "product": "xg89-smart-audio-glasses",
+            "eyebrow": "Bluetooth 6.0",
+            "heading": "Hear it.",
+            "highlight": "See it.",
+            "text": "Music and calls, right in your frames.",
+            "button_label": "Shop Now",
+            "link": "",
+            "show_glow": true,
+            "background_color": ""
+          },
+          "blocks": {}
+        },
+        "slide_catear": {
+          "type": "_hero-slide",
+          "settings": {
+            "image": "shopify://shop_images/RGB_Cat-Ear_Headphones_Collection.png",
+            "product": "led-cat-ear-wireless-headphones",
+            "eyebrow": "Glow up your playlist",
+            "heading": "Wireless sound.",
+            "highlight": "Colourful glow.",
+            "text": "LED cat ear headphones with a cute, colourful glow.",
+            "button_label": "Shop Now",
+            "link": "",
+            "show_glow": true,
+            "background_color": ""
+          },
+          "blocks": {}
+        },
+        "card_gaming": {
+          "type": "_hero-card",
+          "settings": {
+            "style": "light",
+            "background_color": "",
+            "product": "logitech-g402-hyperion-fury-gaming-mouse",
+            "heading": "Gaming",
+            "highlight": "Gear",
+            "text": "Play More. Win More.",
+            "button_label": "Explore",
+            "link": "shopify://collections/gaming-gear"
+          },
+          "blocks": {}
+        },
+        "card_accessories": {
+          "type": "_hero-card",
+          "settings": {
+            "style": "dark",
+            "background_color": "",
+            "image": "shopify://shop_images/pop-icon-keys-top-angle-rose-off-white-gallery-1-us.png",
+            "product": "logitech-pop-icon-keys-bluetooth-keyboard",
+            "heading": "Accessories",
+            "highlight": "That Inspire",
+            "text": "Small Gadgets. Big Impact.",
+            "button_label": "Shop Accessories",
+            "link": "shopify://collections/computer-accessories"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "slide_tech",
+        "slide_glasses",
+        "slide_catear",
+        "card_gaming",
+        "card_accessories"
+      ],
+      "settings": {
+        "autoplay": false,
+        "autoplay_speed": 6,
+        "show_swooshes": true,
+        "show_favourites": true,
+        "favourites_heading": "Trending Now",
+        "favourites_collection": "trending-gadgets",
+        "favourites_link_label": "Shop trending",
+        "favourites_count": 3,
+        "section_width": "page-width",
+        "padding-block-start": 16,
+        "padding-block-end": 20
+      }
+    },
     "promo_hero": {
       "type": "promo-hero",
       "blocks": {
@@ -43,7 +144,7 @@
             "link": "",
             "background_color": "#0f3d3e",
             "text_color": "#ffffff",
-            "button_background": "#A6FF12",
+            "button_background": "#a6ff12",
             "button_text": "#111315"
           },
           "blocks": {}
@@ -59,7 +160,7 @@
             "badge": "",
             "button_label": "",
             "link": "",
-            "background_color": "#A6FF12",
+            "background_color": "#a6ff12",
             "text_color": "#111315",
             "button_background": "#111315",
             "button_text": "#ffffff"
@@ -79,7 +180,7 @@
             "link": "",
             "background_color": "#1b3a12",
             "text_color": "#ffffff",
-            "button_background": "#A6FF12",
+            "button_background": "#a6ff12",
             "button_text": "#111315"
           },
           "blocks": {}
@@ -97,7 +198,7 @@
             "link": "",
             "background_color": "#111315",
             "text_color": "#ffffff",
-            "button_background": "#A6FF12",
+            "button_background": "#a6ff12",
             "button_text": "#111315"
           },
           "blocks": {}
@@ -110,6 +211,7 @@
         "tile_keyboards",
         "tile_gaming"
       ],
+      "disabled": true,
       "name": "Promo hero",
       "settings": {
         "tile_style": "poster",
@@ -123,8 +225,7 @@
         "background_color": "#ffffff",
         "padding-block-start": 24,
         "padding-block-end": 32
-      },
-      "disabled": true
+      }
     },
     "hero_jVaWmY": {
       "type": "hero",
@@ -454,113 +555,77 @@
         "padding-block-end": 8
       }
     },
-    "gadget_banner": {
-      "type": "image-banner",
-      "name": "Gadget banner",
-      "settings": {
-        "image": "shopify://shop_images/Discover_Amazing_Gadgets.png",
-        "image_mobile": "shopify://shop_images/Discover_Amazing_Gadgets_Mobile.png",
-        "link": "shopify://products/panda-po-wireless-bluetooth-speaker",
-        "section_width": "page-width",
-        "radius": 20,
-        "padding-block-start": 8,
-        "padding-block-end": 8
-      }
-    },
-    "shop_by_category": {
-      "type": "collection-list",
+    "category_cards": {
+      "type": "category-cards",
       "blocks": {
-        "static-collection-card": {
-          "type": "_collection-card",
-          "static": true,
+        "card_mobile": {
+          "type": "_category-card",
           "settings": {
-            "placement": "below_image",
-            "horizontal_alignment": "center",
-            "vertical_alignment": "flex-start",
-            "collection_card_gap": 10,
-            "background_color": "#ffffff",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_color": "",
-            "border_radius": 16
+            "collection": "mobile-accessories",
+            "label": "Mobile Accessories",
+            "image": "shopify://shop_images/08D149B4-9CBA-48EE-B4F9-B7DA7F988219.png"
           },
-          "blocks": {
-            "collection-title": {
-              "type": "collection-title",
-              "settings": {
-                "width": "100%",
-                "max_width": "normal",
-                "alignment": "center",
-                "type_preset": "custom",
-                "font": "var(--font-heading--family)",
-                "font_size": "0.875rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "background": false,
-                "background_color": "{{ settings.color_palette.background }}",
-                "text_color": "#111315",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 14,
-                "padding-inline-start": 8,
-                "padding-inline-end": 8
-              },
-              "blocks": {}
-            },
-            "collection-card-image": {
-              "type": "_collection-card-image",
-              "static": true,
-              "settings": {
-                "image_ratio": "square",
-                "toggle_overlay": false,
-                "overlay_color": "#00000026",
-                "overlay_style": "solid",
-                "gradient_direction": "to top",
-                "border": "none",
-                "border_width": 1,
-                "border_opacity": 100,
-                "border_color": "",
-                "border_radius": 100
-              },
-              "blocks": {}
-            }
+          "blocks": {}
+        },
+        "card_audio": {
+          "type": "_category-card",
+          "settings": {
+            "collection": "headphones-headsets",
+            "label": "Audio & Headphones"
           },
-          "block_order": [
-            "collection-title"
-          ]
+          "blocks": {}
+        },
+        "card_watches": {
+          "type": "_category-card",
+          "settings": {
+            "collection": "fitness-trackers-wearables",
+            "label": "Smart Watches",
+            "image": "shopify://shop_images/IMG_1089.heic"
+          },
+          "blocks": {}
+        },
+        "card_earbuds": {
+          "type": "_category-card",
+          "settings": {
+            "collection": "airpods-earbuds-cases",
+            "label": "Covers"
+          },
+          "blocks": {}
+        },
+        "category_card_4gFV8a": {
+          "type": "_category-card",
+          "settings": {
+            "collection": "bluetooth-speakers",
+            "label": "Speakers",
+            "image": "shopify://shop_images/PandaPoX-9066speaker-back-ports.jpg"
+          },
+          "blocks": {}
+        },
+        "card_gifts": {
+          "type": "_category-card",
+          "settings": {
+            "collection": "logitech",
+            "label": "",
+            "image": "shopify://shop_images/gallery-2.png"
+          },
+          "blocks": {}
         }
       },
-      "name": "Shop by category",
+      "block_order": [
+        "card_mobile",
+        "card_audio",
+        "card_watches",
+        "card_earbuds",
+        "category_card_4gFV8a",
+        "card_gifts"
+      ],
       "settings": {
-        "collection_list": [
-          "computer-accessories",
-          "headphones-headsets",
-          "bluetooth-speakers",
-          "smart-gadgets",
-          "gaming-gear",
-          "cute-gadgets-gifts"
-        ],
-        "layout_type": "carousel",
-        "carousel_on_mobile": true,
-        "columns": 6,
-        "mobile_columns": "2",
-        "mobile_card_size": "44cqw",
-        "columns_gap": 14,
-        "bento_gap": 8,
-        "rows_gap": 12,
-        "max_collections": 8,
-        "icons_style": "chevron",
-        "icons_shape": "circle",
-        "section_width": "page-width",
-        "gap": 0,
+        "heading": "",
         "background_color": "#f4f6fa",
-        "padding-block-start": 28,
+        "section_width": "page-width",
+        "padding-block-start": 24,
         "padding-block-end": 28
-      },
-      "disabled": true
+      }
     },
     "product_list_fa6P9H": {
       "type": "product-list",
@@ -696,7 +761,9 @@
               "type": "card-badge",
               "settings": {
                 "tags": "Trending\nBest Seller\nGaming\nSilent Mouse=Silent\nBluetooth Mouse=Bluetooth\nBluetooth Keyboard=Bluetooth\nWireless Mouse=Wireless\nWireless Keyboard=Wireless\nRGB Keyboard=RGB\nHeadset with Mic=With mic\nPresentation Remote=Presenter\nWired Keyboard=Wired\nWired Mouse=Wired",
-                "show_sale": false
+                "show_sale": false,
+                "style": "accent",
+                "position": "photo"
               },
               "blocks": {}
             },
@@ -745,6 +812,7 @@
               "type": "product-title",
               "name": "t:names.product_title",
               "settings": {
+                "highlight": "",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",
@@ -786,6 +854,15 @@
               },
               "blocks": {}
             },
+            "card_savings": {
+              "type": "savings",
+              "settings": {
+                "style": "deal",
+                "deal_label": "Special offer",
+                "show_percent": false
+              },
+              "blocks": {}
+            },
             "price_EzJzMm": {
               "type": "price",
               "settings": {
@@ -805,15 +882,6 @@
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
                 "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "card_savings": {
-              "type": "savings",
-              "settings": {
-                "style": "deal",
-                "show_percent": false,
-                "deal_label": "Special offer"
               },
               "blocks": {}
             },
@@ -859,47 +927,238 @@
         "padding-block-end": 56
       }
     },
-    "promo_cards": {
-      "type": "image-cards",
-      "name": "Promo cards",
+    "customer_messages": {
+      "type": "customer-messages",
       "blocks": {
-        "card_smart": {
-          "type": "_image-card",
+        "stat_orders": {
+          "type": "_message-stat",
           "settings": {
-            "link": "shopify://collections/all",
-            "image": "shopify://shop_images/Shop_Smart_Save_More.png"
-          }
+            "icon": "box",
+            "value": "100+",
+            "label": "Orders delivered"
+          },
+          "blocks": {}
         },
-        "card_budget": {
-          "type": "_image-card",
+        "stat_customers": {
+          "type": "_message-stat",
           "settings": {
-            "link": "/collections/all?filter.v.price.lte=1000",
-            "image": "shopify://shop_images/Products_Under_1000.png",
-            "image_mobile": "shopify://shop_images/Products_Under_1000_Mobile.png"
-          }
+            "icon": "person",
+            "value": "100+",
+            "label": "Happy customers"
+          },
+          "blocks": {}
         },
-        "card_offers": {
-          "type": "_image-card",
+        "stat_cities": {
+          "type": "_message-stat",
           "settings": {
-            "link": "shopify://collections/trending-gadgets",
-            "image": "shopify://shop_images/Special_Offers_Discounts.png",
-            "image_mobile": "shopify://shop_images/Special_Offers_Discounts_Mobile.png"
-          }
+            "icon": "pin",
+            "value": "10+",
+            "label": "Cities"
+          },
+          "blocks": {}
+        },
+        "stat_chats": {
+          "type": "_message-stat",
+          "settings": {
+            "icon": "chat",
+            "value": "100+",
+            "label": "WhatsApp messages"
+          },
+          "blocks": {}
+        },
+        "point_cod": {
+          "type": "_message-point",
+          "settings": {
+            "icon": "cash",
+            "text": "Cash on Delivery"
+          },
+          "blocks": {}
+        },
+        "point_return": {
+          "type": "_message-point",
+          "settings": {
+            "icon": "return",
+            "text": "3-Day Check & Return"
+          },
+          "blocks": {}
+        },
+        "point_original": {
+          "type": "_message-point",
+          "settings": {
+            "icon": "badge",
+            "text": "100% Original"
+          },
+          "blocks": {}
+        },
+        "message_1": {
+          "type": "_customer-message",
+          "settings": {
+            "image": "shopify://shop_images/IMG_1910.png",
+            "name": "karachi",
+            "rating": 5,
+            "delivered": true,
+            "product": "zoro-level-3-wireless-gaming-earbuds"
+          },
+          "blocks": {}
+        },
+        "message_3": {
+          "type": "_customer-message",
+          "settings": {
+            "image": "shopify://shop_images/IMG_1861.jpg",
+            "name": "Lahore",
+            "rating": 5,
+            "delivered": false,
+            "product": "panda-po-wireless-bluetooth-speaker"
+          },
+          "blocks": {}
+        },
+        "message_4": {
+          "type": "_customer-message",
+          "settings": {
+            "video": "shopify://files/videos/0c24c439-cfa6-4d82-857e-1196197bcea0.MP4",
+            "name": "Jahanzaib",
+            "rating": 5,
+            "delivered": false,
+            "product": "zoro-level-3-wireless-gaming-earbuds"
+          },
+          "blocks": {}
+        },
+        "message_5": {
+          "type": "_customer-message",
+          "settings": {
+            "image": "shopify://shop_images/IMG_2001.png",
+            "name": "",
+            "rating": 5,
+            "delivered": false,
+            "product": ""
+          },
+          "blocks": {}
         }
       },
       "block_order": [
-        "card_smart",
-        "card_budget",
-        "card_offers"
+        "stat_orders",
+        "stat_customers",
+        "stat_cities",
+        "stat_chats",
+        "point_cod",
+        "point_return",
+        "point_original",
+        "message_1",
+        "message_3",
+        "message_4",
+        "message_5"
       ],
       "settings": {
-        "columns": 3,
-        "mobile_layout": "stack",
-        "gap": 12,
-        "radius": 16,
+        "badge": "Real customer messages",
+        "heading": "Don't take our word.",
+        "highlight": "Read their messages.",
+        "text": "<p>After every parcel, our customers send their feedback on WhatsApp. These are their own messages, unedited.</p>",
+        "button_label": "Shop now",
+        "button_link": "shopify://collections/all",
+        "show_strip": true,
+        "show_wave": true,
+        "panel_color": "#111315",
+        "accent_color": "#a6ff12",
+        "text_color": "#ffffff",
+        "muted_color": "#b8bcc4",
         "section_width": "page-width",
-        "padding-block-start": 16,
-        "padding-block-end": 16
+        "padding-block-start": 32,
+        "padding-block-end": 32
+      }
+    },
+    "shop_by_category": {
+      "type": "collection-list",
+      "blocks": {
+        "static-collection-card": {
+          "type": "_collection-card",
+          "static": true,
+          "settings": {
+            "placement": "below_image",
+            "horizontal_alignment": "center",
+            "vertical_alignment": "flex-start",
+            "collection_card_gap": 10,
+            "background_color": "#ffffff",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "",
+            "border_radius": 16
+          },
+          "blocks": {
+            "collection-title": {
+              "type": "collection-title",
+              "settings": {
+                "width": "100%",
+                "max_width": "normal",
+                "alignment": "center",
+                "type_preset": "custom",
+                "font": "var(--font-heading--family)",
+                "font_size": "0.875rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "background": false,
+                "background_color": "{{ settings.color_palette.background }}",
+                "text_color": "#111315",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 14,
+                "padding-inline-start": 8,
+                "padding-inline-end": 8
+              },
+              "blocks": {}
+            },
+            "collection-card-image": {
+              "type": "_collection-card-image",
+              "static": true,
+              "settings": {
+                "image_ratio": "square",
+                "toggle_overlay": false,
+                "overlay_color": "#00000026",
+                "overlay_style": "solid",
+                "gradient_direction": "to top",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_color": "",
+                "border_radius": 100
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "collection-title"
+          ]
+        }
+      },
+      "disabled": true,
+      "name": "Shop by category",
+      "settings": {
+        "collection_list": [
+          "computer-accessories",
+          "headphones-headsets",
+          "bluetooth-speakers",
+          "smart-gadgets",
+          "gaming-gear",
+          "cute-gadgets-gifts"
+        ],
+        "layout_type": "carousel",
+        "carousel_on_mobile": true,
+        "columns": 6,
+        "mobile_columns": "2",
+        "mobile_card_size": "44cqw",
+        "columns_gap": 14,
+        "bento_gap": 8,
+        "rows_gap": 12,
+        "max_collections": 8,
+        "icons_style": "chevron",
+        "icons_shape": "circle",
+        "section_width": "page-width",
+        "gap": 0,
+        "background_color": "#f4f6fa",
+        "padding-block-start": 28,
+        "padding-block-end": 28
       }
     },
     "deal_of_week": {
@@ -971,7 +1230,7 @@
                 "letter_spacing": "loose",
                 "case": "uppercase",
                 "wrap": "pretty",
-                "text_color": "#A6FF12",
+                "text_color": "#a6ff12",
                 "background": true,
                 "background_color": "#a3ff121f",
                 "corner_radius": 40,
@@ -985,6 +1244,7 @@
             "deal_title": {
               "type": "product-title",
               "settings": {
+                "highlight": "RGB",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",
@@ -1002,8 +1262,32 @@
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
-                "padding-inline-end": 0,
-                "highlight": "RGB"
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "deal_desc": {
+              "type": "text",
+              "settings": {
+                "text": "<p>LIGHTSYNC RGB lighting, a spill-resistant design and dedicated media controls, built for long gaming sessions.</p>",
+                "width": "100%",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "custom",
+                "font": "var(--font-body--family)",
+                "font_size": "1.0625rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "text_color": "#b8bcc4",
+                "background": false,
+                "background_color": "#a3ff121f",
+                "corner_radius": 40,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
               },
               "blocks": {}
             },
@@ -1033,8 +1317,8 @@
               "type": "savings",
               "settings": {
                 "style": "deal",
-                "show_percent": true,
-                "deal_label": "Special offer"
+                "deal_label": "Special offer",
+                "show_percent": true
               },
               "blocks": {}
             },
@@ -1108,31 +1392,6 @@
               },
               "block_order": []
             },
-            "deal_desc": {
-              "type": "text",
-              "settings": {
-                "text": "<p>LIGHTSYNC RGB lighting, a spill-resistant design and dedicated media controls, built for long gaming sessions.</p>",
-                "width": "100%",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "custom",
-                "font": "var(--font-body--family)",
-                "font_size": "1.0625rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "text_color": "#b8bcc4",
-                "background": false,
-                "background_color": "#a3ff121f",
-                "corner_radius": 40,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
             "deal_features": {
               "type": "feature-tiles",
               "settings": {},
@@ -1143,7 +1402,8 @@
                     "icon": "bulb",
                     "title": "RGB",
                     "text": "Lightsync"
-                  }
+                  },
+                  "blocks": {}
                 },
                 "feature_spill": {
                   "type": "_feature-tile",
@@ -1151,7 +1411,8 @@
                     "icon": "shield",
                     "title": "Spill-resistant",
                     "text": "Design"
-                  }
+                  },
+                  "blocks": {}
                 },
                 "feature_media": {
                   "type": "_feature-tile",
@@ -1159,7 +1420,8 @@
                     "icon": "play",
                     "title": "Dedicated",
                     "text": "Media keys"
-                  }
+                  },
+                  "blocks": {}
                 },
                 "feature_keys": {
                   "type": "_feature-tile",
@@ -1167,7 +1429,8 @@
                     "icon": "keyboard",
                     "title": "Mech-Dome",
                     "text": "Gaming keys"
-                  }
+                  },
+                  "blocks": {}
                 }
               },
               "block_order": [
@@ -1193,6 +1456,7 @@
       "name": "Featured product",
       "settings": {
         "product": "logitech-g213-prodigy-rgb-gaming-keyboard",
+        "style": "spotlight",
         "content_width": "content-center-aligned",
         "desktop_media_position": "left",
         "equal_columns": true,
@@ -1200,8 +1464,20 @@
         "gap": 40,
         "background_color": "#111315",
         "padding-block-start": 64,
-        "padding-block-end": 64,
-        "style": "spotlight"
+        "padding-block-end": 64
+      }
+    },
+    "gadget_banner": {
+      "type": "image-banner",
+      "name": "Gadget banner",
+      "settings": {
+        "image": "shopify://shop_images/Discover_Amazing_Gadgets.png",
+        "image_mobile": "shopify://shop_images/Discover_Amazing_Gadgets_Mobile.png",
+        "link": "shopify://products/panda-po-wireless-bluetooth-speaker",
+        "section_width": "page-width",
+        "radius": 20,
+        "padding-block-start": 8,
+        "padding-block-end": 8
       }
     },
     "new_arrivals": {
@@ -1338,7 +1614,9 @@
               "type": "card-badge",
               "settings": {
                 "tags": "Trending\nBest Seller\nGaming\nSilent Mouse=Silent\nBluetooth Mouse=Bluetooth\nBluetooth Keyboard=Bluetooth\nWireless Mouse=Wireless\nWireless Keyboard=Wireless\nRGB Keyboard=RGB\nHeadset with Mic=With mic\nPresentation Remote=Presenter\nWired Keyboard=Wired\nWired Mouse=Wired",
-                "show_sale": false
+                "show_sale": false,
+                "style": "accent",
+                "position": "photo"
               },
               "blocks": {}
             },
@@ -1387,6 +1665,7 @@
               "type": "product-title",
               "name": "t:names.product_title",
               "settings": {
+                "highlight": "",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",
@@ -1428,6 +1707,15 @@
               },
               "blocks": {}
             },
+            "card_savings": {
+              "type": "savings",
+              "settings": {
+                "style": "deal",
+                "deal_label": "Special offer",
+                "show_percent": false
+              },
+              "blocks": {}
+            },
             "price_EzJzMm": {
               "type": "price",
               "settings": {
@@ -1447,15 +1735,6 @@
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
                 "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "card_savings": {
-              "type": "savings",
-              "settings": {
-                "style": "deal",
-                "show_percent": false,
-                "deal_label": "Special offer"
               },
               "blocks": {}
             },
@@ -1499,6 +1778,52 @@
         "background_color": "#ffffff",
         "padding-block-start": 56,
         "padding-block-end": 56
+      }
+    },
+    "promo_cards": {
+      "type": "image-cards",
+      "blocks": {
+        "card_smart": {
+          "type": "_image-card",
+          "settings": {
+            "image": "shopify://shop_images/Shop_Smart_Save_More.png",
+            "link": "shopify://collections/all"
+          },
+          "blocks": {}
+        },
+        "card_budget": {
+          "type": "_image-card",
+          "settings": {
+            "image": "shopify://shop_images/Products_Under_1000.png",
+            "image_mobile": "shopify://shop_images/Products_Under_1000_Mobile.png",
+            "link": "/collections/all?filter.v.price.lte=1000"
+          },
+          "blocks": {}
+        },
+        "card_offers": {
+          "type": "_image-card",
+          "settings": {
+            "image": "shopify://shop_images/Special_Offers_Discounts.png",
+            "image_mobile": "shopify://shop_images/Special_Offers_Discounts_Mobile.png",
+            "link": "shopify://collections/trending-gadgets"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "card_smart",
+        "card_budget",
+        "card_offers"
+      ],
+      "name": "Promo cards",
+      "settings": {
+        "columns": 3,
+        "mobile_layout": "stack",
+        "gap": 12,
+        "radius": 16,
+        "section_width": "page-width",
+        "padding-block-start": 16,
+        "padding-block-end": 16
       }
     },
     "product_list_BYUDmU": {
@@ -1635,7 +1960,9 @@
               "type": "card-badge",
               "settings": {
                 "tags": "Trending\nBest Seller\nGaming\nSilent Mouse=Silent\nBluetooth Mouse=Bluetooth\nBluetooth Keyboard=Bluetooth\nWireless Mouse=Wireless\nWireless Keyboard=Wireless\nRGB Keyboard=RGB\nHeadset with Mic=With mic\nPresentation Remote=Presenter\nWired Keyboard=Wired\nWired Mouse=Wired",
-                "show_sale": false
+                "show_sale": false,
+                "style": "accent",
+                "position": "photo"
               },
               "blocks": {}
             },
@@ -1684,6 +2011,7 @@
               "type": "product-title",
               "name": "t:names.product_title",
               "settings": {
+                "highlight": "",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",
@@ -1725,6 +2053,15 @@
               },
               "blocks": {}
             },
+            "card_savings": {
+              "type": "savings",
+              "settings": {
+                "style": "deal",
+                "deal_label": "Special offer",
+                "show_percent": false
+              },
+              "blocks": {}
+            },
             "price_EzJzMm": {
               "type": "price",
               "settings": {
@@ -1744,15 +2081,6 @@
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
                 "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "card_savings": {
-              "type": "savings",
-              "settings": {
-                "style": "deal",
-                "show_percent": false,
-                "deal_label": "Special offer"
               },
               "blocks": {}
             },
@@ -2362,6 +2690,7 @@
         "news_text",
         "news_form"
       ],
+      "disabled": true,
       "name": "Newsletter",
       "settings": {
         "content_direction": "column",
@@ -2390,311 +2719,6 @@
         "border_radius": 0,
         "padding-block-start": 48,
         "padding-block-end": 48
-      },
-      "disabled": true
-    },
-    "customer_messages": {
-      "type": "customer-messages",
-      "blocks": {
-        "stat_orders": {
-          "type": "_message-stat",
-          "settings": {
-            "icon": "box",
-            "value": "",
-            "label": "Orders delivered"
-          }
-        },
-        "stat_customers": {
-          "type": "_message-stat",
-          "settings": {
-            "icon": "person",
-            "value": "",
-            "label": "Happy customers"
-          }
-        },
-        "stat_cities": {
-          "type": "_message-stat",
-          "settings": {
-            "icon": "pin",
-            "value": "",
-            "label": "Cities"
-          }
-        },
-        "stat_chats": {
-          "type": "_message-stat",
-          "settings": {
-            "icon": "chat",
-            "value": "",
-            "label": "WhatsApp messages"
-          }
-        },
-        "point_cod": {
-          "type": "_message-point",
-          "settings": {
-            "icon": "cash",
-            "text": "Cash on Delivery"
-          }
-        },
-        "point_return": {
-          "type": "_message-point",
-          "settings": {
-            "icon": "return",
-            "text": "3-Day Check & Return"
-          }
-        },
-        "point_original": {
-          "type": "_message-point",
-          "settings": {
-            "icon": "badge",
-            "text": "100% Original"
-          }
-        },
-        "message_1": {
-          "type": "_customer-message",
-          "settings": {
-            "name": "Sample · Lahore",
-            "rating": 0,
-            "delivered": true
-          }
-        },
-        "message_2": {
-          "type": "_customer-message",
-          "settings": {
-            "name": "Sample · Karachi",
-            "rating": 0,
-            "delivered": false
-          }
-        },
-        "message_3": {
-          "type": "_customer-message",
-          "settings": {
-            "name": "Sample · Islamabad",
-            "rating": 0,
-            "delivered": false
-          }
-        },
-        "message_4": {
-          "type": "_customer-message",
-          "settings": {
-            "name": "",
-            "rating": 0,
-            "delivered": false
-          }
-        },
-        "message_5": {
-          "type": "_customer-message",
-          "settings": {
-            "name": "",
-            "rating": 0,
-            "delivered": false
-          }
-        },
-        "message_6": {
-          "type": "_customer-message",
-          "settings": {
-            "name": "",
-            "rating": 0,
-            "delivered": false
-          }
-        }
-      },
-      "block_order": [
-        "stat_orders",
-        "stat_customers",
-        "stat_cities",
-        "stat_chats",
-        "point_cod",
-        "point_return",
-        "point_original",
-        "message_1",
-        "message_2",
-        "message_3",
-        "message_4",
-        "message_5",
-        "message_6"
-      ],
-      "settings": {
-        "badge": "Real customer messages",
-        "heading": "Don't take our word.",
-        "highlight": "Read their messages.",
-        "text": "<p>After every parcel, our customers send their feedback on WhatsApp. These are their own messages, unedited.</p>",
-        "button_label": "Shop now",
-        "button_link": "shopify://collections/all",
-        "show_strip": true,
-        "show_wave": true,
-        "panel_color": "#111315",
-        "accent_color": "#a6ff12",
-        "text_color": "#ffffff",
-        "muted_color": "#b8bcc4",
-        "section_width": "page-width",
-        "padding-block-start": 32,
-        "padding-block-end": 32
-      }
-    },
-    "showcase_hero": {
-      "type": "showcase-hero",
-      "blocks": {
-        "slide_tech": {
-          "type": "_hero-slide",
-          "settings": {
-            "image": "",
-            "product": "logitech-g213-prodigy-rgb-gaming-keyboard",
-            "eyebrow": "Upgrade Your Life",
-            "heading": "Smart Tech.",
-            "highlight": "Smarter You.",
-            "text": "Discover the latest gadgets at unbeatable prices!",
-            "button_label": "Shop Now",
-            "link": "",
-            "show_glow": true,
-            "background_color": ""
-          }
-        },
-        "slide_catear": {
-          "type": "_hero-slide",
-          "settings": {
-            "image": "",
-            "product": "led-cat-ear-wireless-headphones",
-            "eyebrow": "Glow up your playlist",
-            "heading": "Wireless sound.",
-            "highlight": "Colourful glow.",
-            "text": "LED cat ear headphones with a cute, colourful glow.",
-            "button_label": "Shop Now",
-            "link": "",
-            "show_glow": true,
-            "background_color": ""
-          }
-        },
-        "slide_glasses": {
-          "type": "_hero-slide",
-          "settings": {
-            "image": "",
-            "product": "xg89-smart-audio-glasses",
-            "eyebrow": "Bluetooth 6.0",
-            "heading": "Hear it.",
-            "highlight": "See it.",
-            "text": "Music and calls, right in your frames.",
-            "button_label": "Shop Now",
-            "link": "",
-            "show_glow": true,
-            "background_color": ""
-          }
-        },
-        "card_gaming": {
-          "type": "_hero-card",
-          "settings": {
-            "style": "light",
-            "background_color": "",
-            "image": "",
-            "product": "logitech-g402-hyperion-fury-gaming-mouse",
-            "heading": "Gaming",
-            "highlight": "Gear",
-            "text": "Play More. Win More.",
-            "button_label": "Explore",
-            "link": "shopify://collections/gaming-gear"
-          }
-        },
-        "card_accessories": {
-          "type": "_hero-card",
-          "settings": {
-            "style": "dark",
-            "background_color": "",
-            "image": "",
-            "product": "zoro-level-3-wireless-gaming-earbuds",
-            "heading": "Accessories",
-            "highlight": "That Inspire",
-            "text": "Small Gadgets. Big Impact.",
-            "button_label": "Shop Accessories",
-            "link": "shopify://collections/computer-accessories"
-          }
-        }
-      },
-      "block_order": [
-        "slide_tech",
-        "slide_catear",
-        "slide_glasses",
-        "card_gaming",
-        "card_accessories"
-      ],
-      "settings": {
-        "autoplay": false,
-        "autoplay_speed": 6,
-        "show_swooshes": true,
-        "show_favourites": true,
-        "favourites_heading": "Trending Now",
-        "favourites_collection": "trending-gadgets",
-        "favourites_link_label": "Shop trending",
-        "favourites_count": 3,
-        "section_width": "page-width",
-        "padding-block-start": 16,
-        "padding-block-end": 20
-      }
-    },
-    "category_cards": {
-      "type": "category-cards",
-      "blocks": {
-        "card_mobile": {
-          "type": "_category-card",
-          "settings": {
-            "collection": "mobile-accessories",
-            "label": "Mobile Accessories",
-            "image": ""
-          }
-        },
-        "card_audio": {
-          "type": "_category-card",
-          "settings": {
-            "collection": "headphones-headsets",
-            "label": "Audio & Headphones",
-            "image": ""
-          }
-        },
-        "card_watches": {
-          "type": "_category-card",
-          "settings": {
-            "collection": "fitness-trackers-wearables",
-            "label": "Smart Watches",
-            "image": ""
-          }
-        },
-        "card_earbuds": {
-          "type": "_category-card",
-          "settings": {
-            "collection": "airpods-earbuds-cases",
-            "label": "Earbuds & TWS",
-            "image": ""
-          }
-        },
-        "card_speakers": {
-          "type": "_category-card",
-          "settings": {
-            "collection": "bluetooth-speakers",
-            "label": "Speakers",
-            "image": ""
-          }
-        },
-        "card_gifts": {
-          "type": "_category-card",
-          "settings": {
-            "collection": "cute-gadgets-gifts",
-            "label": "Gifts Gadgets",
-            "image": ""
-          }
-        }
-      },
-      "block_order": [
-        "card_mobile",
-        "card_audio",
-        "card_watches",
-        "card_earbuds",
-        "card_speakers",
-        "card_gifts"
-      ],
-      "settings": {
-        "heading": "",
-        "background_color": "#f4f6fa",
-        "section_width": "page-width",
-        "padding-block-start": 24,
-        "padding-block-end": 28
       }
     }
   },
@@ -2703,15 +2727,15 @@
     "promo_hero",
     "hero_jVaWmY",
     "trust_bar",
-    "gadget_banner",
     "category_cards",
-    "shop_by_category",
     "product_list_fa6P9H",
-    "promo_cards",
-    "deal_of_week",
-    "new_arrivals",
-    "product_list_BYUDmU",
     "customer_messages",
+    "shop_by_category",
+    "deal_of_week",
+    "gadget_banner",
+    "new_arrivals",
+    "promo_cards",
+    "product_list_BYUDmU",
     "faq",
     "newsletter"
   ]
