@@ -1,6 +1,6 @@
 {%- doc -%}
   Pill row for a product card, above the photo or laid over its top edge. On the left: a
-  label (accent pill with a flame, or one of five tones), e.g. "Trending", from the product's `custom.badge` metafield or the first
+  label (colourful pill with an icon picked from its wording, Trending in the store accent with a flame; or one of five tones), e.g. "Trending", from the product's `custom.badge` metafield or the first
   product tag that matches the block's tag list (`Tag` or `Tag=Label` per line). On the right:
   the sale percentage (unless turned off, e.g. when the Savings block shows it), or "Sold out".
   The row keeps its height when empty so card photos line
@@ -44,8 +44,57 @@
   <div class="card-badges{% if block.settings.position == 'photo' %} card-badges--on-photo{% endif %}" {{ block.shopify_attributes }}>
     {%- if label != blank -%}
       {%- if block.settings.style == 'accent' -%}
-        <span class="card-badge card-badge--accent">
-          <svg class="card-badge__icon" viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 22a8 8 0 0 0 8-8c0-4.6-3.4-7-4.6-10.3C13 6 13 8.3 13 9.4c-1.1-1.1-2.3-2.3-2.3-4.6C7.3 7.1 4 10.6 4 14a8 8 0 0 0 8 8z"/></svg>
+        {%- liquid
+          # Colour and icon follow the label's wording, so merchant tag labels keep working
+          assign key = label | downcase
+          assign kind = 'trending'
+          if key contains 'best'
+            assign kind = 'best'
+          elsif key contains 'gaming' or key contains 'gamer'
+            assign kind = 'gaming'
+          elsif key contains 'rgb'
+            assign kind = 'rgb'
+          elsif key contains 'mic'
+            assign kind = 'mic'
+          elsif key contains 'wireless' or key contains 'bluetooth'
+            assign kind = 'wireless'
+          elsif key contains 'presenter'
+            assign kind = 'presenter'
+          elsif key contains 'silent'
+            assign kind = 'silent'
+          elsif key contains 'wired'
+            assign kind = 'wired'
+          elsif key contains 'new'
+            assign kind = 'new'
+          elsif key contains 'trend' or key contains 'hot'
+            assign kind = 'trending'
+          else
+            assign kind = 'tone-' | append: tone
+          endif
+        -%}
+        <span class="card-badge card-badge--accent card-badge--{{ kind }}">
+          {%- case kind -%}
+            {%- when 'best' -%}
+              <svg class="card-badge__icon" viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true" focusable="false"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z"/></svg>
+            {%- when 'gaming' -%}
+              <svg class="card-badge__icon" viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7 7h10a5 5 0 0 1 4.8 6.4l-1 3.3a2.6 2.6 0 0 1-4.5.9L14.6 16H9.4l-1.7 1.6a2.6 2.6 0 0 1-4.5-.9l-1-3.3A5 5 0 0 1 7 7zm0 3v1.3H5.7v1.4H7V14h1.4v-1.3h1.3v-1.4H8.4V10zm8.8.4a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 2a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg>
+            {%- when 'rgb' -%}
+              <svg class="card-badge__icon" viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2l2.2 6.3L20.5 10l-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-1.7zM19 15l1 2.6 2.5 1-2.5 1-1 2.4-1-2.4-2.5-1 2.5-1z"/></svg>
+            {%- when 'mic' -%}
+              <svg class="card-badge__icon" viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2a3.5 3.5 0 0 1 3.5 3.5v6a3.5 3.5 0 0 1-7 0v-6A3.5 3.5 0 0 1 12 2zm-6.5 9.2h2a4.5 4.5 0 0 0 9 0h2a6.5 6.5 0 0 1-5.5 6.4V21h-2v-3.4a6.5 6.5 0 0 1-5.5-6.4z"/></svg>
+            {%- when 'wireless' -%}
+              <svg class="card-badge__icon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M2.5 9a14 14 0 0 1 19 0M6 12.6a9 9 0 0 1 12 0M9.4 16.1a4 4 0 0 1 5.2 0"/><circle cx="12" cy="19.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+            {%- when 'presenter' -%}
+              <svg class="card-badge__icon" viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3 4h18v2h-1v9H4V6H3zm3 2v7h12V6zm5 10h2v2.3l3.2 2.7-1.3 1.5L12 20l-2.9 2.5-1.3-1.5 3.2-2.7z"/></svg>
+            {%- when 'silent' -%}
+              <svg class="card-badge__icon" viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+            {%- when 'wired' -%}
+              <svg class="card-badge__icon" viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 2h2v4h4V2h2v4h2v4a6 6 0 0 1-5 5.9V22h-2v-6.1A6 6 0 0 1 6 10V6h2z"/></svg>
+            {%- when 'new' -%}
+              <svg class="card-badge__icon" viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2l2.2 6.3L20.5 10l-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-1.7z"/></svg>
+            {%- else -%}
+              <svg class="card-badge__icon" viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 22a8 8 0 0 0 8-8c0-4.6-3.4-7-4.6-10.3C13 6 13 8.3 13 9.4c-1.1-1.1-2.3-2.3-2.3-4.6C7.3 7.1 4 10.6 4 14a8 8 0 0 0 8 8z"/></svg>
+          {%- endcase -%}
           {{- label | escape -}}
         </span>
       {%- else -%}

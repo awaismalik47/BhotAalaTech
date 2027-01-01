@@ -121,10 +121,21 @@
         {% render 'price', product_resource: product, show_sale_price_first: true %}
       </div>
 
+      {%- liquid
+        assign sticky_buy_now = section.settings.sticky_buy_now
+        assign hide_sticky_cart = false
+        if sticky_buy_now and section.settings.sticky_keep_cart == false
+          assign hide_sticky_cart = true
+        endif
+      -%}
       <button
         type="button"
-        class="sticky-add-to-cart__button add-to-cart-button button"
+        class="sticky-add-to-cart__button add-to-cart-button button{% if hide_sticky_cart %} sticky-add-to-cart__button--hidden{% endif %}"
         ref="addToCartButton"
+        {% if hide_sticky_cart %}
+          aria-hidden="true"
+          tabindex="-1"
+        {% endif %}
         on:click="/handleAddToCartClick"
         {% unless current_variant.available %}
           disabled
@@ -168,6 +179,21 @@
           </span>
         </span>
       </button>
+      {%- if sticky_buy_now -%}
+        {%- comment -%}
+          Cart permalink straight to checkout with the selected variant and quantity; the
+          component keeps the href current when either changes
+        {%- endcomment -%}
+        <a
+          class="sticky-add-to-cart__buy-now button"
+          href="{{ routes.cart_url }}/{{ current_variant.id }}:{{ initial_quantity }}"
+          ref="buyNowLink"
+          data-cart-url="{{ routes.cart_url }}"
+          aria-label="{{ 'bhotaala.card_cta.buy_now_aria' | t: title: product.title | escape }}"
+        >
+          {{- 'bhotaala.card_cta.buy_now' | t -}}
+        </a>
+      {%- endif -%}
     </div>
   </sticky-add-to-cart>
 
@@ -289,6 +315,40 @@
   .sticky-add-to-cart__button {
     height: var(--height-buy-buttons);
     position: relative;
+  }
+
+  .sticky-add-to-cart__bar .sticky-add-to-cart__button--hidden {
+    display: none;
+  }
+
+  /* Buy it now: the bar's main action, going straight to checkout */
+  .sticky-add-to-cart__buy-now {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: var(--height-buy-buttons);
+    padding-inline: var(--padding-2xl);
+    border-radius: 999px;
+    background-color: var(--brand-accent, var(--color-primary-button-background));
+    color: var(--brand-on-accent, var(--color-primary-button-text));
+    font-weight: 700;
+    white-space: nowrap;
+    text-decoration: none;
+    box-shadow: 0 8px 20px -10px rgb(var(--brand-accent-rgb, 0 0 0) / 0.9);
+  }
+
+  .sticky-add-to-cart__buy-now:hover {
+    filter: brightness(0.95);
+  }
+
+  /* Phones: the button takes the space left after the photo and price, and never overflows */
+  @media screen and (max-width: 749px) {
+    .sticky-add-to-cart__buy-now {
+      flex: 0 1 auto;
+      min-width: 0;
+      padding-inline: var(--padding-xl);
+    }
   }
 
   /* Mobile adjustments */
@@ -451,6 +511,21 @@
       "id": "enable_sticky_add_to_cart",
       "label": "t:settings.enable_sticky_add_to_cart",
       "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "sticky_buy_now",
+      "label": "t:bhotaala.sections.product_information.sticky_buy_now",
+      "info": "t:bhotaala.sections.product_information.sticky_buy_now_info",
+      "default": true,
+      "visible_if": "{{ section.settings.enable_sticky_add_to_cart }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "sticky_keep_cart",
+      "label": "t:bhotaala.sections.product_information.sticky_keep_cart",
+      "default": false,
+      "visible_if": "{{ section.settings.enable_sticky_add_to_cart and section.settings.sticky_buy_now }}"
     },
     {
       "type": "color",

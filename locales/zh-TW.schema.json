@@ -177,7 +177,7 @@
         "track_link_info": "Shown at the end of the menu row when the menu is on its own row. Leave empty to hide.",
         "track_label": "Track order label",
         "highlight_link": "Highlighted menu item",
-        "highlight_link_info": "Exact title of a top-level menu item to show in the accent colour, e.g. Deals."
+        "highlight_link_info": "Exact title of a top-level menu item to show as the featured offer (red-orange pill), e.g. New Year Sale."
       },
       "savings": {
         "name": "Savings",
@@ -266,7 +266,7 @@
       },
       "card_badge": {
         "style": "Badge style",
-        "style_accent": "Accent pill with flame",
+        "style_accent": "Colourful pills with icons (Trending in accent with a flame)",
         "style_tones": "Coloured tones",
         "position": "Badge position",
         "position_photo": "On the photo",
@@ -373,6 +373,11 @@
       }
     },
     "sections": {
+      "product_information": {
+        "sticky_buy_now": "Buy it now in the sticky bar",
+        "sticky_buy_now_info": "The floating bar's button goes straight to checkout with the selected variant and quantity, instead of adding to the cart.",
+        "sticky_keep_cart": "Also show a small add-to-cart button"
+      },
       "category_cards": {
         "name": "Category cards",
         "heading": "Heading"
@@ -492,6 +497,8 @@
         "gap": "Gap between cards"
       },
       "quick_nav": {
+        "highlight_link": "Highlighted chip",
+        "highlight_link_info": "Exact title of the chip to show as the featured offer (red-orange pill), e.g. New Year Sale.",
         "name": "Header quick nav",
         "show_search": "Show search bar",
         "search_placeholder": "Search bar text",

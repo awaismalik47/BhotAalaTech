@@ -404,12 +404,12 @@
     }
   }
 
-  /* Desktop menu: bold labels that turn into pills on hover; the current page sits on grey */
+  /* Desktop menu: bold labels; hover and the current page change only the text colour */
   #header-component .menu-list__link-title {
     padding: 8px 14px;
     border-radius: 999px;
     font-weight: 600;
-    transition: background-color 0.2s ease;
+    transition: color 0.2s ease;
   }
 
   #header-component .menu-list .menu-list__link {
@@ -417,13 +417,12 @@
   }
 
   #header-component .menu-list__list-item:where(:hover, :focus-within) .menu-list__link-title {
-    background-color: rgb(var(--brand-accent-rgb) / 0.28);
+    color: var(--brand-accent-ink);
   }
 
-  /* The current page is a lime pill (with its icon), as in the storefront design */
+  /* The current page: accent-ink text (readable on the white header), no pill */
   #header-component .menu-list__link--active .menu-list__link-title {
-    background-color: var(--brand-accent);
-    color: var(--brand-on-accent);
+    color: var(--brand-accent-ink);
   }
 
   #header-component .menu-list__link-title:has(.menu-link-icon) {

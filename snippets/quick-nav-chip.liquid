@@ -4,9 +4,10 @@
 
   @param {object} link - Menu link
   @param {boolean} [show_image] - Show the photo when the link has one
+  @param {boolean} [highlight] - Style the chip as the featured offer
 
   @example
-  {% render 'quick-nav-chip', link: link, show_image: true %}
+  {% render 'quick-nav-chip', link: link, show_image: true, highlight: false %}
 {%- enddoc -%}
 
 {%- liquid
@@ -23,7 +24,7 @@
 <li class="quick-nav__item">
   <a
     href="{{ link.url }}"
-    class="quick-nav__chip{% if chip_image != blank %} quick-nav__chip--image{% endif %}"
+    class="quick-nav__chip{% if chip_image != blank %} quick-nav__chip--image{% endif %}{% if highlight %} quick-nav__chip--highlight{% endif %}"
     {% if link.current %}
       aria-current="page"
     {% endif %}

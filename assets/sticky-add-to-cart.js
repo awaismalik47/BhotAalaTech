@@ -31,6 +31,7 @@ import { StandardEvents, ProductSelectEvent, CartLinesUpdateEvent, CartErrorEven
  * @property {HTMLElement} quantityDisplay - Quantity display container
  * @property {HTMLElement} quantityNumber - Quantity number element
  * @property {HTMLImageElement} productImage - Product image element
+ * @property {HTMLAnchorElement} [buyNowLink] - Optional "Buy it now" checkout link
  */
 
 /**
@@ -389,12 +390,28 @@ class StickyAddToCartComponent extends Component {
     // Update the quantity number
     quantityNumber.textContent = this.#currentQuantity.toString();
 
+    this.#updateBuyNowLink();
+
     // Show/hide the quantity display based on availability and quantity
     if (available && this.#currentQuantity > 1) {
       quantityDisplay.style.display = 'inline';
     } else {
       quantityDisplay.style.display = 'none';
     }
+  }
+
+  /**
+   * Points the optional "Buy it now" link at checkout for the current variant and quantity
+   */
+  #updateBuyNowLink() {
+    const link = this.querySelector('[ref="buyNowLink"]');
+    if (!(link instanceof HTMLAnchorElement)) return;
+
+    const variantId = this.dataset.currentVariantId;
+    const cartUrl = link.dataset.cartUrl;
+    if (!variantId || !cartUrl) return;
+
+    link.href = `${cartUrl}/${variantId}:${Math.max(1, this.#currentQuantity)}`;
   }
 }
 

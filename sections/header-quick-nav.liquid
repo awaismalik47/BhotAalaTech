@@ -15,6 +15,7 @@
   assign root_url = routes.root_url
   assign search_fallback = 'bhotaala.quick_nav.search' | t
   assign search_text = s.search_placeholder | default: search_fallback
+  assign highlight_handle = s.highlight_link | handleize
 -%}
 
 {%- capture chips -%}
@@ -24,10 +25,22 @@
     {%- endif -%}
     {%- if s.expand_parents and link.links.size > 0 -%}
       {%- for child in link.links -%}
-        {%- render 'quick-nav-chip', link: child, show_image: s.show_images -%}
+        {%- liquid
+          assign is_highlight = false
+          if highlight_handle != blank and child.handle == highlight_handle
+            assign is_highlight = true
+          endif
+          render 'quick-nav-chip', link: child, show_image: s.show_images, highlight: is_highlight
+        -%}
       {%- endfor -%}
     {%- else -%}
-      {%- render 'quick-nav-chip', link: link, show_image: s.show_images -%}
+      {%- liquid
+        assign is_highlight = false
+        if highlight_handle != blank and link.handle == highlight_handle
+          assign is_highlight = true
+        endif
+        render 'quick-nav-chip', link: link, show_image: s.show_images, highlight: is_highlight
+      -%}
     {%- endif -%}
   {%- endfor -%}
 {%- endcapture -%}
@@ -232,6 +245,38 @@
       transition: none;
     }
   }
+
+  /* Featured offer chip: festive red-orange with white text (5:1 or better) and a slow shine */
+  .quick-nav__chip--highlight {
+    position: relative;
+    overflow: hidden;
+    border-color: transparent;
+    background: linear-gradient(135deg, #be123c, #c2410c);
+    color: #ffffff;
+    box-shadow: 0 6px 16px -8px rgb(225 29 72 / 0.9);
+  }
+
+  .quick-nav__chip--highlight::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / 0.38) 50%, transparent 65%);
+    transform: translateX(-120%);
+    animation: quick-nav-shine 3.2s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  @keyframes quick-nav-shine {
+    0%, 55% { transform: translateX(-120%); }
+    100% { transform: translateX(120%); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .quick-nav__chip--highlight::after {
+      display: none;
+      animation: none;
+    }
+  }
 {% endstylesheet %}
 
 {% schema %}
@@ -279,6 +324,12 @@
       "label": "t:bhotaala.sections.quick_nav.show_images",
       "info": "t:bhotaala.sections.quick_nav.show_images_info",
       "default": true
+    },
+    {
+      "type": "text",
+      "id": "highlight_link",
+      "label": "t:bhotaala.sections.quick_nav.highlight_link",
+      "info": "t:bhotaala.sections.quick_nav.highlight_link_info"
     },
     {
       "type": "checkbox",

@@ -309,6 +309,38 @@
   flex: none;
 }
 
+/* Colourful pills picked from the label's wording; every pair keeps at least 4.5:1 text contrast.
+   Trending keeps the store accent above. */
+.card-badge--accent:not(.card-badge--trending) {
+  box-shadow: 0 4px 12px -6px var(--card-badge-glow, rgb(17 19 21 / 0.5));
+}
+
+.card-badge--best { background: linear-gradient(135deg, #ffd54a, #ffa000); color: #3b2300; --card-badge-glow: #ffa000; }
+.card-badge--gaming { background: linear-gradient(135deg, #7c3aed, #c026d3); color: #ffffff; --card-badge-glow: #a21caf; }
+.card-badge--wireless { background: linear-gradient(135deg, #1d4ed8, #0369a1); color: #ffffff; --card-badge-glow: #1d4ed8; }
+.card-badge--mic { background: linear-gradient(135deg, #be185d, #e11d48); color: #ffffff; --card-badge-glow: #e11d48; }
+.card-badge--presenter { background: linear-gradient(135deg, #fdba74, #f97316); color: #2a0e00; --card-badge-glow: #f97316; }
+.card-badge--silent { background: linear-gradient(135deg, #0f766e, #115e59); color: #ffffff; --card-badge-glow: #0f766e; }
+.card-badge--wired { background: linear-gradient(135deg, #334155, #0f172a); color: #ffffff; --card-badge-glow: #0f172a; }
+.card-badge--new { background: linear-gradient(135deg, #22d3ee, #38bdf8); color: #062a33; --card-badge-glow: #0ea5e9; }
+
+/* RGB: dark pill with a rainbow edge */
+.card-badge--rgb {
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(#111315, #111315) padding-box,
+    linear-gradient(90deg, #f43f5e, #f59e0b, #22c55e, #3b82f6, #a855f7) border-box;
+  color: #ffffff;
+  --card-badge-glow: #a855f7;
+}
+
+/* Any other label: the five vivid tones */
+.card-badge--accent.card-badge--tone-0 { background: linear-gradient(135deg, #7c3aed, #6d28d9); color: #ffffff; }
+.card-badge--accent.card-badge--tone-1 { background: linear-gradient(135deg, #fcd34d, #f59e0b); color: #111315; }
+.card-badge--accent.card-badge--tone-2 { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #ffffff; }
+.card-badge--accent.card-badge--tone-3 { background: linear-gradient(135deg, #db2777, #be185d); color: #ffffff; }
+.card-badge--accent.card-badge--tone-4 { background: linear-gradient(135deg, #0f766e, #115e59); color: #ffffff; }
+
 /* Soft lime streak in the photo's lower corner (Theme settings → Brand) */
 .brand-card-streak .product-card .card-gallery {
   position: relative;
